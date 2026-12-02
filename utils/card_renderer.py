@@ -30,7 +30,7 @@ CACHE_DIR = (os.path.join(_DATA_DIR, "card_cache")
              else os.path.join(ROOT, "assets", "card_cache"))
 
 # Incrementer pour invalider le cache disque quand le design change
-DESIGN_VERSION = "v7"
+DESIGN_VERSION = "v8"
 
 W, H = 992, 1240
 R = 40          # rayon des coins (carte, layout v1)
@@ -98,6 +98,22 @@ _BUSTE_PROFIL_H = 256     # hauteur de travail de l'analyse de silhouette
 _BUSTE_LISSAGE = 5        # moyenne glissante sur le profil reduit, en lignes
 _BUSTE_CREUX = 0.88       # le cou doit etre 12 % plus etroit que la tete pour etre cru
 _BUSTE_MENTON_MIN = 0.65  # ...et se trouver au moins a 65 % du chemin vers les epaules
+# --- Profil de cadrage "noel" : les 24 portraits du calendrier de l'Avent ----------
+# Rendus photo-realistes cadres buste, epaules qui touchent les DEUX bords de l'image.
+# Le dezoom S1 fixe (PLAYER_ZOOM) les laissait avec ~110 px de vide rouge de chaque
+# cote, epaules tranchees a la verticale, et des tetes du simple au double (le
+# cadrage source varie d'un rendu a l'autre). Le profil buste S2, lui, vise une tete
+# plus petite que ce que ces images permettent sans rouvrir ce vide.
+# Ici : tete crane -> menton egalisee a NOEL_TETE_H (la taille des cartes S1
+# ordinaires), menton cale a NOEL_MENTON_Y, et l'echelle ne descend jamais sous celle
+# ou les epaules couvrent toute la largeur de la carte.
+NOEL_TETE_H = 0.60
+NOEL_MENTON_Y = 850
+# Menton mesure a la main, en fraction de la hauteur de l'image source, la ou la
+# detection par etranglement du cou se trompe : les tresses de Tobie elargissent le
+# cou et font prendre la bouche pour le menton ; idem, en moins marque, pour Bosquet.
+NOEL_MENTON_FORCE = {"noel_12": 0.65, "noel_16": 0.625}
+
 LOGO_SIZE = 180           # taille de l'ecusson dans le bandeau
 DISC_R = 108              # rayon du disque blanc sous l'ecusson (suit la taille du logo)
 
@@ -463,7 +479,12 @@ def _cadre_buste(art_src):
     cx = ((haut_tete[0] + haut_tete[2]) / 2 if haut_tete else (sb[0] + sb[2]) / 2)
     x = int(round(W / 2 - cx))
     y = BUSTE_MENTON_Y - int(round(y_menton * k)) - sb[1]
+    return _poser(scaled, x, y)
 
+
+def _poser(scaled, x, y):
+    """Calque W x H avec `scaled` colle en (x, y), coordonnees negatives comprises
+    (alpha_composite() n'accepte pas de destination hors cadre)."""
     art = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     sx, sy = max(0, -x), max(0, -y)
     dx, dy = max(0, x), max(0, y)
@@ -474,7 +495,44 @@ def _cadre_buste(art_src):
     return art
 
 
-def compose_v2(cutout, nom, club, rarete, poste="", zoom=PLAYER_ZOOM, cadrage=None):
+def _cadre_noel(art_src, menton=None):
+    """Cadrage des portraits de Noel -> calque W x H (cf. NOEL_TETE_H).
+
+    `menton` : y du menton en fraction de la hauteur source, pour forcer une mesure
+    quand la detection automatique se trompe (cf. NOEL_MENTON_FORCE)."""
+    alpha = art_src.getchannel("A")
+    bb = _bbox_opaque(alpha) or (0, 0, *art_src.size)
+    if menton is not None:
+        y_menton = max(1, int(menton * art_src.height) - bb[1])
+    else:
+        y_menton = _menton(alpha, bb)[0]
+
+    # Etendue des epaules = largeur opaque de la source (et non ses dernieres lignes :
+    # le detourage y laisse parfois une echancrure, Honrubia n'y fait que 600 px).
+    # Au-dessous de l'echelle ou elle couvre l'interieur de la bordure noire, du vide
+    # apparait sur les cotes : c'est un plancher, la taille de tete passe au-dessus.
+    # La bordure masque deja BORDER px de chaque cote, d'ou un peu de marge.
+    k_couv = (W - 2 * BORDER) / max(1, bb[2] - bb[0])
+    k = max((H * NOEL_TETE_H) / y_menton, k_couv)
+
+    scaled = art_src.resize((max(1, round(art_src.width * k)),
+                             max(1, round(art_src.height * k))), Image.Resampling.LANCZOS)
+    sa = scaled.getchannel("A")
+    sb = _bbox_opaque(sa) or (0, 0, *scaled.size)
+    # Centre sur la tete (comme le profil buste), puis ramene pour que les epaules
+    # couvrent la carte d'un bord a l'autre.
+    haut_tete = _bbox_opaque(sa, (0, sb[1], scaled.width,
+                                  min(scaled.height, sb[1] + max(1, int(y_menton * k)))))
+    cx = ((haut_tete[0] + haut_tete[2]) / 2 if haut_tete else (sb[0] + sb[2]) / 2)
+    x = int(round(W / 2 - cx))
+    x0, x1 = round(bb[0] * k), round(bb[2] * k)
+    x = min(BORDER - x0, max(W - BORDER - x1, x))
+    y = NOEL_MENTON_Y - int(round(y_menton * k)) - sb[1]
+    return _poser(scaled, x, y)
+
+
+def compose_v2(cutout, nom, club, rarete, poste="", zoom=PLAYER_ZOOM, cadrage=None,
+               menton=None):
     """Compose la carte (PIL RGBA) layout v2 : joueur detoure (dezoom `zoom`, cale
     sur sa bbox alpha — centre sur le joueur et non sur l'image, sommet du crane a
     PLAYER_TOP_MARGIN sous le liseré) sur fond radial de rarete, fondu en pied, puis
@@ -494,6 +552,8 @@ def compose_v2(cutout, nom, club, rarete, poste="", zoom=PLAYER_ZOOM, cadrage=No
     art_src = _crop_to_ratio(cutout.convert("RGBA"), W / H)
     if cadrage == "buste":
         art = _cadre_buste(art_src)
+    elif cadrage == "noel":
+        art = _cadre_noel(art_src, menton)
     elif zoom >= 1.0:
         art = art_src.resize((W, H), Image.Resampling.LANCZOS)
     else:
@@ -654,14 +714,18 @@ async def get_card_bytes(card, session=None):
     # tools/finalize_s2.py fait valider (tetes plus petites, vide aux epaules).
     # Le profil mesure la silhouette dans le canal alpha : il lui faut un vrai
     # detourage, jamais un portrait brut telecharge en repli.
-    cadrage = "buste" if (is_cutout and card.get("saison") == 2) else None
+    cadrage = None
+    if is_cutout and card.get("rarete") == "Noël":
+        cadrage = "noel"
+    elif is_cutout and card.get("saison") == 2:
+        cadrage = "buste"
     return await asyncio.to_thread(_render_and_cache, art, card, zoom, path, cadrage)
 
 
 def _render_and_cache(art, card, zoom, path, cadrage=None):
     """Rendu + ecriture du cache. Synchrone : appele via asyncio.to_thread."""
     img = compose_v2(art, card["nom"], card["club"], card["rarete"], card.get("poste", ""),
-                     zoom=zoom, cadrage=cadrage)
+                     zoom=zoom, cadrage=cadrage, menton=NOEL_MENTON_FORCE.get(card["id"]))
     buf = io.BytesIO()
     img.convert("RGB").save(buf, format="PNG")
     data = buf.getvalue()
