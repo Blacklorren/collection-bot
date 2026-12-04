@@ -6,6 +6,11 @@ qui portait la date/heure de chaque match, s'appelle désormais
 participants n'ont pas bougé, d'où un scraping qui remontait bien 13 lignes
 mais 0 match exploitable.
 
+Le site ne rend l'horaire d'une ligne qu'une fois celle-ci visible à l'écran :
+dans Browserless, les matchs sous la ligne de flottaison n'avaient donc pas
+d'horaire. On lit d'abord le timestamp UTC du flux embarqué dans la page, et
+le texte affiché ne sert plus que de secours.
+
 Tout ce qui dépend de la structure du site est regroupé ici : les sélecteurs
 (avec les anciens noms gardés en secours), le parsing de l'horaire et la
 détection du fuseau. Ce module ne dépend ni de discord ni de la base, il est
@@ -34,6 +39,16 @@ DATE_TIME_RE = re.compile(r"(\d{1,2})\.(\d{1,2})\.?(\d{4})?\D+?(\d{1,2}):(\d{2})
 TIME_ONLY_RE = re.compile(r"^(\d{1,2}):(\d{2})$")
 
 EVENT_ID_PREFIX_RE = re.compile(r"^g_\d+_")
+
+# Flux de données embarqué dans la page (`cjs.initialFeeds[...]`) :
+# « AA÷<id du match>¬AD÷<timestamp Unix UTC>¬ ».
+# C'est la source la plus fiable : le site n'affiche l'horaire d'une ligne
+# (`wcl-stageTime`) que lorsqu'elle entre dans le viewport, donc dans un
+# navigateur headless les lignes sous la ligne de flottaison n'ont pas d'horaire
+# dans le DOM. Le flux, lui, est complet, et en UTC quel que soit le fuseau.
+FEED_EVENT_TIME_RE = re.compile(r"AA÷([A-Za-z0-9]+)¬AD÷(\d{9,11})¬")
+# Bloc des matchs à venir dans ce flux (les autres blocs portent les résultats).
+FIXTURES_FEED_RE = re.compile(r"initialFeeds\[['\"]fixtures['\"]\]\s*=\s*\{\s*data:\s*`([^`]*)`")
 
 # Injecté par Browserless (`addScriptTag`) : livescore.in rend les horaires dans
 # le fuseau du navigateur, qu'on ne contrôle pas depuis l'API REST. On fait donc
@@ -157,19 +172,49 @@ def extract_event_id(container):
     return EVENT_ID_PREFIX_RE.sub("", container.get("id", "") or "").strip()
 
 
-def parse_match_row(container, today):
+def extract_feed_start_times(html):
+    """{id du match: datetime UTC} lu dans le flux embarqué de la page."""
+    times = {}
+    for event_id, timestamp in FEED_EVENT_TIME_RE.findall(html or ""):
+        try:
+            times.setdefault(event_id, datetime.fromtimestamp(int(timestamp), tz=timezone.utc))
+        except (OverflowError, OSError, ValueError):
+            continue
+    return times
+
+
+def has_initial_feeds(html):
+    """Faux si la page n'est pas une page livescore normale (blocage, captcha…)."""
+    return "initialFeeds" in (html or "")
+
+
+def count_feed_fixtures(html):
+    """Nombre de matchs à venir annoncés par le flux (0 si aucun bloc fixtures)."""
+    found = FIXTURES_FEED_RE.search(html or "")
+    if not found:
+        return 0
+    return found.group(1).count("AA÷")
+
+
+def parse_match_row(container, today, feed_times=None):
     """-> dict des données brutes d'une ligne, ou dict d'erreur si illisible.
 
-    On ne convertit pas en UTC ici : l'appelant applique le fuseau détecté.
+    L'horaire vient du flux embarqué (`feed_times`, déjà en UTC → clé
+    `start_utc`) quand il connaît le match ; sinon du texte affiché (clé
+    `naive_dt`, à convertir par l'appelant avec le fuseau détecté).
     """
-    time_elem = _select_first(container, TIME_SELECTORS)
-    if time_elem is None:
-        return {"error": "horaire introuvable"}
+    event_id = extract_event_id(container)
+    start_utc = (feed_times or {}).get(event_id)
 
-    raw_time = time_elem.get_text(strip=True)
-    naive_dt = parse_naive_datetime(raw_time, today)
-    if naive_dt is None:
-        return {"error": f"horaire illisible : '{raw_time}'"}
+    time_elem = _select_first(container, TIME_SELECTORS)
+    raw_time = time_elem.get_text(strip=True) if time_elem is not None else ""
+    naive_dt = None
+    if start_utc is None:
+        if time_elem is None:
+            return {"error": "horaire introuvable (ni flux, ni DOM)"}
+        naive_dt = parse_naive_datetime(raw_time, today)
+        if naive_dt is None:
+            return {"error": f"horaire illisible : '{raw_time}'"}
 
     home = _select_first(container, HOME_SELECTORS)
     away = _select_first(container, AWAY_SELECTORS)
@@ -178,7 +223,6 @@ def parse_match_row(container, today):
 
     team1 = home.get_text(strip=True)
     team2 = away.get_text(strip=True)
-    event_id = extract_event_id(container)
     if not team1 or not team2 or not event_id:
         return {"error": f"données incomplètes (team1={team1!r}, team2={team2!r}, id={event_id!r})"}
 
@@ -186,6 +230,7 @@ def parse_match_row(container, today):
         "team1": team1,
         "team2": team2,
         "event_id": event_id,
+        "start_utc": start_utc,
         "naive_dt": naive_dt,
         "raw_time": raw_time,
     }
