@@ -113,6 +113,17 @@ class HandnewsBot(commands.Bot):
 
     async def setup_hook(self):
         """Charge tous les cogs au démarrage."""
+        # Cache des cartes : on retire les rendus d'anciennes versions avant que les cogs
+        # ne commencent à en écrire de nouveaux (sinon le volume se remplit à chaque
+        # changement de DESIGN_VERSION).
+        try:
+            from utils import card_renderer
+            n, octets = await asyncio.to_thread(card_renderer.purge_stale_cache)
+            if n:
+                print(f"🧹 Cache des cartes : {n} anciens rendus supprimés ({octets / 1e6:.1f} Mo)")
+        except Exception as e:
+            print(f"⚠️ Purge du cache des cartes impossible : {e}")
+
         # Charger les cogs existants
         await self.load_extension('cogs.collection_cog')
         print("✅ Cog Collection chargé")

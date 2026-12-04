@@ -164,7 +164,7 @@ async def generate_club_album(club_name, all_cards_in_club, owned_card_ids):
             data = results[i]
 
             if data:
-                # Carte possédée : PNG composé (bytes) -> redimensionnement propre
+                # Carte possédée : rendu composé (bytes) -> redimensionnement propre
                 rendered = Image.open(io.BytesIO(data)).convert("RGB").resize(
                     (CARD_WIDTH, CARD_HEIGHT), Image.Resampling.LANCZOS)
                 final_img.paste(rendered, (x, y))

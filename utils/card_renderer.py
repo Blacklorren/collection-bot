@@ -6,7 +6,7 @@ a droite (bas-droite).
 Expose :
 - compose_v2(cutout, nom, club, rarete, poste) -> PIL.Image  (rendu pur, synchrone, layout actif)
 - compose(portrait, nom, club, rarete) -> PIL.Image          (ancien layout v1, conserve)
-- get_card_bytes(card, session=None) -> bytes | None          (cutout/portrait + rend + cache disque)
+- get_card_bytes(card, session=None) -> bytes | None          (WebP ; cutout/portrait + rend + cache disque)
 """
 import asyncio
 import io
@@ -29,8 +29,15 @@ CACHE_DIR = (os.path.join(_DATA_DIR, "card_cache")
              if os.path.isdir(_DATA_DIR)
              else os.path.join(ROOT, "assets", "card_cache"))
 
-# Incrementer pour invalider le cache disque quand le design change
+# Incrementer pour invalider le cache disque quand le design change. Les fichiers des
+# versions precedentes sont supprimes au demarrage (purge_stale_cache) : sans ca, chaque
+# changement de version laissait l'ancien cache entier sur le volume Railway.
 DESIGN_VERSION = "v8"
+
+# Format du cache et des images envoyees. WebP plutot que PNG : un rendu PNG sans perte
+# de 992x1240 pese 1 a 2 Mo, et le volume Railway est limite a 500 Mo.
+CACHE_EXT = "webp"
+WEBP_QUALITY = 90
 
 W, H = 992, 1240
 R = 40          # rayon des coins (carte, layout v1)
@@ -641,11 +648,34 @@ def compose_v2(cutout, nom, club, rarete, poste="", zoom=PLAYER_ZOOM, cadrage=No
 
 
 def _cache_path(card_id):
-    return os.path.join(CACHE_DIR, f"{DESIGN_VERSION}_{card_id}.png")
+    return os.path.join(CACHE_DIR, f"{DESIGN_VERSION}_{card_id}.{CACHE_EXT}")
+
+
+def purge_stale_cache():
+    """Supprime du cache disque tout ce que _cache_path ne produit plus : versions de
+    design precedentes et ancien format PNG. Renvoie (fichiers supprimes, octets liberes).
+    Synchrone : a appeler via asyncio.to_thread."""
+    prefix, suffix = f"{DESIGN_VERSION}_", f".{CACHE_EXT}"
+    removed = freed = 0
+    try:
+        entries = list(os.scandir(CACHE_DIR))
+    except OSError:
+        return 0, 0
+    for entry in entries:
+        if not entry.is_file() or (entry.name.startswith(prefix) and entry.name.endswith(suffix)):
+            continue
+        try:
+            size = entry.stat().st_size
+            os.remove(entry.path)
+        except OSError:
+            continue
+        removed += 1
+        freed += size
+    return removed, freed
 
 
 def _read_cache(path):
-    """Lit le PNG en cache, ou None. Synchrone : appele via asyncio.to_thread."""
+    """Lit le rendu en cache, ou None. Synchrone : appele via asyncio.to_thread."""
     try:
         with open(path, "rb") as f:
             return f.read()
@@ -676,7 +706,7 @@ def _load_cutout(card_id):
 
 
 async def get_card_bytes(card, session=None):
-    """Renvoie le PNG (bytes) de la carte composee (layout v2), cache disque par id+version.
+    """Renvoie l'image WebP (bytes) de la carte composee (layout v2), cache disque par id+version.
 
     Utilise le portrait detoure `assets/cutouts/<id>.webp` s'il existe ; sinon retombe
     sur le portrait brut telecharge (plein cadre). `session` : aiohttp.ClientSession
@@ -727,7 +757,7 @@ def _render_and_cache(art, card, zoom, path, cadrage=None):
     img = compose_v2(art, card["nom"], card["club"], card["rarete"], card.get("poste", ""),
                      zoom=zoom, cadrage=cadrage, menton=NOEL_MENTON_FORCE.get(card["id"]))
     buf = io.BytesIO()
-    img.convert("RGB").save(buf, format="PNG")
+    img.convert("RGB").save(buf, format="WEBP", quality=WEBP_QUALITY, method=4)
     data = buf.getvalue()
 
     try:
