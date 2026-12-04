@@ -108,11 +108,25 @@ except Exception:
     LIVESCORE_SOURCE_TZ_NAME = 'UTC'
     LIVESCORE_SOURCE_TZ = pytz.utc
 
+
+# --- Alertes de casse du scraping ---
+# Salon où signaler une casse : BOT_ALERT_CHANNEL_ID s'il est défini, sinon le
+# salon texte nommé BOT_ALERT_CHANNEL_NAME (« bot ») de la guild.
+BOT_ALERT_CHANNEL_ID = int(os.getenv('BOT_ALERT_CHANNEL_ID')) if os.getenv('BOT_ALERT_CHANNEL_ID') else None
+BOT_ALERT_CHANNEL_NAME = os.getenv('BOT_ALERT_CHANNEL_NAME', 'bot')
+# Une même panne (mêmes compétitions, même type d'erreur) n'est re-signalée
+# qu'après ce délai : la boucle des résultats tourne toutes les 2 h le soir.
+ALERT_REPEAT_AFTER = timedelta(hours=6)
+
+
 class EventsCog(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
         self.seen_articles = set()
         self.first_check = True
+        self._scrape_issues = []       # [(compétition, message)] du passage en cours
+        self._last_fetch_error = None  # dernière erreur HTTP Browserless
+        self._last_alerts = {}         # signature -> date du dernier envoi
         
         # 1. LISTE COMPLÈTE
         self.COMPETITIONS = [
@@ -235,6 +249,65 @@ class EventsCog(commands.Cog):
         except Exception as e:
             print(f"❌ (RSS) Envoi impossible : {type(e).__name__} : {e}")
 
+    # --- ALERTES ---
+
+    def _report_scrape_issue(self, competition_name, message, kind=None, bucket=None):
+        """Note une casse du scraping, envoyée en un seul message en fin de passage.
+
+        `kind` résume le type de panne (sans détail variable) : c'est lui qui
+        sert à ne pas renvoyer la même alerte à chaque passage. `bucket` sépare
+        la boucle des résultats de celle des matchs, qui peuvent se chevaucher.
+        """
+        target = self._scrape_issues if bucket is None else bucket
+        target.append((competition_name, message, kind or message))
+
+    def _find_alert_channel(self):
+        if BOT_ALERT_CHANNEL_ID:
+            channel = self.bot.get_channel(BOT_ALERT_CHANNEL_ID)
+            if channel:
+                return channel
+        guild = self.bot.get_guild(self.bot.guild_id)
+        if guild:
+            return discord.utils.get(guild.text_channels, name=BOT_ALERT_CHANNEL_NAME)
+        return None
+
+    async def _flush_scrape_alert(self, title, issues=None):
+        """Poste les casses accumulées dans #bot (une fois par panne et par 6 h)."""
+        if issues is None:
+            issues, self._scrape_issues = self._scrape_issues, []
+        if not issues:
+            return
+
+        signature = (title, tuple(sorted({(comp, kind) for comp, _, kind in issues})))
+        now = datetime.now(timezone.utc)
+        last = self._last_alerts.get(signature)
+        if last and now - last < ALERT_REPEAT_AFTER:
+            print(f"🔕 (ALERTE) {title} : déjà signalé à {last:%H:%M} UTC, pas de nouveau message")
+            return
+
+        channel = self._find_alert_channel()
+        if channel is None:
+            print(f"❌ (ALERTE) Salon d'alerte introuvable (BOT_ALERT_CHANNEL_ID / #{BOT_ALERT_CHANNEL_NAME})")
+            return
+
+        lines = [f"**{comp}** — {message}" for comp, message, _ in issues]
+        description = "\n".join(lines)
+        if len(description) > 3900:
+            description = description[:3900] + "\n…"
+        embed = discord.Embed(
+            title=f"⚠️ {title}",
+            description=description,
+            color=discord.Color.red(),
+            timestamp=now,
+        )
+        embed.set_footer(text="Détails complets dans les logs du bot")
+        try:
+            await channel.send(embed=embed)
+            self._last_alerts[signature] = now
+            print(f"🚨 (ALERTE) {len(issues)} problème(s) signalé(s) dans #{channel.name}")
+        except Exception as e:
+            print(f"❌ (ALERTE) Envoi impossible : {type(e).__name__} : {e}")
+
     # --- SCRAPING ---
 
     async def _fetch_rendered_html(self, url, competition_name, with_tz_probe=True):
@@ -259,12 +332,14 @@ class EventsCog(commands.Cog):
                 if response.status != 200:
                     body = (await response.text())[:200]
                     print(f"❌ (SCRAPING) [{competition_name}] Erreur HTTP {response.status} : {body}")
+                    self._last_fetch_error = f"HTTP {response.status} : {body[:120]}"
                     return None
                 return await response.text()
 
     async def scrape_livescore_matches(self, url, competition_name, teams_filter=None):
         if not BROWSERLESS_API_TOKEN:
             print(f"❌ (SCRAPING) [{competition_name}] Token Browserless manquant")
+            self._report_scrape_issue(competition_name, "token Browserless manquant (`BROWSERLESS_API_TOKEN`)")
             return []
 
         print(f"🔍 (SCRAPING) [{competition_name}] Démarrage du scraping : {url}")
@@ -272,12 +347,28 @@ class EventsCog(commands.Cog):
         paris_tz = pytz.timezone('Europe/Paris')
 
         try:
+            self._last_fetch_error = None
             html = await self._fetch_rendered_html(url, competition_name)
             if html is None:
                 html = await self._fetch_rendered_html(url, competition_name, with_tz_probe=False)
             if html is None:
+                error = self._last_fetch_error or "réponse vide"
+                self._report_scrape_issue(
+                    competition_name, f"Browserless en échec : {error}",
+                    kind=f"browserless {error.split(' :')[0]}",
+                )
                 return matches
             print(f"📄 (SCRAPING) [{competition_name}] HTML reçu: {len(html)} caractères")
+
+            if not livescore.has_initial_feeds(html):
+                # Pas une page livescore normale : blocage, captcha, page d'erreur…
+                print(f"❌ (SCRAPING) [{competition_name}] Page inattendue (aucun flux de données)")
+                self._report_scrape_issue(
+                    competition_name,
+                    f"page inattendue (aucun flux de données, {len(html)} caractères) : blocage ou refonte du site ?",
+                    kind="page inattendue",
+                )
+                return matches
 
             soup = BeautifulSoup(html, 'html.parser')
             now_paris = datetime.now(paris_tz)
@@ -289,15 +380,31 @@ class EventsCog(commands.Cog):
                 source_tz, tz_label = LIVESCORE_SOURCE_TZ, f"{LIVESCORE_SOURCE_TZ_NAME} (repli, sonde absente)"
             print(f"🕒 (SCRAPING) [{competition_name}] Horaires de la page lus en {tz_label}")
 
+            feed_times = livescore.extract_feed_start_times(html)
             containers, selector = livescore.find_match_rows(soup)
-            print(f"📦 (SCRAPING) [{competition_name}] Conteneurs trouvés: {len(containers)} ({selector})")
+            print(f"📦 (SCRAPING) [{competition_name}] Conteneurs trouvés: {len(containers)} ({selector}), horaires dans le flux: {len(feed_times)}")
             if not containers:
                 print(f"📝 (SCRAPING) [{competition_name}] Extrait page: {soup.get_text(' ', strip=True)[:300]}...")
+                announced = livescore.count_feed_fixtures(html)
+                if announced:
+                    # Le flux annonce des matchs mais aucune ligne n'est trouvée :
+                    # les sélecteurs de lignes ne correspondent plus au DOM.
+                    self._report_scrape_issue(
+                        competition_name,
+                        f"aucune ligne de match trouvée alors que le flux en annonce {announced} : sélecteurs à revoir",
+                        kind="0 ligne",
+                    )
                 return matches
+            if not feed_times:
+                self._report_scrape_issue(
+                    competition_name,
+                    "flux d'horaires introuvable, repli sur l'affichage (les matchs hors écran seront perdus)",
+                    kind="flux absent",
+                )
 
             skipped = []
             for idx, container in enumerate(containers):
-                row = livescore.parse_match_row(container, now_paris.date())
+                row = livescore.parse_match_row(container, now_paris.date(), feed_times)
                 if "error" in row:
                     skipped.append(f"#{idx} {row['error']}")
                     continue
@@ -308,7 +415,12 @@ class EventsCog(commands.Cog):
                 ):
                     continue
 
-                start_time_utc = livescore.localize(row["naive_dt"], source_tz).astimezone(timezone.utc)
+                if row["start_utc"] is not None:
+                    start_time_utc = row["start_utc"]
+                    origin = f"flux, page: '{row['raw_time'] or '—'}'"
+                else:
+                    start_time_utc = livescore.localize(row["naive_dt"], source_tz).astimezone(timezone.utc)
+                    origin = f"page: '{row['raw_time']}'"
                 shown = start_time_utc.astimezone(paris_tz).strftime('%d/%m %H:%M')
 
                 if now_utc < start_time_utc < limit_date_utc:
@@ -318,7 +430,7 @@ class EventsCog(commands.Cog):
                         "event_id": row["event_id"],
                         "competition": competition_name
                     })
-                    print(f"✅ (SCRAPING) [{competition_name}] {team1} vs {team2} — {shown} Paris (page: '{row['raw_time']}')")
+                    print(f"✅ (SCRAPING) [{competition_name}] {team1} vs {team2} — {shown} Paris ({origin})")
                 else:
                     print(f"⏭️ (SCRAPING) [{competition_name}] Hors fenêtre 7j : {team1} vs {team2} — {shown} Paris")
 
@@ -328,11 +440,21 @@ class EventsCog(commands.Cog):
                     # Plus rien ne matche : le DOM a encore bougé, on loggue une
                     # empreinte de ligne pour pouvoir corriger les sélecteurs.
                     print(f"🔬 (SCRAPING) [{competition_name}] {livescore.describe_row(containers[0])}")
+                details = " | ".join(skipped[:3]) + (" | …" if len(skipped) > 3 else "")
+                self._report_scrape_issue(
+                    competition_name,
+                    f"{len(skipped)}/{len(containers)} ligne(s) ignorée(s) : {details}",
+                    kind="lignes ignorées",
+                )
 
             print(f"🎯 (SCRAPING) [{competition_name}] Total matchs extraits: {len(matches)}")
             return matches
         except Exception as e:
             print(f"❌ (SCRAPING) Erreur {competition_name}: {e}")
+            self._report_scrape_issue(
+                competition_name, f"exception {type(e).__name__} : {str(e)[:200]}",
+                kind=f"exception {type(e).__name__}",
+            )
             import traceback
             traceback.print_exc()
             return []
@@ -402,7 +524,8 @@ class EventsCog(commands.Cog):
 
         print(f"✅ (MATCHES) Guild trouvée: {guild.name} (ID: {guild.id})")
         print(f"🔍 (MATCHES) Vérification (Mises à jour + Nouveautés)...")
-        
+
+        self._scrape_issues = []
         try:
             all_scraped_matches = []
             for comp in self.COMPETITIONS:
@@ -537,9 +660,18 @@ class EventsCog(commands.Cog):
             print(f"❌ (MATCHES) Erreur boucle : {e}")
             import traceback
             traceback.print_exc()
+            self._report_scrape_issue("Synchro des matchs", f"exception {type(e).__name__} : {str(e)[:200]}",
+                                      kind=f"exception {type(e).__name__}")
+        finally:
+            await self._flush_scrape_alert("Scraping des matchs en échec")
 
     # --- RESULTATS ---
-    async def get_match_result(self, event_id):
+    async def get_match_result(self, event_id, issues=None):
+        """Score « x-y » si le match est terminé, sinon None.
+
+        Les pannes (HTTP, exception) sont notées dans `issues` pour l'alerte.
+        """
+        issues = [] if issues is None else issues
         match_url = f"https://www.livescore.in/fr/match/{event_id}/"
         payload = {
             "url": match_url,
@@ -555,6 +687,8 @@ class EventsCog(commands.Cog):
                         # matchs sans résultat sans aucune trace.
                         body = (await resp.text())[:200]
                         print(f"❌ (RESULTATS) Match {event_id} : HTTP {resp.status} : {body}")
+                        self._report_scrape_issue("Résultats", f"match `{event_id}` : Browserless HTTP {resp.status} : {body[:120]}",
+                                                  kind=f"browserless HTTP {resp.status}", bucket=issues)
                         return None
                     html = await resp.text()
             soup = BeautifulSoup(html, 'html.parser')
@@ -567,6 +701,8 @@ class EventsCog(commands.Cog):
             return f"{scores[0]}-{scores[1]}"
         except Exception as e:
             print(f"❌ (RESULTATS) Match {event_id} : {type(e).__name__} : {e}")
+            self._report_scrape_issue("Résultats", f"match `{event_id}` : {type(e).__name__} : {str(e)[:150]}",
+                                      kind=f"exception {type(e).__name__}", bucket=issues)
             return None
 
     async def update_discord_event_with_result(self, discord_event_id, team1, team2, score):
@@ -588,10 +724,19 @@ class EventsCog(commands.Cog):
         if not matches: return 0
         pronos_cog = self.bot.get_cog('PronosticsCog')
         count = 0
+        issues = []
+        try:
+            count = await self._process_results(matches, pronos_cog, issues)
+        finally:
+            await self._flush_scrape_alert("Récupération des résultats en échec", issues)
+        return count
+
+    async def _process_results(self, matches, pronos_cog, issues):
+        count = 0
         for m in matches:
             match = dict(m)
             try:
-                res = await self.get_match_result(match['event_id'])
+                res = await self.get_match_result(match['event_id'], issues)
                 if res:
                     # Les points d'abord : process_match_result enregistre le résultat
                     # ET crédite les pronostiqueurs. L'appeler AVANT update_match_result
@@ -608,6 +753,8 @@ class EventsCog(commands.Cog):
                     await asyncio.sleep(5)
             except Exception as e:
                 print(f"❌ (RESULTATS) Match {match.get('id')} : {type(e).__name__} : {e}")
+                self._report_scrape_issue("Résultats", f"match #{match.get('id')} : {type(e).__name__} : {str(e)[:150]}",
+                                          kind=f"exception {type(e).__name__}", bucket=issues)
         return count
 
     @tasks.loop(seconds=RESULTS_CHECK_INTERVAL)
