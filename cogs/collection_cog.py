@@ -778,7 +778,8 @@ class CollectionCog(commands.Cog):
         except Exception:
             data = None
         if data:
-            return discord.File(io.BytesIO(data), filename="card.png"), "attachment://card.png"
+            name = f"card.{card_renderer.CACHE_EXT}"
+            return discord.File(io.BytesIO(data), filename=name), f"attachment://{name}"
         return None, card.get('image_url')
 
     async def _reveal_each(self, edit, uid, packs):
