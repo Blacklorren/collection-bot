@@ -531,7 +531,11 @@ class CollectionCog(commands.Cog):
                 "`/historique_duel` — les derniers duels joués.",
                 "`/classement_duel` — le classement Elo.",
                 f"*Un match ne rapporte que de l'Elo. Les packs tombent en fin de journée, "
-                f"par paliers d'adversaires **distincts** battus : {recompense}.*",
+                f"par paliers d'adversaires **distincts** battus : {recompense}. "
+                f"Une victoire ne compte que si l'équipe adverse vaut au moins "
+                f"**{round(_const('duel_engine', 'PACK_MIN_POWER_RATIO', 0.75) * 100)} %** de la tienne.*",
+                "*En défense, tu ne perds jamais d'Elo — et une défense qui tient te rapporte "
+                "les points perdus par l'attaquant.*",
             ), inline=False)
 
             embed.add_field(
@@ -599,8 +603,10 @@ class CollectionCog(commands.Cog):
         count = min(requested, affordable, MAX_BULK_BUY)
         cost = count * PACK_COST
 
-        database.update_points(uid, -cost)
-        database.add_pack(uid, count)
+        if not database.buy_packs(uid, count, PACK_COST):
+            return await interaction.response.send_message(
+                "❌ Ton solde a changé entre-temps, l'achat n'a pas eu lieu. Réessaie.",
+                ephemeral=True)
         new_pts = pts - cost
 
         note = ""

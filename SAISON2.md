@@ -25,6 +25,7 @@ test, ouverture publique automatique le **25 août 2026**). Voir `beta.py`.
 | 7 | **Duel ASYNCHRONE** (plus d'acceptation, défense auto, Elo à sens unique) | `duel_engine.py`, `database.py`, `cogs/duel_cog.py` | ✅ testé hors-ligne · ⚠️ à tester en vrai |
 | 8 | **Économie : packs en fin de journée** (plus de points par match, 6 matchs/jour, 3 adversaires = 1 pack, 5 = 2 packs) | `duel_engine.py`, `database.py` (`duel_daily_rewards`), `cogs/duel_cog.py` | ✅ testé hors-ligne · ⚠️ à tester en vrai |
 | 8 | **Anti-farm : `COUNT(DISTINCT)` sur les adversaires battus** (rebattre la même cible ne compte qu'une fois) | `database.py`, `duel_engine.py`, `cogs/duel_cog.py` | ✅ testé hors-ligne · ⚠️ à tester en vrai |
+| 9 | **Audit du 5 déc. 2026** : seuil de puissance 75 % pour les packs, défense tenue = Elo récupéré, classement Elo borné à la saison (`DEBUT_SAISON_DUELS`), duel + Elo atomiques, cartes cédées retirées au lancement | `duel_engine.py`, `database.py`, `cogs/duel_cog.py` | ✅ testé hors-ligne (`tools/test_audit_points.py`) · ⚠️ à tester en vrai |
 
 **Postes : déjà présents dans `cards.json`** (champ `poste` en toutes lettres, ex.
 « Gardien », « Demi Centre »). `duel_engine.normalize_poste()` les mappe vers les
@@ -55,12 +56,17 @@ pas de bonus de poste pour elles, sans gravité.
 > elle se fait — cf. « La feuille de match » plus bas.
 - **Elo** : départ 1000, K=32, **bande DOUCE** ±150 (env `DUEL_ELO_BAND`) —
   un classé hors bande reste possible mais K passe à 8 (env `DUEL_SOFT_K`,
-  const `ELO_K_SOFT`). Plus de blocage sec. Les packs, eux, ne dépendent plus de
-  l'écart d'Elo : une victoire vaut une victoire, quelle que soit la cible.
-- **Elo À SENS UNIQUE** (`elo_apply_attacker`) : seul l'**attaquant** met son Elo
-  en jeu. Le défenseur n'a pas choisi ce match et n'était pas là pour le jouer —
-  son Elo ne bouge jamais. L'espérance reste calculée contre l'Elo du défenseur,
-  donc le barème se charge lui-même de l'anti-farm.
+  const `ELO_K_SOFT`). Plus de blocage sec. Les packs, eux, ne dépendent pas de
+  l'écart d'Elo, mais de l'écart de PUISSANCE (seuil de 75 %, voir plus bas).
+- **Elo ASYMÉTRIQUE** (`elo_apply_duel`) : seul l'**attaquant** met son Elo
+  en jeu. Le défenseur n'a pas choisi ce match — il ne **perd jamais**. L'espérance
+  reste calculée contre l'Elo du défenseur, donc le barème se charge lui-même de
+  l'anti-farm.
+  ⚠️ **Depuis le 5 décembre 2026, une défense qui TIENT rapporte** : le défenseur
+  récupère exactement les points que l'attaquant vient de perdre (transfert à somme
+  nulle). Avant, un joueur qui n'attaquait jamais restait à 1000 à vie quelle que
+  soit sa force, et l'espérance des attaquants visait un chiffre qui ne voulait rien
+  dire. Les défenses tenues ne rapportent toujours **aucun pack**.
 - **Récompenses : des PACKS, en fin de journée** (refonte du 5 septembre 2026).
   Un match ne crédite **plus aucun point** — il ne bouge que l'Elo. Les packs
   tombent une fois par nuit, par **paliers d'ADVERSAIRES DISTINCTS battus en
@@ -97,11 +103,20 @@ pas de bonus de poste pour elles, sans gravité.
     ⚠️ **En bêta à un seul testeur, aucun pack de duel n'est atteignable** :
     l'entraînement contre le bot n'écrit rien en base. Pour tester la
     distribution, abaisser `DAILY_PACK_LADDER` à la main dans `duel_engine.py`.
-  - **Le défenseur ne gagne rien.** Ni Elo (il ne l'a jamais mis en jeu), ni
-    pack : sa défense **protège** son classement, elle ne le fait pas monter.
-    C'est l'arbitrage qui remplace l'ancien `DEFENSE_HOLD_POINTS` — payer une
-    défense qui tient revenait à rémunérer le sommeil. Il garde son MP de
-    compte-rendu, toujours plafonné à 5/jour (`DUEL_DEFENSE_DM_CAP`).
+  - **Seuil de puissance (5 décembre 2026)** : une victoire ne compte pour les
+    packs que si la défense battue pèse au moins **75 %** de l'équipe alignée par
+    l'attaquant (`PACK_MIN_POWER_RATIO`, comparé sur les puissances arrondies
+    affichées). Sans lui, une grosse collection prenait ses 2 packs à coup sûr sur
+    les cinq plus petites équipes complètes du serveur. Le seuil porte sur la compo
+    **réellement jouée** : aligner moins fort contre une petite équipe rend le match
+    équilibré, et il a alors le droit de compter. Le match reste joué (plafond de
+    6) et l'Elo bouge normalement. Le verdict est figé en base au match
+    (`duels.compte_pack`) et annoncé dans la préparation, avant de lancer.
+  - **Le défenseur ne gagne aucun pack.** Sa défense ne lui rapporte que l'Elo
+    perdu par l'attaquant (voir plus haut). C'est l'arbitrage qui remplace
+    l'ancien `DEFENSE_HOLD_POINTS` — payer une défense en packs revenait à
+    rémunérer le sommeil. Il garde son MP de compte-rendu, toujours plafonné à
+    5/jour (`DUEL_DEFENSE_DM_CAP`).
   - **Pourquoi ce changement** : l'ancien barème (+100 pts/victoire jusqu'à 10
     attaques, +35/défense jusqu'à 5) cumulé au revenu de messages
     (`DAILY_BONUS = 100` + `MAX_DAILY_MESSAGE_POINTS = 300`) permettait environ
@@ -301,12 +316,13 @@ information à cacher — c'est ce qui rend une défense automatique acceptable,
 c'est aussi pourquoi la puissance de la défense est affichée avant l'attaque.
 
 ### Ce que risque le défenseur : rien
-- Son **Elo ne bouge jamais** (`elo_apply_attacker`). En base, `elo2_before ==
-  elo2_after` : la trace le montre explicitement.
+- Son **Elo ne baisse jamais** (`elo_apply_duel`). Quand sa défense tient, il
+  récupère exactement ce que l'attaquant a perdu (depuis le 5 décembre 2026 ;
+  avant, `elo2_before == elo2_after` sur toutes les lignes).
 - Il ne **perd rien** : ni Elo, ni pack, ni carte. Il reçoit un **MP de
   compte-rendu** après chaque attaque subie (plafonné à 5/jour).
-- Il ne **gagne rien** non plus, depuis la refonte du 5 septembre 2026 : une
-  défense qui tient protège son classement, elle ne le fait pas monter.
+- Il ne **gagne aucun pack** : une défense qui tient lui rapporte de l'Elo,
+  jamais de quoi ouvrir des cartes.
 - Conséquence voulue : se faire attaquer pendant son sommeil est **neutre**.
   Jamais une punition — c'est ce qui rend l'asymétrie acceptable — mais jamais
   un revenu passif non plus : les packs se gagnent en attaquant.
@@ -431,10 +447,12 @@ libéré, libellés, plafond des 25, collection vide, et le repère d'écart.
 - **`/ma_defense`** : consultation de sa propre défense automatique (éphémère).
 - `get_last_duel_lineup` ne lit que les lignes où le joueur était `joueur1` :
   reproposer sa compo de défense (générée) écraserait son dernier choix réel.
-- `get_duel_leaderboard` n'inclut que les joueurs ayant lancé au moins une
-  **attaque** classée — l'Elo ne bougeant qu'à l'attaque, classer un joueur
-  purement défensif le figerait à 1000 sans rien vouloir dire. Son bilan
-  défensif (`defenses_tenues/defenses`) est affiché à côté de son ratio d'attaque.
+- `get_duel_leaderboard` n'inclut que les joueurs dont l'Elo a joué **cette
+  saison** (`DEBUT_SAISON_DUELS`) : au moins une **attaque** classée, ou une
+  **défense tenue** (elle rapporte de l'Elo depuis le 5 décembre 2026). Un joueur
+  qui n'a fait que perdre en défense resterait à 1000 sans rien vouloir dire. Les
+  bilans (`defenses_tenues/defenses`, victoires/matchs) ne comptent eux aussi que
+  la saison en cours.
 
 ---
 

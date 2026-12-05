@@ -593,13 +593,15 @@ class EventsCog(commands.Cog):
             try:
                 res = await self.get_match_result(match['event_id'])
                 if res:
-                    # Les points d'abord : process_match_result enregistre le résultat
-                    # ET crédite les pronostiqueurs. L'appeler AVANT update_match_result
-                    # évite de marquer le match comme traité sans avoir payé personne.
-                    if pronos_cog:
-                        pronos_cog.process_match_result(match['id'], res)
-                    else:
-                        database.update_match_result(match['id'], res, res)
+                    # process_match_result enregistre le résultat ET règle les pronos
+                    # dans la même transaction. Sans le cog pronos, on n'écrit RIEN :
+                    # l'ancien repli stockait le score (« 25-23 ») à la place du
+                    # résultat (« 1 »), et le match, marqué traité, n'était jamais payé.
+                    # Laissé sans résultat, il sera repris au prochain passage.
+                    if not pronos_cog:
+                        print(f"⚠️ (RESULTATS) Match {match['id']} : cog pronostics absent, résultat différé.")
+                        continue
+                    pronos_cog.process_match_result(match['id'], res)
 
                     await self.update_discord_event_with_result(
                         match['discord_event_id'], match['equipe1'], match['equipe2'], res

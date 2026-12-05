@@ -222,6 +222,25 @@ class PronosticsCog(commands.Cog):
         if str(payload.emoji) not in PRONO_EMOJIS:
             return
 
+        with database.sqlite3.connect(database.DB_NAME) as con:
+            match = con.cursor().execute("""
+                SELECT m.id, m.pronos_fermes, m.date_match FROM matchs m
+                JOIN prono_messages pm ON m.id = pm.match_id
+                WHERE pm.message_id = ?
+            """, (payload.message_id,)).fetchone()
+        if not match:
+            return
+        match_id, fermes, date_match = match
+        # Prono fermé : la réaction retirée l'a été par le bot (réaction tardive
+        # refusée) ou ne change plus rien — le prono enregistré reste.
+        if fermes or datetime.now(timezone.utc) >= (
+                datetime.fromisoformat(date_match) - timedelta(minutes=5)):
+            return
+        # Retirer sa réaction annule le prono. Conditionné à la valeur : quand le
+        # joueur change d'avis, c'est le bot qui retire l'ANCIENNE réaction, et cet
+        # événement ne doit pas effacer le nouveau choix.
+        database.delete_pronostic(payload.user_id, match_id, PRONO_MAPPING[str(payload.emoji)])
+
     # check_pronos_closure reste INCHANGÉ
     
     @tasks.loop(minutes=1)
@@ -418,38 +437,22 @@ class PronosticsCog(commands.Cog):
         """Attend que le bot soit prêt avant de démarrer les boucles."""
         await self.bot.wait_until_ready()
 
-    # process_match_result reste INCHANGÉ
-    
     def process_match_result(self, match_id, score_str):
-        """Traite le résultat d'un match et attribue les points."""
-        try:
-            # Parser le score (format: "25-23")
-            score_parts = score_str.split('-')
-            if len(score_parts) != 2:
-                return None
-                
-            score1 = int(score_parts[0])
-            score2 = int(score_parts[1])
-            
-            # Déterminer le résultat
-            if score1 > score2:
-                resultat = "1"
-            elif score1 < score2:
-                resultat = "2"
-            else:
-                resultat = "N"
-            
-            # Mettre à jour le match
-            database.update_match_result(match_id, resultat, score_str)
-            
-            # Attribuer les points
-            database.attribute_points_for_match(match_id, resultat, POINTS_BON_PRONO)
-            
-            return resultat
-            
-        except Exception as e:
-            print(f"❌ (PRONOS) Erreur traitement résultat: {e}")
+        """Enregistre le résultat d'un match et règle les pronostics.
+
+        Rejouable : appelé sur un match déjà réglé, il CORRIGE (reprend les points
+        versés à tort, paie les nouveaux bons pronos) au lieu de payer deux fois.
+
+        Retourne None si le score est illisible, sinon un dict :
+        {"resultat": "1"|"N"|"2", "trouve": bool, "credites": n, "debites": n}.
+        """
+        resultat = database.resultat_from_score(score_str)
+        if resultat is None:
             return None
+        bilan = database.settle_match_result(match_id, resultat, score_str, POINTS_BON_PRONO)
+        if bilan is None:
+            return {"resultat": resultat, "trouve": False, "credites": 0, "debites": 0}
+        return {"resultat": resultat, "trouve": True, **bilan}
 
     # NOUVELLES COMMANDES basées sur la semaine
     
@@ -600,14 +603,20 @@ class PronosticsCog(commands.Cog):
         try:
             # On réutilise la logique existante pour traiter le résultat !
             # C'est la meilleure façon de garantir la cohérence.
-            resultat = self.process_match_result(match_id, score)
-            
-            if resultat:
-                await ctx.send(f"✅ Résultat `{score}` enregistré pour le match ID `{match_id}`. Les points ont été attribués.", ephemeral=True)
+            bilan = self.process_match_result(match_id, score)
+
+            if bilan is None:
+                await ctx.send(f"❌ Le format du score `{score}` est invalide. Utilisez le format `25-23`.", ephemeral=True)
+            elif not bilan["trouve"]:
+                await ctx.send(f"❌ Aucun match avec l'ID `{match_id}` (voir `!pendingmatches`).", ephemeral=True)
+            else:
+                detail = f"{bilan['credites']} joueur(s) crédité(s)"
+                if bilan["debites"]:
+                    detail += (f", {bilan['debites']} joueur(s) débité(s) "
+                               f"(points repris sur l'ancien résultat)")
+                await ctx.send(f"✅ Résultat `{score}` enregistré pour le match ID `{match_id}` : {detail}.", ephemeral=True)
                 # On peut maintenant lancer une vérification du classement
                 await self.classement_command.callback(self, ctx)
-            else:
-                await ctx.send(f"❌ Le format du score `{score}` est invalide. Utilisez le format `25-23`.", ephemeral=True)
 
         except Exception as e:
             await ctx.send(f"❌ Une erreur est survenue. L'ID de match `{match_id}` est-il correct ? Erreur: `{e}`", ephemeral=True)

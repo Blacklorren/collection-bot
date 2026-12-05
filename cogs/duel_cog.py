@@ -14,11 +14,11 @@ cadeau. Seul l'entraînement contre le bot reste ouvert à toute collection.
     à jour toute seule quand sa collection grandit, et elle est impossible à
     saboter — personne ne peut laisser une défense fantoche pour offrir des
     victoires à ses amis.
-  - Le défenseur NE RISQUE RIEN et NE GAGNE RIEN : son Elo ne bouge pas, il ne
-    perd aucun pack, et sa défense ne lui en rapporte aucun. Elle protège son
-    classement, elle ne le fait pas monter. Il reçoit un compte-rendu en MP.
-    Se faire attaquer pendant son sommeil est donc neutre — jamais une punition,
-    jamais un revenu passif non plus.
+  - Le défenseur NE PERD JAMAIS : ni Elo, ni pack. Quand sa défense tient, il
+    récupère les points d'Elo que l'attaquant vient de perdre (5 déc. 2026) — un
+    transfert, pas une création. Sa défense ne lui rapporte en revanche aucun
+    pack. Il reçoit un compte-rendu en MP. Se faire attaquer pendant son sommeil
+    n'est donc jamais une punition, et jamais un revenu en packs.
 
 RÉCOMPENSES : un match ne rapporte QUE de l'Elo. Les packs tombent une fois par
 jour, par paliers (cf duel_engine.DAILY_PACK_LADDER et la boucle
@@ -29,6 +29,8 @@ matraquant les deux ou trois collections les plus faibles du serveur. Corollaire
 la 2ᵉ attaque autorisée sur une même cible est un droit à la REVANCHE, utile
 seulement si on a perdu la première — et comme le palier haut est à 5 sur 6
 matchs, la journée garde exactement un match de marge pour cette revanche.
+Seuil de puissance (5 déc. 2026) : une victoire ne compte que si la défense battue
+pesait au moins 75 % de l'équipe alignée (duel_engine.PACK_MIN_POWER_RATIO).
 
 ÉTAT (handoff) :
   ✅ Moteur d'équilibrage   -> duel_engine.py (testé Monte-Carlo)
@@ -37,7 +39,8 @@ matchs, la journée garde exactement un match de marge pour cette revanche.
   ✅ Compo du défenseur     -> auto_lineup() sur sa collection, figée au lancement de l'attaque
   ✅ Composition MANUELLE   -> DuelPrepView / LineupPicker : l'attaquant ajuste son équipe
      slot par slot dans un menu privé (éphémère), avec un bouton « Compo automatique ».
-  ✅ Elo asymétrique        -> elo_apply_attacker() : seul l'attaquant met son Elo en jeu
+  ✅ Elo asymétrique        -> elo_apply_duel() : l'attaquant joue son Elo, le défenseur
+     ne perd jamais et récupère la mise de l'attaquant quand sa défense tient
   ✅ Compte-rendu défenseur -> MP après chaque attaque subie (plafonné)
   ✅ Classement             -> /classement_duel
   ✅ Historique             -> /historique_duel [membre] · /defenses [membre]
@@ -272,6 +275,10 @@ class LineupPicker(discord.ui.View):
             await interaction.response.send_message("⌛ Cette attaque a été annulée ou a expiré.", ephemeral=True)
             self.stop()
             return False
+        # Composer, c'est travailler sur l'attaque : sans ça, le message de
+        # préparation (300 s) expirait pendant qu'on était dans le picker, dont les
+        # clics ne réarment que son propre délai.
+        self.main_view.keep_alive()
         return True
 
     def lineup(self):
@@ -280,9 +287,10 @@ class LineupPicker(discord.ui.View):
     def _owned_cards(self):
         """Les cartes jouables possédées, dédupliquées, lues UNE fois.
 
-        Le picker se rafraîchit à chaque clic et la collection ne peut pas bouger
-        pendant la préparation : relire la base à chaque interaction ne servirait
-        qu'à payer sept requêtes pour composer une équipe."""
+        Le picker se rafraîchit à chaque clic : relire la base à chaque interaction
+        ne servirait qu'à payer sept requêtes pour composer une équipe. La
+        collection PEUT bouger pendant la préparation (un `/echange` en parallèle) :
+        c'est revérifié au lancement (`DuelCog.purge_unowned`), qui vide ce cache."""
         if self._cards is None:
             seen, cards = set(), []
             for cid in database.get_user_collection(self.user_id):
@@ -470,6 +478,14 @@ class LineupPicker(discord.ui.View):
         if not any(self.lineup().values()):
             return await interaction.response.send_message(
                 "Aligne au moins une carte (ou clique « Compo automatique »).", ephemeral=True)
+        partis = self.cog.purge_unowned(self.s)
+        if partis:
+            self._cards = None
+            self._refresh_components()
+            await interaction.response.edit_message(embed=self._embed(), view=self)
+            await interaction.followup.send(self.cog.unowned_message(partis), ephemeral=True)
+            await self.main_view.refresh()
+            return
         e = self._embed()
         e.title = "⚔️ Équipe validée — le match se joue…"
         e.color = discord.Color.green()
@@ -538,6 +554,21 @@ class DuelPrepView(discord.ui.View):
         e = discord.Embed(title=title, description=desc, color=discord.Color.blurple())
         e.add_field(name=f"⚔️ {s.attacker.display_name}", value=f"puissance **{pow_a}**", inline=True)
         e.add_field(name=def_label, value=f"puissance **{pow_d}**", inline=True)
+        # Le seuil de puissance se lit AVANT le match, recalculé à chaque changement
+        # de compo : apprendre après coup qu'une victoire ne comptait pas, c'est la
+        # découvrir une fois le match de la journée dépensé.
+        if s.ranked and not s.sparring and any(s.lineup_a.values()):
+            if E.counts_for_packs(E.team_power(s.lineup_a)[0], s.defender_power()):
+                e.add_field(name="🎁 Packs", value="Une victoire ici **compte** pour tes packs du jour.",
+                            inline=False)
+            else:
+                pct = round(E.PACK_MIN_POWER_RATIO * 100)
+                e.add_field(
+                    name="🎁 Packs",
+                    value=f"⚠️ Cette défense pèse moins de **{pct} %** de ton équipe "
+                          f"(il faudrait **{E.pack_power_floor(E.team_power(s.lineup_a)[0])}**) : "
+                          f"une victoire ne rapportera **que de l'Elo**, pas de pack.",
+                    inline=False)
         # La compo préremplie est la DERNIÈRE compo jouée : elle peut avoir vieilli de
         # plusieurs packs sans que le joueur s'en aperçoive. On ne la remplace pas
         # d'office — c'est peut-être son équipe fétiche — mais on chiffre le retard,
@@ -552,6 +583,12 @@ class DuelPrepView(discord.ui.View):
 
     def _cleanup(self):
         ACTIVE_DUELISTS.discard(self.s.attacker.id)
+
+    def keep_alive(self):
+        """Réarme le délai d'expiration. Dans discord.py 2.3, réassigner `timeout`
+        sur une vue en cours repousse son échéance à maintenant + timeout."""
+        if not self.launched and not self.s.cancelled:
+            self.timeout = self.timeout
 
     async def refresh(self):
         self._sync_optimal_btn()
@@ -581,6 +618,13 @@ class DuelPrepView(discord.ui.View):
         if not any(self.s.lineup_a.values()):
             return await interaction.response.send_message(
                 "Tu n'as aucune carte alignée : clique « Composer mon équipe ».", ephemeral=True)
+        # La compo a été figée au /defi : une carte cédée depuis par /echange ne
+        # doit pas descendre sur le terrain.
+        partis = self.cog.purge_unowned(self.s)
+        if partis:
+            self._sync_optimal_btn()
+            await interaction.response.edit_message(embed=self.build_embed(), view=self)
+            return await interaction.followup.send(self.cog.unowned_message(partis), ephemeral=True)
         await interaction.response.defer()
         await self.launch()
 
@@ -827,6 +871,32 @@ class DuelCog(commands.Cog):
             lineup = self.auto_lineup(user_id)
         return lineup
 
+    def purge_unowned(self, session):
+        """Retire de la compo de l'attaquant les cartes qu'il ne possède plus.
+
+        La compo est préparée pendant plusieurs minutes, et rien n'empêche un
+        `/echange` en parallèle : sans ce contrôle au lancement, une carte cédée
+        pouvait encore jouer — et deux comptes jouer la même carte au même moment.
+        Retourne les noms des cartes retirées (liste vide si tout est en ordre)."""
+        owned = {str(cid) for cid in database.get_user_collection(session.attacker.id)}
+        partis = []
+        for slot, card in list(session.lineup_a.items()):
+            if card and str(card["id"]) not in owned:
+                session.lineup_a[slot] = None
+                partis.append(card["nom"])
+        if partis:
+            # La référence « optimale » contenait peut-être la carte partie.
+            session.lineup_best = self.auto_lineup(session.attacker.id)
+        return partis
+
+    @staticmethod
+    def unowned_message(partis):
+        s = "s" if len(partis) > 1 else ""
+        verbe = "ne sont" if s else "n'est"
+        return (f"⚠️ {', '.join(f'**{n}**' for n in partis)} {verbe} "
+                f"plus dans ta collection : carte{s} retirée{s} de ta compo. "
+                f"Vérifie ton équipe, puis relance l'attaque.")
+
     def _lineup_card_ids(self, lineup):
         return {slot: (card["id"] if card else None) for slot, card in lineup.items()}
 
@@ -1009,32 +1079,34 @@ class DuelCog(commands.Cog):
                 elo_a0 = elo_d0 = E.ELO_START
             else:
                 elo_a0, elo_d0 = database.get_user_elo(a.id), database.get_user_elo(d.id)
-            elo_a1 = elo_a0
+            elo_a1, elo_d1 = elo_a0, elo_d0
             soft = False
+            # Seuil de puissance des packs, sur les compos RÉELLEMENT jouées (cf
+            # E.PACK_MIN_POWER_RATIO). Figé en base avec le match.
+            compte_pack = s.ranked and E.counts_for_packs(pow_a, pow_d)
 
             if s.ranked:
-                # Bande douce : hors bande, le duel compte mais avec un K réduit. Les
-                # packs, eux, ne dépendent pas de l'écart d'Elo — une victoire vaut
-                # une victoire, quelle que soit la cible.
+                # Bande douce : hors bande, le duel compte mais avec un K réduit.
                 soft = not E.within_band(elo_a0, elo_d0, DUEL_ELO_BAND)
                 k = DUEL_SOFT_K if soft else E.ELO_K
                 result_a = 1.0 if winner == a.id else 0.0 if winner == d.id else 0.5
-                # ASYMÉTRIE : seul l'attaquant met son Elo en jeu. Le défenseur n'a
-                # pas choisi ce match, il ne peut pas le perdre.
-                elo_a1 = E.elo_apply_attacker(elo_a0, elo_d0, result_a, k=k)
-                database.set_user_elo(a.id, elo_a1)
+                # ASYMÉTRIE : le défenseur ne perd jamais ; si sa défense tient, il
+                # récupère ce que l'attaquant vient de perdre (cf E.elo_apply_duel).
+                elo_a1, elo_d1 = E.elo_apply_duel(elo_a0, elo_d0, result_a, k=k)
 
             duel_id = None
             if not s.sparring:
-                # elo2_before == elo2_after : la trace montre explicitement que le
-                # défenseur n'a rien mis en jeu.
+                # Duel ET Elo dans la même transaction (`apply_elo`) : plus de match
+                # qui bouge l'Elo sans laisser de trace dans l'historique.
                 # L'id retourné est ce qui rendra la feuille de match rejouable :
                 # c'est lui qu'on inscrit au pied du résumé public.
                 duel_id = database.record_duel(a.id, d.id, s_a, s_d, winner, s.ranked,
-                                               elo_a0, elo_d0, elo_a1, elo_d0,
+                                               elo_a0, elo_d0, elo_a1, elo_d1,
                                                self._lineup_card_ids(lu_a),
                                                self._lineup_card_ids(lu_d),
-                                               formes[0], formes[1])
+                                               formes[0], formes[1],
+                                               compte_pack=compte_pack,
+                                               apply_elo=s.ranked)
 
             # --- Embed résultat ---
             ms = " (mort subite)" if overtime else ""
@@ -1057,7 +1129,7 @@ class DuelCog(commands.Cog):
                 elo_note = " · ⚖️ hors bande (gain d'Elo réduit)" if soft else ""
                 e.add_field(name="📊 Elo",
                             value=f"{a.display_name} : {elo_a0} → **{elo_a1}**{elo_note}\n"
-                                  f"{d.display_name} : {elo_d0} (inchangé — en défense, on ne risque rien)",
+                                  f"{d.display_name} : {self._defender_elo_text(elo_d0, elo_d1)}",
                             inline=False)
                 # Le duel vient d'être enregistré en base : ce décompte inclut donc
                 # le match qu'on est en train d'afficher.
@@ -1070,6 +1142,10 @@ class DuelCog(commands.Cog):
                         a.id, d.id, _today_start_iso(), wins_only=True) > 1:
                     bilan += ("\n⚠️ Tu avais **déjà battu ce joueur aujourd'hui** : cette "
                               "victoire compte pour l'Elo, pas pour les packs.")
+                elif winner == a.id and not compte_pack:
+                    bilan += (f"\n⚠️ Sa défense pesait moins de "
+                              f"**{round(E.PACK_MIN_POWER_RATIO * 100)} %** de ton équipe : "
+                              f"cette victoire compte pour l'Elo, pas pour les packs.")
                 e.add_field(name="🎁 Packs du jour", value=bilan, inline=False)
             else:
                 e.set_footer(text="🤖 Entraînement — rien n'est enregistré (ni Elo, ni historique)."
@@ -1083,9 +1159,11 @@ class DuelCog(commands.Cog):
                 # d'encaisser des dizaines de matchs par jour sans le noyer.
                 # L'entraînement, lui, ne sort jamais en public : c'est un banc d'essai.
                 compact = self._compact_result_embed(duel_id, a, d, s_a, s_d, winner,
-                                                     overtime, s.ranked, elo_a0, elo_a1, mvp, soft)
+                                                     overtime, s.ranked, elo_a0, elo_a1, mvp, soft,
+                                                     elo_d0=elo_d0, elo_d1=elo_d1)
                 await self._publish_result(view.origin_channel, compact, duel_id)
-                await self._notify_defender(a, d, s_a, s_d, winner, s.ranked)
+                await self._notify_defender(a, d, s_a, s_d, winner, s.ranked,
+                                            elo_gain=elo_d1 - elo_d0)
         finally:
             # Quoi qu'il arrive (exception comprise), on libère l'attaquant.
             view._cleanup()
@@ -1212,7 +1290,15 @@ class DuelCog(commands.Cog):
         except (discord.Forbidden, discord.HTTPException):
             pass
 
-    async def _notify_defender(self, a, d, s_a, s_d, winner, ranked):
+    @staticmethod
+    def _defender_elo_text(avant, apres):
+        """La ligne Elo du défenseur sur une feuille de match."""
+        if avant is not None and apres is not None and apres > avant:
+            return (f"{avant} → **{apres}** (défense tenue : il récupère les points "
+                    f"perdus par l'attaquant)")
+        return f"{avant} (inchangé — en défense, on ne perd jamais de points)"
+
+    async def _notify_defender(self, a, d, s_a, s_d, winner, ranked, elo_gain=0):
         """Compte-rendu en MP au défenseur absent.
 
         Plafonné à DEFENSE_DM_CAP par jour : une cible populaire ne doit pas se
@@ -1233,11 +1319,13 @@ class DuelCog(commands.Cog):
                     f"**{s_d} - {s_a}**.")
             e = discord.Embed(title=title, description=desc, color=color)
             if ranked:
+                gain = (f"Ta défense a tenu : **+{elo_gain} Elo**, les points que "
+                        f"{a.display_name} vient de perdre. " if elo_gain > 0 else "")
                 e.add_field(
                     name="🛡️ Ce que tu risquais",
-                    value="Rien. En défense ton Elo ne bouge pas et tu ne perds aucun pack — "
-                          "mais une défense qui tient n'en rapporte pas non plus : "
-                          "les packs se gagnent en **attaquant**.",
+                    value=f"{gain}En défense tu ne perds **jamais** d'Elo ni de pack, et une "
+                          f"défense qui tient te rapporte les points perdus par l'attaquant. "
+                          f"Les packs, eux, se gagnent en **attaquant**.",
                     inline=False)
             e.set_footer(text="Enrichis ta collection pour renforcer ta défense automatique, "
                               "et lance tes propres attaques avec /defi.")
@@ -1305,7 +1393,7 @@ class DuelCog(commands.Cog):
     # === PUBLICATION : deux lignes dans le salon, la feuille complète au bouton ===
 
     def _compact_result_embed(self, duel_id, a, d, s_a, s_d, winner, overtime,
-                              ranked, elo_a0, elo_a1, mvp, soft):
+                              ranked, elo_a0, elo_a1, mvp, soft, elo_d0=None, elo_d1=None):
         """Le résultat tel que le SALON le voit : un titre-score, une ligne de méta.
 
         L'attaquant est toujours à gauche du score, même quand il perd. Empilés dans
@@ -1327,9 +1415,11 @@ class DuelCog(commands.Cog):
         if overtime:
             bits.append("⚡ mort subite")
         if ranked:
-            # Seul l'Elo de l'attaquant bouge : afficher celui du défenseur n'ajouterait
-            # qu'une valeur immobile, ligne après ligne.
+            # L'Elo du défenseur n'apparaît que s'il a bougé (défense tenue) : sinon
+            # ce serait une valeur immobile, ligne après ligne.
             bits.append(f"📊 {elo_a0} → **{elo_a1}** ({elo_a1 - elo_a0:+d})")
+            if elo_d0 is not None and elo_d1 is not None and elo_d1 > elo_d0:
+                bits.append(f"🛡️ {elo_d1 - elo_d0:+d} en défense")
             if soft:
                 bits.append("⚖️ hors bande")
         if mvp:
@@ -1389,7 +1479,7 @@ class DuelCog(commands.Cog):
         if row["classe"]:
             e.add_field(name="📊 Elo",
                         value=f"{a_nom} : {row['elo1_before']} → **{row['elo1_after']}**\n"
-                              f"{d_nom} : {row['elo2_before']} (inchangé — en défense, on ne risque rien)",
+                              f"{d_nom} : {self._defender_elo_text(row['elo2_before'], row['elo2_after'] or row['elo2_before'])}",
                         inline=False)
         else:
             e.set_footer(text="Match amical — aucun impact sur l'Elo.")
@@ -1525,7 +1615,8 @@ class DuelCog(commands.Cog):
                          f"{d['score2']}-{d['score1']}")
         e = discord.Embed(title=f"🛡️ Défenses de {target.display_name}",
                           description="\n".join(lines), color=discord.Color.blurple())
-        e.set_footer(text=f"{held}/{len(duels)} défenses tenues · l'Elo ne bouge jamais en défense")
+        e.set_footer(text=f"{held}/{len(duels)} défenses tenues · en défense on ne perd jamais "
+                          f"d'Elo, et une défense qui tient en rapporte")
         await interaction.response.send_message(embed=e)
 
     @app_commands.command(name="historique_duel", description="Les derniers duels d'un joueur.")
@@ -1574,8 +1665,8 @@ class DuelCog(commands.Cog):
                        if row.get("defenses") else "")
             lines.append(f"{medal} **{name}** — {row['elo']} Elo "
                          f"(⚔️ {row['victoires']}/{row['matchs']} V{defense})")
-        footer = (f"L'Elo et les packs se gagnent à l'attaque · "
-                  f"🛡️ défenses tenues (elles ne rapportent rien, elles protègent) · "
+        footer = (f"Saison en cours · les packs se gagnent à l'attaque · "
+                  f"🛡️ défenses tenues (elles rapportent de l'Elo, jamais n'en coûtent) · "
                   f"{E.ladder_text()}")
         pages = []
         for start in range(0, len(lines), LEADERBOARD_PAGE):
