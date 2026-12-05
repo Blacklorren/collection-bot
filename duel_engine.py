@@ -2,8 +2,9 @@
 Moteur de duel (Saison 2) — logique PURE, sans Discord ni base de données.
 
 Le duel est ASYMÉTRIQUE : un seul joueur est connecté, l'attaquant. Le défenseur
-est représenté par sa compo automatique : il ne met rien en jeu, et ne gagne
-rien non plus — voir `elo_apply_attacker` et `packs_for_wins`.
+est représenté par sa compo automatique : il ne perd jamais rien, et une défense
+qui tient lui rapporte les points d'Elo perdus par l'attaquant — voir
+`elo_apply_duel` et `packs_for_wins`.
 
 Concept : chaque joueur aligne 7 cartes sur les 7 postes du handball.
 La puissance d'équipe dépend de la rareté des cartes, d'un bonus si chaque
@@ -110,7 +111,8 @@ ELO_K_SOFT = 8            # K réduit pour un classé hors bande (bande douce)
 # --- RÉCOMPENSES : DES PACKS, EN FIN DE JOURNÉE ---
 # Un match ne rapporte QUE de l'Elo. Aucun point n'est crédité pendant le duel :
 # les packs sont distribués une fois par jour, par PALIERS, selon le nombre de
-# VICTOIRES EN ATTAQUE de la journée (cf packs_for_wins).
+# VICTOIRES EN ATTAQUE de la journée (cf packs_for_wins) — et seulement contre une
+# défense d'au moins 75 % de sa propre puissance (cf PACK_MIN_POWER_RATIO).
 #
 # ⚠️ « Une victoire » = UN ADVERSAIRE DISTINCT battu. Rebattre la même personne
 # dans la journée ne compte qu'une fois (`database.count_beaten_opponents_for`,
@@ -134,11 +136,43 @@ ELO_K_SOFT = 8            # K réduit pour un classé hors bande (bande douce)
 # rencontre condamnait la journée entière dès le premier match.
 DAILY_PACK_LADDER = ((5, 2), (3, 1))   # (adversaires distincts battus, packs) — décroissant
 
+# --- SEUIL DE PUISSANCE POUR LES PACKS (audit du 5 décembre 2026) ---
+# Une victoire ne compte pour les packs que si l'équipe battue pesait au moins
+# 75 % de celle alignée par l'attaquant. Sans ce seuil, une victoire valait une
+# victoire quelle que soit la cible : le match étant très prévisible (ratio 0,8 →
+# 82 % de victoires, 0,6 → 98 %), une grosse collection décrochait ses 2 packs à
+# coup sûr en battant les cinq plus petites équipes complètes du serveur, pendant
+# qu'une petite collection, entourée d'équipes plus fortes, n'en battait aucune.
+#
+# 75 % : à ce ratio l'attaquant gagne encore ~88 % du temps, donc le seuil ne
+# demande pas de prendre de vrais risques — il interdit seulement l'écrasement.
+# Il porte sur la compo RÉELLEMENT alignée, pas sur la meilleure possible :
+# aligner moins fort pour affronter une petite équipe rend le match équilibré,
+# et un match équilibré a le droit de compter.
+PACK_MIN_POWER_RATIO = 0.75
+
+
+def pack_power_floor(power_att):
+    """Puissance minimale qu'une défense doit afficher pour qu'une victoire compte.
+
+    Calculée sur les puissances ARRONDIES, celles que le joueur lit à l'écran :
+    annoncer « seuil 75 » et refuser une défense affichée à 75 passerait pour un bug."""
+    return math.ceil(PACK_MIN_POWER_RATIO * round(power_att) - 1e-9)
+
+
+def counts_for_packs(power_att, power_def):
+    """True si battre cette défense compte pour les paliers de packs."""
+    return round(power_def) >= pack_power_floor(power_att)
+
+
 # --- DUEL ASYMÉTRIQUE (le défenseur n'est pas connecté) ---
-# Le défenseur ne met RIEN en jeu et ne gagne RIEN : son Elo ne bouge pas, sa
-# défense ne lui rapporte aucun pack. Elle PROTÈGE son classement, elle ne le fait
-# pas monter. Rester hors ligne n'est donc pas une source de revenus — c'était le
-# risque de l'ancien DEFENSE_HOLD_POINTS, qui payait le sommeil.
+# Le défenseur ne PERD jamais rien : ni Elo, ni pack. Il n'a pas choisi ce match.
+# Mais depuis le 5 décembre 2026, une défense qui TIENT lui rapporte exactement les
+# points d'Elo que l'attaquant vient de perdre (cf `elo_apply_duel`). Sans ça, un
+# joueur qui n'attaquait jamais restait à 1000 à vie, quelle que soit la force de
+# son équipe : l'espérance des attaquants était calculée contre un chiffre qui ne
+# voulait rien dire. Les packs, eux, restent réservés à l'attaque — payer une
+# défense en packs revenait à rémunérer le sommeil (l'ancien DEFENSE_HOLD_POINTS).
 
 
 def _clamp(x, lo, hi):
@@ -265,18 +299,28 @@ def elo_apply(elo1, elo2, result1, k=ELO_K):
     return new1, new2
 
 
-def elo_apply_attacker(elo_att, elo_def, result_att, k=ELO_K):
-    """Duel ASYMÉTRIQUE : seul l'attaquant met son Elo en jeu.
+def elo_apply_duel(elo_att, elo_def, result_att, k=ELO_K):
+    """Duel ASYMÉTRIQUE. Retourne (nouvel Elo attaquant, nouvel Elo défenseur).
 
-    Le défenseur n'a pas choisi ce match et n'était pas là pour le jouer : son Elo
-    ne bouge pas. L'espérance reste calculée contre son Elo, donc écraser un faible
-    ne rapporte quasiment rien et se faire sortir par lui coûte cher — le garde-fou
-    anti-farm est dans le barème lui-même, pas seulement dans les plafonds.
+    - L'attaquant joue son Elo normalement : espérance calculée contre l'Elo du
+      défenseur, donc écraser un faible ne rapporte presque rien et se faire
+      sortir par lui coûte cher.
+    - Le défenseur ne perd JAMAIS : il n'a pas choisi ce match.
+    - Quand sa défense tient, il récupère EXACTEMENT ce que l'attaquant a perdu.
+      Une défense qui tient est donc un transfert, à somme nulle : elle ne crée
+      aucun point. Seules les victoires d'attaquants en créent (le perdant, en
+      défense, ne paie rien) — c'était déjà le cas avant, et c'est borné par le
+      plafond de matchs quotidiens.
 
-    result_att : 1.0 victoire, 0.5 nul, 0.0 défaite. Retourne le nouvel Elo attaquant.
+    Effet voulu : l'Elo d'une forte collection qui n'attaque jamais finit par
+    refléter sa force — chaque attaquant qui s'y casse les dents le fait monter —
+    et le barème des attaquants cesse de viser un 1000 figé qui ne voulait rien dire.
+
+    result_att : 1.0 victoire, 0.5 nul, 0.0 défaite.
     """
     e = elo_expected(elo_att, elo_def)
-    return round(elo_att + k * (result_att - e))
+    new_att = round(elo_att + k * (result_att - e))
+    return new_att, elo_def + max(0, elo_att - new_att)
 
 
 def within_band(elo_a, elo_b, band=ELO_BAND):

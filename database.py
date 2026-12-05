@@ -25,6 +25,14 @@ BUSY_TIMEOUT_MS = 10000
 # de la S2. Surchargeable sans redéploiement par la variable DEBUT_SAISON_PRONOS.
 DEBUT_SAISON_PRONOS = os.environ.get('DEBUT_SAISON_PRONOS', '2026-09-01')
 
+# Début de la saison de DUELS, en UTC (format de `duels.created_at`) : la bascule
+# S2 du vendredi 4 septembre 2026 à 2 h, heure de Paris, qui a remis tous les Elo à
+# 1000. Le classement ne compte que les duels joués depuis : sinon il affichait un
+# Elo neuf à côté d'un bilan victoires/défaites hérité de la Saison 1, et listait à
+# 1000 des joueurs qui n'avaient attaqué qu'en S1. Surchargeable par la variable
+# DEBUT_SAISON_DUELS à la prochaine bascule.
+DEBUT_SAISON_DUELS = os.environ.get('DEBUT_SAISON_DUELS', '2026-09-04 00:00:00')
+
 
 @contextlib.contextmanager
 def _connect():
@@ -219,6 +227,13 @@ def initialize_database():
         except sqlite3.OperationalError: pass
         try:
             cur.execute("ALTER TABLE duels ADD COLUMN forme2 REAL")
+        except sqlite3.OperationalError: pass
+        # 1 si la victoire de l'attaquant compte pour les packs (défense >= 75 % de
+        # sa puissance, cf duel_engine.PACK_MIN_POWER_RATIO). Figé AU MATCH : un
+        # rééquilibrage du seuil ne doit pas réécrire les journées déjà jouées.
+        # DEFAULT 1 : les duels d'avant le seuil comptent comme ils comptaient.
+        try:
+            cur.execute("ALTER TABLE duels ADD COLUMN compte_pack INTEGER NOT NULL DEFAULT 1")
         except sqlite3.OperationalError: pass
 
         # Packs de duel versés en fin de journée, UNE ligne par (joueur, jour).
@@ -663,6 +678,25 @@ def consume_packs(user_id, amount=1):
         return cur.rowcount > 0
 
 
+def buy_packs(user_id, count, unit_cost):
+    """Achat ATOMIQUE de `count` packs. Renvoie True si l'achat a eu lieu.
+
+    Débit des points et crédit des packs dans UN seul UPDATE, conditionné au
+    solde : avant, deux écritures séparées — un arrêt du bot entre les deux
+    prenait les points sans donner les packs."""
+    if count <= 0:
+        return False
+    cost = count * unit_cost
+    check_user(user_id)
+    with _connect() as con:
+        cur = con.cursor()
+        cur.execute(
+            "UPDATE users SET points = points - ?, packs = packs + ? "
+            "WHERE user_id = ? AND points >= ?",
+            (cost, count, user_id, cost))
+        return cur.rowcount > 0
+
+
 def get_packs(user_id):
     """Solde de packs uniquement (évite un SELECT * sur toute la ligne users)."""
     check_user(user_id)
@@ -797,7 +831,8 @@ def get_match_by_id(match_id):
         return cur.fetchone()
 
 def update_match_result(match_id, resultat, score):
-    """Met à jour le résultat d'un match."""
+    """Met à jour le résultat d'un match, SANS régler les pronostics.
+    Pour un vrai résultat, passer par `settle_match_result`."""
     with _connect() as con:
         cur = con.cursor()
         cur.execute("""
@@ -881,34 +916,86 @@ def get_match_pronostics(match_id):
         """, (match_id,))
         return cur.fetchall()
 
-def attribute_points_for_match(match_id, resultat, points_par_bon_prono=50):
-    """Attribue les points aux bons pronostiqueurs. IDEMPOTENT.
+def resultat_from_score(score):
+    """« 25-23 » -> « 1 », « 23-25 » -> « 2 », « 24-24 » -> « N ». None si illisible."""
+    try:
+        s1, s2 = (int(x) for x in str(score).strip().split("-"))
+    except ValueError:
+        return None
+    return "1" if s1 > s2 else "2" if s2 > s1 else "N"
 
-    Le garde-fou `points_gagnes = 0` évite le double crédit si la boucle
-    automatique et un !checkresults manuel traitent le même match en parallèle.
+
+def settle_match_result(match_id, resultat, score, points_par_bon_prono=50):
+    """Enregistre le résultat d'un match ET règle les pronostics, en UNE transaction.
+
+    Rejouable, et c'est ce qui rend une CORRECTION possible (`!setresult` sur un
+    match déjà réglé) :
+      - les pronos payés qui ne correspondent plus au résultat sont DÉBITÉS
+        (le solde peut passer sous zéro, comme pour un message supprimé) ;
+      - les bons pronos pas encore payés sont crédités.
+    Rejouer le même résultat ne fait rien. Avant, une correction laissait les
+    anciens gagnants payés ET payait les nouveaux : les soldes ne collaient plus au
+    classement, qui lui se recalcule sur le résultat corrigé.
+
+    `points_gagnes` reste le verrou : > 0 = payé. Retourne None si le match
+    n'existe pas, sinon {"credites": n, "debites": n}.
     """
     with _connect() as con:
         cur = con.cursor()
-        # 1. Créditer les utilisateurs AVANT de marquer les pronos comme payés,
-        #    sinon la sous-requête ne trouve plus personne.
+        cur.execute("UPDATE matchs SET resultat = ?, score = ? WHERE id = ?",
+                    (resultat, score, match_id))
+        if cur.rowcount == 0:
+            return None
+
+        # 1. Reprendre ce qui a été payé sur un résultat qui n'est plus le bon.
+        #    Le débit AVANT la remise à zéro, sinon la sous-requête ne voit plus rien.
         cur.execute("""
-            UPDATE users 
+            UPDATE users
+            SET points = points - (
+                SELECT COALESCE(SUM(p.points_gagnes), 0) FROM pronostics p
+                WHERE p.user_id = users.user_id AND p.match_id = ?
+                  AND p.points_gagnes > 0 AND p.pronostic != ?)
+            WHERE user_id IN (
+                SELECT user_id FROM pronostics
+                WHERE match_id = ? AND points_gagnes > 0 AND pronostic != ?)
+        """, (match_id, resultat, match_id, resultat))
+        debites = cur.rowcount
+        cur.execute("""
+            UPDATE pronostics SET points_gagnes = 0
+            WHERE match_id = ? AND points_gagnes > 0 AND pronostic != ?
+        """, (match_id, resultat))
+
+        # 2. Payer les bons pronos pas encore payés. Le crédit AVANT le marquage,
+        #    pour la même raison.
+        cur.execute("""
+            UPDATE users
             SET points = points + ?
             WHERE user_id IN (
-                SELECT user_id FROM pronostics 
-                WHERE match_id = ? AND pronostic = ? AND points_gagnes = 0
-            )
+                SELECT user_id FROM pronostics
+                WHERE match_id = ? AND pronostic = ? AND points_gagnes = 0)
         """, (points_par_bon_prono, match_id, resultat))
-
-        # 2. Marquer les pronos comme payés (verrou contre un second passage)
+        credites = cur.rowcount
         cur.execute("""
-            UPDATE pronostics 
-            SET points_gagnes = ?
+            UPDATE pronostics SET points_gagnes = ?
             WHERE match_id = ? AND pronostic = ? AND points_gagnes = 0
         """, (points_par_bon_prono, match_id, resultat))
+        return {"credites": credites, "debites": debites}
 
-        con.commit()
-        return cur.rowcount
+
+def delete_pronostic(user_id, match_id, pronostic):
+    """Annule le pronostic `pronostic` d'un joueur (réaction retirée).
+
+    Conditionné à la VALEUR : quand le joueur change d'avis, le bot retire
+    lui-même son ancienne réaction, et cet événement ne doit pas effacer le
+    nouveau choix. Jamais un prono déjà payé. Retourne True si une ligne est partie.
+    """
+    with _connect() as con:
+        cur = con.cursor()
+        cur.execute("""
+            DELETE FROM pronostics
+            WHERE user_id = ? AND match_id = ? AND pronostic = ? AND points_gagnes = 0
+        """, (user_id, match_id, pronostic))
+        return cur.rowcount > 0
 
 def get_journee_leaderboard(journee_id):
     """Récupère le classement des pronostiqueurs pour une journée."""
@@ -1005,13 +1092,17 @@ def get_matches_to_check_results(since_date):
     with _connect() as con:
         con.row_factory = sqlite3.Row
         cur = con.cursor()
-        # On ajoute la condition que la date du match doit être passée
+        # On ajoute la condition que la date du match doit être passée.
+        # datetime() des DEUX côtés : `date_match` est stocké « AAAA-MM-JJ HH:MM:SS+00:00 »
+        # (espace), `isoformat()` écrit un « T ». En comparaison de chaînes l'espace
+        # passe avant le T : un match de 18 h était « passé » dès minuit, et la boucle
+        # de résultats interrogeait Browserless pour des matchs pas encore joués.
         now_utc_iso = datetime.now(timezone.utc).isoformat()
         cur.execute("""
             SELECT * FROM matchs
-            WHERE resultat IS NULL 
-            AND date_match >= ? 
-            AND date_match < ?
+            WHERE resultat IS NULL
+            AND datetime(date_match) >= datetime(?)
+            AND datetime(date_match) < datetime(?)
             ORDER BY date_match ASC
         """, (since_date.isoformat(), now_utc_iso))
         return cur.fetchall()
@@ -1262,12 +1353,22 @@ def set_user_elo(user_id, elo):
 
 def record_duel(joueur1, joueur2, score1, score2, gagnant, classe,
                 elo1_before, elo2_before, elo1_after, elo2_after, lineup1, lineup2,
-                forme1=None, forme2=None):
+                forme1=None, forme2=None, compte_pack=True, apply_elo=False):
     """Enregistre un duel joué. lineup1/lineup2 : dicts {slot: card_id} (sérialisés en JSON).
 
     `forme1`/`forme2` : la forme du jour tirée pour chaque équipe. Elle est stockée
     parce qu'elle s'affiche : la feuille rejouée doit montrer le même match que
-    celle vue en direct."""
+    celle vue en direct.
+
+    `compte_pack` : la victoire compte-t-elle pour les packs (seuil de puissance).
+
+    `apply_elo` : applique AUSSI les variations d'Elo aux deux joueurs, dans la
+    MÊME transaction que l'insertion. Avant, l'Elo était écrit d'abord, le duel
+    ensuite : un échec entre les deux laissait un Elo modifié par un match absent
+    de l'historique — et non décompté du plafond quotidien. Les variations sont
+    appliquées en DELTA (`elo = elo + ?`) : si le défenseur a gagné des points
+    ailleurs entre-temps, ils ne sont pas écrasés.
+    """
     import json as _json
     with _connect() as con:
         cur = con.cursor()
@@ -1275,13 +1376,21 @@ def record_duel(joueur1, joueur2, score1, score2, gagnant, classe,
             INSERT INTO duels
                 (joueur1, joueur2, score1, score2, gagnant, classe,
                  elo1_before, elo2_before, elo1_after, elo2_after, lineup1, lineup2,
-                 forme1, forme2)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                 forme1, forme2, compte_pack)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """, (joueur1, joueur2, score1, score2, gagnant, 1 if classe else 0,
               elo1_before, elo2_before, elo1_after, elo2_after,
-              _json.dumps(lineup1), _json.dumps(lineup2), forme1, forme2))
-        con.commit()
-        return cur.lastrowid
+              _json.dumps(lineup1), _json.dumps(lineup2), forme1, forme2,
+              1 if compte_pack else 0))
+        duel_id = cur.lastrowid
+        if apply_elo:
+            for uid, avant, apres in ((joueur1, elo1_before, elo1_after),
+                                      (joueur2, elo2_before, elo2_after)):
+                if apres != avant:
+                    check_user(uid, con)
+                    cur.execute("UPDATE users SET elo = COALESCE(elo, ?) + ? WHERE user_id = ?",
+                                (avant, int(apres) - int(avant), uid))
+        return duel_id
 
 def count_ranked_attacks_between(attaquant, defenseur, since_iso, wins_only=False):
     """Nb d'ATTAQUES classées de `attaquant` CONTRE `defenseur` depuis `since_iso`.
@@ -1290,12 +1399,13 @@ def count_ranked_attacks_between(attaquant, defenseur, since_iso, wins_only=Fals
     trois fois le matin ne doit pas empêcher de riposter l'après-midi — la victime
     n'a rien fait pour mériter d'être bloquée.
 
-    `wins_only` ne garde que les attaques GAGNÉES : sert à repérer qu'on vient de
-    rebattre quelqu'un qu'on avait déjà battu aujourd'hui, pour le dire dans
-    l'embed de résultat plutôt que de laisser le compteur de packs stagner sans
-    explication (ce qui passerait pour un bug).
+    `wins_only` ne garde que les attaques GAGNÉES QUI COMPTENT pour les packs
+    (`compte_pack = 1`) : sert à repérer qu'on vient de rebattre quelqu'un qu'on
+    avait déjà battu aujourd'hui, pour le dire dans l'embed de résultat plutôt que
+    de laisser le compteur de packs stagner sans explication (ce qui passerait pour
+    un bug). Une victoire sous le seuil de puissance n'a rien « consommé ».
     """
-    clause = " AND gagnant = ?" if wins_only else ""
+    clause = " AND gagnant = ? AND compte_pack = 1" if wins_only else ""
     params = [since_iso, attaquant, defenseur] + ([attaquant] if wins_only else [])
     with _connect() as con:
         cur = con.cursor()
@@ -1362,10 +1472,13 @@ def count_beaten_opponents_for(user_id, since_iso, until_iso=None):
     des packs — elle protège l'Elo, elle ne le fait pas monter, et surtout elle ne
     se plafonne pas (on ne choisit pas d'être attaqué).
     `until_iso` est EXCLU, pour découper des journées franches sans recouvrement.
+
+    `compte_pack = 1` : une victoire contre une défense sous 75 % de la puissance
+    de l'attaquant ne compte pas (cf duel_engine.PACK_MIN_POWER_RATIO).
     """
     sql = """
         SELECT COUNT(DISTINCT joueur2) FROM duels
-        WHERE classe = 1 AND joueur1 = ? AND gagnant = ?
+        WHERE classe = 1 AND joueur1 = ? AND gagnant = ? AND compte_pack = 1
           AND datetime(created_at) >= datetime(?)
     """
     params = [user_id, user_id, since_iso]
@@ -1486,30 +1599,39 @@ def get_user_duels(user_id, limit=10):
         """, (user_id, user_id, limit))
         return [dict(r) for r in cur.fetchall()]
 
-def get_duel_leaderboard(limit=10):
-    """Classement Elo des joueurs ayant lancé au moins une ATTAQUE classée.
+def get_duel_leaderboard(limit=10, depuis=DEBUT_SAISON_DUELS):
+    """Classement Elo des joueurs dont l'Elo a VRAIMENT joué cette saison.
 
-    L'Elo ne bouge qu'à l'attaque (duels asymétriques) : classer quelqu'un qui n'a
-    jamais attaqué le figerait à 1000 au milieu du tableau sans rien vouloir dire.
-    On remonte quand même son bilan défensif, qui est l'autre moitié de son jeu.
+    Une attaque classée, ou une défense classée qui a tenu (elle rapporte de l'Elo
+    depuis le 5 décembre 2026). Un joueur qui n'a fait que subir des défaites en
+    défense n'a jamais rien mis en jeu : le lister le figerait à 1000 au milieu du
+    tableau sans rien vouloir dire. On remonte aussi le bilan défensif, qui est
+    l'autre moitié du jeu.
+
+    Borné à la saison en cours (`depuis`, défaut DEBUT_SAISON_DUELS), comme l'Elo
+    lui-même : bilans et présence au classement ne comptent que les duels joués
+    depuis la remise à 1000.
     """
+    saison = "d.classe = 1 AND datetime(d.created_at) >= datetime(:depuis)"
     with _connect() as con:
         con.row_factory = sqlite3.Row
         cur = con.cursor()
-        cur.execute("""
+        cur.execute(f"""
             SELECT u.user_id, u.elo,
                 (SELECT COUNT(*) FROM duels d
-                   WHERE d.classe = 1 AND d.joueur1 = u.user_id) AS matchs,
+                   WHERE {saison} AND d.joueur1 = u.user_id) AS matchs,
                 (SELECT COUNT(*) FROM duels d
-                   WHERE d.classe = 1 AND d.joueur1 = u.user_id AND d.gagnant = u.user_id) AS victoires,
+                   WHERE {saison} AND d.joueur1 = u.user_id AND d.gagnant = u.user_id) AS victoires,
                 (SELECT COUNT(*) FROM duels d
-                   WHERE d.classe = 1 AND d.joueur2 = u.user_id) AS defenses,
+                   WHERE {saison} AND d.joueur2 = u.user_id) AS defenses,
                 (SELECT COUNT(*) FROM duels d
-                   WHERE d.classe = 1 AND d.joueur2 = u.user_id AND d.gagnant = u.user_id) AS defenses_tenues
+                   WHERE {saison} AND d.joueur2 = u.user_id AND d.gagnant = u.user_id) AS defenses_tenues
             FROM users u
             WHERE EXISTS (SELECT 1 FROM duels d
-                          WHERE d.classe = 1 AND d.joueur1 = u.user_id)
-            ORDER BY u.elo DESC
-            LIMIT ?
-        """, (limit,))
+                          WHERE {saison} AND (d.joueur1 = u.user_id
+                                              OR (d.joueur2 = u.user_id
+                                                  AND d.gagnant = u.user_id)))
+            ORDER BY u.elo DESC, u.user_id ASC
+            LIMIT :limit
+        """, {"depuis": depuis or "1970-01-01 00:00:00", "limit": limit})
         return [dict(r) for r in cur.fetchall()]
