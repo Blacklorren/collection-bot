@@ -144,6 +144,9 @@ class HandnewsBot(commands.Bot):
         await self.load_extension('cogs.duel_cog')
         print("✅ Cog Duels chargé")
 
+        await self.load_extension('cogs.quiz_cog')
+        print("✅ Cog Quiz chargé")
+
 
         print("🎮 Tous les systèmes sont opérationnels !")
 
@@ -271,7 +274,7 @@ async def setup_global_commands(bot):
         
         # Statut des cogs
         cog_status = ""
-        for cog_name in ['CollectionCog', 'EventsCog', 'PronosticsCog']:
+        for cog_name in ['CollectionCog', 'EventsCog', 'PronosticsCog', 'QuizCog']:
             cog = bot.get_cog(cog_name)
             status = "✅ Actif" if cog else "❌ Inactif"
             cog_status += f"**{cog_name}** : {status}\n"
@@ -324,7 +327,7 @@ async def setup_global_commands(bot):
         else:
             # Recharger tous les cogs
             errors = []
-            for cog in ['collection', 'events', 'pronostics']:
+            for cog in ['collection', 'events', 'pronostics', 'quiz']:
                 try:
                     await bot.reload_extension(f'cogs.{cog}_cog')
                 except Exception as e:

@@ -180,7 +180,7 @@ def load_from_cog(funcs=(), consts=()):
 
 COG = load_from_cog(funcs=("_date_lisible", "_cg_custom_id", "_cg_lire_custom_id", "_cg_view",
                            "_cg_page", "on_interaction"),
-                    consts=("POINTS_BON_PRONO", "CG_PAR_PAGE", "CG_CUSTOM_ID"))
+                    consts=("POINTS_BON_PRONO", "CG_PAR_PAGE", "CG_CUSTOM_ID", "ECART_CUSTOM_ID"))
 _cg_custom_id = COG["_cg_custom_id"]
 _cg_lire_custom_id = COG["_cg_lire_custom_id"]
 POINTS = COG["POINTS_BON_PRONO"]

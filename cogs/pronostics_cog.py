@@ -3,12 +3,21 @@ from discord.ext import commands, tasks
 import database
 from datetime import datetime, timezone, timedelta, date
 import asyncio
+import os
 import pytz
+from discord import app_commands
+from utils import vedette
 
 # Configuration (inchangée)
 PRONO_CHANNEL_ID = 1398822619809185895
 ANNONCE_CHANNEL_ID = 1398822619809185895
 POINTS_BON_PRONO = 50
+# Bonus si la tranche d'écart est la bonne (en plus du bon vainqueur).
+BONUS_ECART = int(os.getenv("PRONO_BONUS_ECART", "25"))
+# Bonus versé quand la série de bons pronos ATTEINT cette longueur.
+SERIES = {3: 25, 5: 50, 10: 150}
+# Boutons d'écart, traités par on_interaction : ils survivent aux redémarrages.
+ECART_CUSTOM_ID = "pronos:ecart"
 
 # Emojis (inchangés)
 EMOJI_VICTOIRE_1 = "1️⃣"
@@ -82,39 +91,163 @@ def _cg_view(page, nb_pages, archive, competition):
     return view
 
 
+def _ecart_view(match_id):
+    view = discord.ui.View(timeout=None)
+    for tranche in database.TRANCHES_ECART:
+        view.add_item(discord.ui.Button(
+            label=f"{tranche} buts", emoji="📏", style=discord.ButtonStyle.grey,
+            custom_id=f"{ECART_CUSTOM_ID}:{match_id}:{tranche}"))
+    return view
+
+
 class PronosticsCog(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
         self.check_pronos_closure.start()
         # On remplace les tâches de journée par une tâche hebdomadaire
         self.publish_weekly_summary.start()
+        self.vedette_loop.start()
         
     def cog_unload(self):
         self.check_pronos_closure.cancel()
         self.publish_weekly_summary.cancel()
+        self.vedette_loop.cancel()
+
+    def _prono_embed(self, match_data, est_vedette=False):
+        quand = match_data['date_match']
+        if isinstance(quand, str):
+            quand = datetime.fromisoformat(quand)
+        if quand.tzinfo is None:
+            quand = quand.replace(tzinfo=timezone.utc)
+        eq1, eq2 = match_data['equipe1'], match_data['equipe2']
+        embed = discord.Embed(
+            title=f"{'⭐' if est_vedette else '🏐'} {eq1} vs {eq2}",
+            description=(
+                ("**MATCH DE LA SEMAINE : points doublés !**\n" if est_vedette else "")
+                + f"**Date :** {quand.astimezone(pytz.timezone('Europe/Paris')).strftime('%d/%m/%Y à %H:%M')}\n\n"
+                "Cliquez sur une réaction pour pronostiquer :\n"
+                f"{EMOJI_VICTOIRE_1} = Victoire **{eq1}**\n"
+                f"{EMOJI_NUL} = Match nul\n"
+                f"{EMOJI_VICTOIRE_2} = Victoire **{eq2}**\n\n"
+                f"📏 En option, choisissez l'écart au score : **+{BONUS_ECART * (2 if est_vedette else 1)} pts** "
+                "si le vainqueur est bon aussi."
+            ),
+            color=discord.Color.gold() if est_vedette else discord.Color.blue(),
+            timestamp=quand
+        )
+        embed.set_footer(text="Pronostics ouverts jusqu'à 5 min avant le match")
+        return embed
 
     async def create_prono_message(self, channel, match_data):
         """Crée un message de pronostic pour un match (sans la notion de journée)."""
-        match_time_paris = match_data['date_match'].astimezone(pytz.timezone('Europe/Paris'))
-        
-        embed = discord.Embed(
-            title=f"🏐 {match_data['equipe1']} vs {match_data['equipe2']}",
-            description=(
-                f"**Date :** {match_time_paris.strftime('%d/%m/%Y à %H:%M')}\n\n" # Ligne "Journée" supprimée
-                "Cliquez sur une réaction pour pronostiquer :\n"
-                f"{EMOJI_VICTOIRE_1} = Victoire **{match_data['equipe1']}**\n"
-                f"{EMOJI_NUL} = Match nul\n"
-                f"{EMOJI_VICTOIRE_2} = Victoire **{match_data['equipe2']}**"
-            ),
-            color=discord.Color.blue(),
-            timestamp=match_data['date_match']
-        )
-        embed.set_footer(text="Pronostics ouverts jusqu'à 5 min avant le match")
-        message = await channel.send(embed=embed)
+        en_base = database.get_match_by_id(match_data['id'])
+        embed = self._prono_embed(match_data, bool(en_base and en_base['vedette']))
+        message = await channel.send(embed=embed, view=_ecart_view(match_data['id']))
         for emoji in PRONO_EMOJIS:
             await message.add_reaction(emoji)
         database.save_prono_message(match_data['id'], message.id, channel.id)
         return message
+
+    # --- Match de la semaine ---
+
+    def _semaine(self, jour):
+        """[lundi, lundi suivant[ de la semaine de `jour`."""
+        lundi, dimanche = database.get_week_dates(jour)
+        return lundi, dimanche + timedelta(days=1)
+
+    @tasks.loop(hours=1)
+    async def vedette_loop(self):
+        """Désigne le match de la semaine en cours s'il n'y en a pas encore.
+
+        Pas avant le lundi : le scraping ne voit que 7 jours devant lui, choisir plus
+        tôt reviendrait à choisir parmi les seuls matchs du début de semaine."""
+        try:
+            debut, fin = self._semaine(datetime.now(pytz.timezone('Europe/Paris')).date())
+            events_cog = self.bot.get_cog('EventsCog')
+            if not events_cog or database.get_vedette_between(debut, fin):
+                return
+            matchs = database.get_open_matches_between(debut, fin, events_cog.DISCORD_COMPETITIONS_NAMES)
+            # Au moins 6 h pour pronostiquer après l'annonce.
+            limite = datetime.now(timezone.utc) + timedelta(hours=6)
+            matchs = [m for m in matchs if datetime.fromisoformat(m['date_match']) > limite]
+            collection = self.bot.get_cog('CollectionCog')
+            forces = vedette.force_des_clubs(collection.cards_saison if collection else [])
+            choix = vedette.choisir(matchs, forces)
+            if choix:
+                await self._designer_vedette(choix, debut, fin)
+        except Exception as e:
+            print(f"❌ (PRONOS) Match de la semaine : {type(e).__name__} : {e}")
+
+    async def _designer_vedette(self, match, debut, fin):
+        ancienne = database.get_vedette_between(debut, fin)
+        database.set_vedette(match['id'], debut, fin)
+        if ancienne and ancienne['id'] != match['id']:
+            await self._rafraichir_prono(ancienne, False)
+        message = await self._rafraichir_prono(match, True)
+        channel = self.bot.get_channel(PRONO_CHANNEL_ID)
+        if channel:
+            lien = f"\n➡️ [Pronostiquer]({message.jump_url})" if message else ""
+            await channel.send(embed=discord.Embed(
+                title="⭐ Match de la semaine",
+                description=f"**{match['equipe1']} vs {match['equipe2']}** : "
+                            f"les points de ce match sont **doublés** !{lien}",
+                color=discord.Color.gold()))
+
+    async def _rafraichir_prono(self, match, est_vedette):
+        """Réécrit le message de prono d'un match. None s'il n'est pas encore posté
+        (il le sera avec la bonne mention) ou s'il a disparu."""
+        info = database.get_prono_message(match['id'])
+        channel = self.bot.get_channel(info['channel_id']) if info else None
+        if not channel:
+            return None
+        try:
+            message = await channel.fetch_message(info['message_id'])
+            return await message.edit(embed=self._prono_embed(match, est_vedette),
+                                      view=_ecart_view(match['id']))
+        except discord.HTTPException as e:
+            print(f"❌ (PRONOS) Message du match {match['id']} non mis à jour : {e}")
+            return None
+
+    @commands.command(name='vedette')
+    @commands.has_permissions(manage_guild=True)
+    async def vedette_command(self, ctx, match_id: int = None):
+        """[Admin] Change le match de la semaine. Sans ID : liste les matchs possibles."""
+        events_cog = self.bot.get_cog('EventsCog')
+        noms = events_cog.DISCORD_COMPETITIONS_NAMES if events_cog else ["Starligue"]
+        debut, fin = self._semaine(datetime.now(pytz.timezone('Europe/Paris')).date())
+        matchs = {m['id']: m for m in database.get_open_matches_between(debut, fin, noms)}
+        if match_id is None:
+            liste = "\n".join(f"`{i}` {'⭐ ' if m['vedette'] else ''}{m['equipe1']} vs {m['equipe2']}"
+                              for i, m in matchs.items())
+            return await ctx.send(liste or "Aucun match ouvert aux pronos cette semaine.")
+        if match_id not in matchs:
+            return await ctx.send("❌ Ce match n'est pas ouvert aux pronos cette semaine (`!vedette` pour la liste).")
+        actuelle = database.get_vedette_between(debut, fin)
+        # Retirer le doublé d'un match commencé changerait la règle après coup.
+        if actuelle and actuelle['id'] not in matchs:
+            return await ctx.send("❌ Le match de la semaine a déjà commencé, il ne peut plus changer.")
+        await self._designer_vedette(matchs[match_id], debut, fin)
+
+    async def _choisir_ecart(self, interaction, match_id, tranche):
+        match = database.get_match_by_id(match_id)
+        if not match or tranche not in database.TRANCHES_ECART:
+            return await interaction.response.send_message("❌ Match introuvable.", ephemeral=True)
+        debut = datetime.fromisoformat(match['date_match'])
+        if debut.tzinfo is None:
+            debut = debut.replace(tzinfo=timezone.utc)
+        if match['pronos_fermes'] or datetime.now(timezone.utc) >= debut - timedelta(minutes=5):
+            return await interaction.response.send_message(
+                "⛔ Les pronostics sont fermés pour ce match.", ephemeral=True)
+        database.save_ecart(interaction.user.id, match_id, tranche)
+        prono = database.get_user_pronostic(interaction.user.id, match_id)
+        if not prono:
+            suite = "⚠️ Choisis aussi ton vainqueur avec une réaction, sinon l'écart ne compte pas."
+        elif prono['pronostic'] == "N":
+            suite = "⚠️ Tu as pronostiqué un nul : l'écart ne servira que si tu changes d'avis."
+        else:
+            gagnant = match['equipe1'] if prono['pronostic'] == "1" else match['equipe2']
+            suite = f"Ton prono : **{gagnant}** de **{tranche}** buts."
+        await interaction.response.send_message(f"📏 Écart **{tranche}** enregistré. {suite}", ephemeral=True)
 
     async def create_pronostic_messages_for_matches(self, matches):
         """Crée les messages de pronostics pour une liste de matchs."""
@@ -156,6 +289,7 @@ class PronosticsCog(commands.Cog):
         
         # Récupérer le match associé au message
         with database.sqlite3.connect(database.DB_NAME) as con:
+            con.row_factory = database.sqlite3.Row
             cur = con.cursor()
             cur.execute("""
                 SELECT m.* FROM matchs m
@@ -168,9 +302,9 @@ class PronosticsCog(commands.Cog):
             return
             
         match_dict = {
-            'id': match[0],
-            'pronos_fermes': match[9],
-            'date_match': datetime.fromisoformat(match[6])
+            'id': match['id'],
+            'pronos_fermes': match['pronos_fermes'],
+            'date_match': datetime.fromisoformat(match['date_match'])
         }
         
         # Vérifier si les pronostics sont encore ouverts
@@ -277,7 +411,7 @@ class PronosticsCog(commands.Cog):
                     embed.color = discord.Color.red()
                     embed.set_footer(text="⛔ Pronostics fermés")
                     
-                    await message.edit(embed=embed)
+                    await message.edit(embed=embed, view=None)
                     
                 print(f"✅ (PRONOS) Pronostics fermés pour {match['equipe1']} vs {match['equipe2']}")
                 
@@ -433,6 +567,7 @@ class PronosticsCog(commands.Cog):
 
     @check_pronos_closure.before_loop
     @publish_weekly_summary.before_loop
+    @vedette_loop.before_loop
     async def before_loops(self):
         """Attend que le bot soit prêt avant de démarrer les boucles."""
         await self.bot.wait_until_ready()
@@ -449,7 +584,8 @@ class PronosticsCog(commands.Cog):
         resultat = database.resultat_from_score(score_str)
         if resultat is None:
             return None
-        bilan = database.settle_match_result(match_id, resultat, score_str, POINTS_BON_PRONO)
+        bilan = database.settle_match_result(match_id, resultat, score_str, POINTS_BON_PRONO,
+                                             bonus_ecart=BONUS_ECART, series=SERIES)
         if bilan is None:
             return {"resultat": resultat, "trouve": False, "credites": 0, "debites": 0}
         return {"resultat": resultat, "trouve": True, **bilan}
@@ -517,7 +653,6 @@ class PronosticsCog(commands.Cog):
             await ctx.send("ℹ️ Aucun bilan à publier pour la semaine passée.", ephemeral=True)
 
     @commands.command(name='classement')
-    @commands.has_permissions(manage_guild=True)
     async def classement_command(self, ctx):
         """Affiche le classement provisoire de la semaine en cours."""
         start, end = database.get_week_dates(date.today())
@@ -641,7 +776,7 @@ class PronosticsCog(commands.Cog):
                 return
             
             # On calcule le total des points en se basant sur la constante
-            total_points = len(correct_pronos) * POINTS_BON_PRONO
+            total_points = sum(POINTS_BON_PRONO + p['bonus'] for p in correct_pronos)
             cadre = "toutes saisons" if archive else f"depuis le {_date_lisible(database.DEBUT_SAISON_PRONOS)}"
             
             embed = discord.Embed(
@@ -664,7 +799,7 @@ class PronosticsCog(commands.Cog):
                 description_text += (
                     f"**{prono['equipe1']} vs {prono['equipe2']}** ({match_time.strftime('%d/%m')})\n"
                     # On affiche la constante de points au lieu de chercher dans la BDD
-                    f"↳ Résultat: {result_emoji} | Points gagnés: **{POINTS_BON_PRONO}**\n"
+                    f"↳ Résultat: {result_emoji} | Points gagnés: **{POINTS_BON_PRONO + prono['bonus']}**\n"
                 )
                 
             embed.add_field(name="Détails des 15 derniers pronostics corrects", value=description_text, inline=False)
@@ -691,10 +826,9 @@ class PronosticsCog(commands.Cog):
             await ctx.send(f"❌ Erreur lors de la réparation : `{e}`", ephemeral=True)
     
     @commands.command(name='classementgeneral', aliases=['cg'])
-    @commands.has_permissions(manage_guild=True) # Réservé aux admins comme demandé
     async def classement_general_command(self, ctx, *, argument: str = None):
         """
-        [Admin] Affiche un classement général de la SAISON EN COURS.
+        Affiche un classement général de la SAISON EN COURS.
 
         Le classement repart de zéro à chaque saison, mais rien n'est effacé :
         les saisons passées restent lisibles avec le mot-clé `archive`.
@@ -706,11 +840,11 @@ class PronosticsCog(commands.Cog):
         !cg archive            -> tout l'historique, saisons passées comprises
         !cg archive Starligue  -> tout l'historique, Starligue seulement
 
-        Tous les joueurs classés sont listés, dix par page. Seul l'admin lance la
-        commande ; les flèches du message, elles, restent cliquables par tout le
-        monde et n'expirent jamais.
+        Tous les joueurs classés sont listés, dix par page. Tout le
+        monde peut lancer la commande et tourner les pages ; les flèches
+        n'expirent jamais.
         """
-        # Suppression du message de l'admin pour garder le chat propre
+        # Suppression du message de commande pour garder le chat propre
         try:
             await ctx.message.delete()
         except:
@@ -730,7 +864,7 @@ class PronosticsCog(commands.Cog):
 
             if not resultat:
                 if competition:
-                    msg = f"Aucun pronostic correct sur **{competition.capitalize()}**. Vérifiez l'orthographe, ou lancez `!repair_history` pour rattacher les anciens matchs à leur compétition."
+                    msg = f"Aucun pronostic correct sur **{competition.capitalize()}**. Vérifiez l'orthographe."
                 elif archive:
                     msg = "Aucun pronostic correct enregistré, toutes saisons confondues."
                 else:
@@ -745,6 +879,29 @@ class PronosticsCog(commands.Cog):
         except Exception as e:
             print(f"Erreur classement: {e}")
             await ctx.send("❌ Une erreur est survenue lors de la génération du classement.", delete_after=5)
+
+    @app_commands.command(name='classement_pronos', description="Le classement des pronostiqueurs et ta série en cours.")
+    @app_commands.describe(competition="Une seule compétition (défaut : toutes)")
+    @app_commands.choices(competition=[app_commands.Choice(name=c, value=c)
+                                       for c in ("Starligue", "Mondial Masculin")])
+    async def classement_pronos(self, interaction: discord.Interaction, competition: str = None):
+        lignes = database.get_general_leaderboard(POINTS_BON_PRONO, limit=None, competition=competition)
+        moi = interaction.user.id
+        rang = next((i for i, r in enumerate(lignes, 1) if r['user_id'] == moi), None)
+        serie = database.get_serie(moi)
+        prochain = min((n for n in SERIES if n > serie), default=None)
+        perso = f"Ta place : **#{rang}** sur {len(lignes)}" if rang else "Tu n'es pas encore classé"
+        perso += f"\n🔥 Série en cours : **{serie}**"
+        if prochain:
+            perso += f" (à {prochain} : +{SERIES[prochain]} pts)"
+        page = self._cg_page(interaction.guild, 0, False, competition)
+        if not page:
+            return await interaction.response.send_message(
+                f"Aucun bon pronostic pour l'instant.\n{perso}", ephemeral=True)
+        embed, view = page
+        embed.add_field(name="Toi", value=perso, inline=False)
+        options = {"view": view} if view else {}
+        await interaction.response.send_message(embed=embed, ephemeral=True, **options)
 
     def _cg_page(self, guild, page, archive, competition):
         """Construit (embed, view) pour une page du classement général, ou None s'il
@@ -814,10 +971,14 @@ class PronosticsCog(commands.Cog):
 
     @commands.Cog.listener()
     async def on_interaction(self, interaction):
-        """Flèches du classement général (!cg) : ouvertes à tous, sans expiration."""
+        """Boutons d'écart et flèches du classement : ouverts à tous, sans expiration."""
         if interaction.type != discord.InteractionType.component:
             return
-        etat = _cg_lire_custom_id((interaction.data or {}).get('custom_id', ''))
+        custom_id = (interaction.data or {}).get('custom_id', '')
+        if custom_id.startswith(ECART_CUSTOM_ID + ":"):
+            match_id, tranche = custom_id[len(ECART_CUSTOM_ID) + 1:].split(":", 1)
+            return await self._choisir_ecart(interaction, int(match_id), tranche)
+        etat = _cg_lire_custom_id(custom_id)
         if etat is None:
             return
 

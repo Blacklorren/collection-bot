@@ -1,0 +1,4741 @@
+[
+ {
+  "id": "wiki-adrien-dipanda",
+  "nom": "Adrien Dipanda",
+  "nom_famille": "Dipanda",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1988,
+  "taille": 202,
+  "poste": "arrière droit",
+  "lieu": "Dijon",
+  "titres": [
+   "monde"
+  ],
+  "clubs": [
+   [
+    "Montpellier AHB",
+    "2006",
+    "2011"
+   ],
+   [
+    "CB Ademar León",
+    "2011",
+    "2012"
+   ],
+   [
+    "Saint-Raphaël VHB",
+    "2012",
+    "2024"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Adrien_Dipanda"
+ },
+ {
+  "id": "wiki-alex-dujshebaev",
+  "nom": "Alex Dujshebaev",
+  "nom_famille": "Dujshebaev",
+  "femme": false,
+  "alias": [],
+  "selection": "espagnol",
+  "annee": 1992,
+  "taille": 188,
+  "poste": "arrière droit",
+  "lieu": "Santander (Espagne)",
+  "titres": [],
+  "clubs": [
+   [
+    "Naturhouse La Rioja",
+    "2010",
+    "2012"
+   ],
+   [
+    "BM Aragón",
+    "2012",
+    "2013"
+   ],
+   [
+    "Vardar Skopje",
+    "2013",
+    "2017"
+   ],
+   [
+    "KS Kielce",
+    "2017",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Alex_Dujshebaev"
+ },
+ {
+  "id": "wiki-alexandra-lacrabère",
+  "nom": "Alexandra Lacrabère",
+  "nom_famille": "Lacrabère",
+  "femme": true,
+  "alias": [],
+  "selection": "française",
+  "annee": 1987,
+  "taille": null,
+  "poste": "arrière droite",
+  "lieu": "Pau",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "CA Bègles",
+    "2006",
+    "2008"
+   ],
+   [
+    "BM Bera Bera",
+    "2008",
+    "2009"
+   ],
+   [
+    "Toulouse Féminin HB",
+    "2009",
+    "2010"
+   ],
+   [
+    "Arvor 29",
+    "2010",
+    "2012"
+   ],
+   [
+    "Zvezda Zvenigorod",
+    "2012",
+    "2013"
+   ],
+   [
+    "Mios-Biganos-Bègles",
+    "2013",
+    "2014"
+   ],
+   [
+    "OGC Nice CA",
+    "2014",
+    "2016"
+   ],
+   [
+    "ŽRK Vardar Skopje",
+    "2016",
+    "2018"
+   ],
+   [
+    "CJF Fleury Loiret",
+    "2018",
+    "2021"
+   ],
+   [
+    "Chambray Touraine",
+    "2021",
+    "2022"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Alexandra_Lacrab%C3%A8re"
+ },
+ {
+  "id": "wiki-alexandra-do-nascimento",
+  "nom": "Alexandra do Nascimento",
+  "nom_famille": "do Nascimento",
+  "femme": true,
+  "alias": [],
+  "selection": "brésilienne",
+  "annee": 1981,
+  "taille": null,
+  "poste": "ailière droite",
+  "lieu": "Limeira",
+  "titres": [],
+  "clubs": [
+   [
+    "Hypo Niederösterreich",
+    "2003",
+    "2014"
+   ],
+   [
+    "HCM Baia Mare",
+    "2014",
+    "2016"
+   ],
+   [
+    "Váci NKSE",
+    "2016",
+    "2017"
+   ],
+   [
+    "Fehérvár KC",
+    "2017",
+    "2019"
+   ],
+   [
+    "Érdi VSE",
+    "2019",
+    "2020"
+   ],
+   [
+    "Bourg-de-Péage",
+    "2020",
+    "2022"
+   ],
+   [
+    "CB Elche",
+    "2022",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Alexandra_do_Nascimento"
+ },
+ {
+  "id": "wiki-allison-pineau",
+  "nom": "Allison Pineau",
+  "nom_famille": "Pineau",
+  "femme": true,
+  "alias": [],
+  "selection": "française",
+  "annee": 1989,
+  "taille": 180,
+  "poste": "demi-centre",
+  "lieu": "Chartres",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Issy-les-Moulineaux",
+    "2006",
+    "2009"
+   ],
+   [
+    "Metz Handball",
+    "2009",
+    "2012"
+   ],
+   [
+    "CS Oltchim Vâlcea",
+    "2012",
+    "2013"
+   ],
+   [
+    "Vardar Skopje",
+    "2013",
+    "2014"
+   ],
+   [
+    "RK Krim Ljubljana",
+    "2014",
+    "2015"
+   ],
+   [
+    "HCM Baia Mare",
+    "2015",
+    "2016"
+   ],
+   [
+    "Brest Bretagne HB",
+    "2016",
+    "2019"
+   ],
+   [
+    "Paris 92",
+    "2019",
+    "2020"
+   ],
+   [
+    "Budućnost Podgorica",
+    "2020",
+    "2021"
+   ],
+   [
+    "RK Krim Ljubljana",
+    "2021",
+    "2024"
+   ],
+   [
+    "Metz Handball",
+    "2024",
+    "2025"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Allison_Pineau"
+ },
+ {
+  "id": "wiki-amandine-leynaud",
+  "nom": "Amandine Leynaud",
+  "nom_famille": "Leynaud",
+  "femme": true,
+  "alias": [],
+  "selection": "française",
+  "annee": 1986,
+  "taille": null,
+  "poste": "gardienne de but",
+  "lieu": "Aubenas",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Metz Handball",
+    "2004",
+    "2012"
+   ],
+   [
+    "Oltchim Râmnicu Vâlcea",
+    "2012",
+    "2013"
+   ],
+   [
+    "Vardar Skopje",
+    "2013",
+    "2018"
+   ],
+   [
+    "Győri ETO KC",
+    "2018",
+    "2022"
+   ],
+   [
+    "Győri ETO KC",
+    "2023",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Amandine_Leynaud"
+ },
+ {
+  "id": "wiki-anders-eggert",
+  "nom": "Anders Eggert",
+  "nom_famille": "Eggert",
+  "femme": false,
+  "alias": [],
+  "selection": "danois",
+  "annee": 1982,
+  "taille": 175,
+  "poste": "ailier gauche",
+  "lieu": "Aarhus",
+  "titres": [],
+  "clubs": [
+   [
+    "Voel/Silkeborg KFUM",
+    "1999",
+    "2003"
+   ],
+   [
+    "GOG Svendborg TGI",
+    "2003",
+    "2006"
+   ],
+   [
+    "SG Flensburg-Handewitt",
+    "2006",
+    "2008"
+   ],
+   [
+    "Skjern Håndbold",
+    "2008",
+    "2009"
+   ],
+   [
+    "SG Flensburg-Handewitt",
+    "2009",
+    "2017"
+   ],
+   [
+    "Skjern Håndbold",
+    "2017",
+    "2021"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Anders_Eggert"
+ },
+ {
+  "id": "wiki-andreas-palicka",
+  "nom": "Andreas Palicka",
+  "nom_famille": "Palicka",
+  "femme": false,
+  "alias": [],
+  "selection": "suédois",
+  "annee": 1986,
+  "taille": 189,
+  "poste": "gardien de but",
+  "lieu": "Lund (Suède)",
+  "titres": [
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Redbergslids IK",
+    "2004",
+    "2008"
+   ],
+   [
+    "THW Kiel",
+    "2008",
+    "2015"
+   ],
+   [
+    "Aalborg Håndbold",
+    "2015",
+    "2016"
+   ],
+   [
+    "Rhein-Neckar Löwen",
+    "2016",
+    "2021"
+   ],
+   [
+    "Redbergslids IK",
+    "2021",
+    "2022"
+   ],
+   [
+    "Paris Saint-Germain",
+    "2022",
+    "2025"
+   ],
+   [
+    "Kolstad Håndball",
+    "2025",
+    "2026"
+   ],
+   [
+    "Füchse Berlin",
+    "2026",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Andreas_Palicka"
+ },
+ {
+  "id": "wiki-andreas-wolff",
+  "nom": "Andreas Wolff",
+  "nom_famille": "Wolff",
+  "femme": false,
+  "alias": [],
+  "selection": "allemand",
+  "annee": 1991,
+  "taille": 198,
+  "poste": "gardien de but",
+  "lieu": "Euskirchen",
+  "titres": [
+   "europe"
+  ],
+  "clubs": [
+   [
+    "TV Großwallstadt",
+    "2009",
+    "2013"
+   ],
+   [
+    "HSG Wetzlar",
+    "2013",
+    "2016"
+   ],
+   [
+    "THW Kiel",
+    "2016",
+    "2019"
+   ],
+   [
+    "KS Kielce",
+    "2019",
+    "2024"
+   ],
+   [
+    "THW Kiel",
+    "2024",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Andreas_Wolff"
+ },
+ {
+  "id": "wiki-anita-görbicz",
+  "nom": "Anita Görbicz",
+  "nom_famille": "Görbicz",
+  "femme": true,
+  "alias": [],
+  "selection": "hongroise",
+  "annee": 1983,
+  "taille": 175,
+  "poste": "ailière gauche",
+  "lieu": null,
+  "titres": [],
+  "clubs": [
+   [
+    "Győri ETO KC",
+    "1997",
+    "2021"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Anita_G%C3%B6rbicz"
+ },
+ {
+  "id": "wiki-anja-andersen",
+  "nom": "Anja Andersen",
+  "nom_famille": "Andersen",
+  "femme": true,
+  "alias": [],
+  "selection": "danoise",
+  "annee": 1969,
+  "taille": null,
+  "poste": "arrière gauche",
+  "lieu": "Odense",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Aalborg KFUM",
+    "1986",
+    "1987"
+   ],
+   [
+    "Ikast FS",
+    "1987",
+    "1988"
+   ],
+   [
+    "Bækkelagets SK",
+    "1990",
+    "1993"
+   ],
+   [
+    "TuS Walle Brême",
+    "1993",
+    "1996"
+   ],
+   [
+    "Bækkelagets SK",
+    "1996",
+    "1999"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Anja_Andersen"
+ },
+ {
+  "id": "wiki-arpad-šterbik",
+  "nom": "Arpad Šterbik",
+  "nom_famille": "Šterbik",
+  "femme": false,
+  "alias": [],
+  "selection": "espagnol",
+  "annee": 1979,
+  "taille": 200,
+  "poste": "gardien de but",
+  "lieu": "Senta",
+  "titres": [
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Veszprém KSE",
+    "2001",
+    "2004"
+   ],
+   [
+    "BM Ciudad Real",
+    "2004",
+    "2012"
+   ],
+   [
+    "FC Barcelone",
+    "2012",
+    "2014"
+   ],
+   [
+    "Vardar Skopje",
+    "2014",
+    "2018"
+   ],
+   [
+    "Veszprém KSE",
+    "2018",
+    "2020"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Arpad_%C5%A0terbik"
+ },
+ {
+  "id": "wiki-aymeric-minne",
+  "nom": "Aymeric Minne",
+  "nom_famille": "Minne",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1997,
+  "taille": 186,
+  "poste": "demi-centre",
+  "lieu": "Melun",
+  "titres": [],
+  "clubs": [
+   [
+    "Pays d'Aix UC",
+    "2015",
+    "2019"
+   ],
+   [
+    "HBC Nantes",
+    "2019",
+    "2026"
+   ],
+   [
+    "SG Flensburg-Handewitt",
+    "2026",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Aymeric_Minne"
+ },
+ {
+  "id": "wiki-bjarte-myrhol",
+  "nom": "Bjarte Myrhol",
+  "nom_famille": "Myrhol",
+  "femme": false,
+  "alias": [],
+  "selection": "norvégien",
+  "annee": 1982,
+  "taille": 192,
+  "poste": "pivot",
+  "lieu": "Oslo",
+  "titres": [],
+  "clubs": [
+   [
+    "Sandefjord TIF",
+    "2002",
+    "2005"
+   ],
+   [
+    "Veszprém KSE",
+    "2005",
+    "2006"
+   ],
+   [
+    "HSG Nordhorn",
+    "2006",
+    "2009"
+   ],
+   [
+    "Rhein-Neckar Löwen",
+    "2009",
+    "2015"
+   ],
+   [
+    "Skjern Håndbold",
+    "2015",
+    "2021"
+   ],
+   [
+    "THW Kiel",
+    "2022",
+    "2022"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Bjarte_Myrhol"
+ },
+ {
+  "id": "wiki-bojana-popović",
+  "nom": "Bojana Popović",
+  "nom_famille": "Popović",
+  "femme": true,
+  "alias": [],
+  "selection": "monténégrine",
+  "annee": 1979,
+  "taille": 185,
+  "poste": "arrière gauche",
+  "lieu": "Niš",
+  "titres": [],
+  "clubs": [
+   [
+    "ŽRK Naisa Niš",
+    "1994",
+    "1998"
+   ],
+   [
+    "Budućnost Podgorica",
+    "1998",
+    "2002"
+   ],
+   [
+    "Slagelse DT",
+    "2002",
+    "2007"
+   ],
+   [
+    "Viborg HK",
+    "2007",
+    "2010"
+   ],
+   [
+    "Budućnost Podgorica",
+    "2010",
+    "2012"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Bojana_Popovi%C4%87"
+ },
+ {
+  "id": "wiki-béatrice-edwige",
+  "nom": "Béatrice Edwige",
+  "nom_famille": "Edwige",
+  "femme": true,
+  "alias": [],
+  "selection": "française",
+  "annee": 1988,
+  "taille": 182,
+  "poste": "pivot",
+  "lieu": "Paris",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Cercle Dijon Bourgogne",
+    "2009",
+    "2014"
+   ],
+   [
+    "OGC Nice",
+    "2014",
+    "2016"
+   ],
+   [
+    "Metz Handball",
+    "2016",
+    "2019"
+   ],
+   [
+    "Győri ETO KC",
+    "2019",
+    "2021"
+   ],
+   [
+    "Rostov-Don",
+    "2021",
+    "2022"
+   ],
+   [
+    "Ferencváros TC",
+    "2022",
+    "2025"
+   ],
+   [
+    "Ikast Håndbold",
+    "2025",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/B%C3%A9atrice_Edwige"
+ },
+ {
+  "id": "wiki-camilla-herrem",
+  "nom": "Camilla Herrem",
+  "nom_famille": "Herrem",
+  "femme": true,
+  "alias": [],
+  "selection": "norvégienne",
+  "annee": 1986,
+  "taille": 165,
+  "poste": "ailière gauche",
+  "lieu": "Stavanger",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Byåsen Trondheim",
+    "2006",
+    "2014"
+   ],
+   [
+    "HCM Baia Mare",
+    "2014",
+    "2015"
+   ],
+   [
+    "Team Tvis Holstebro",
+    "2015",
+    "2016"
+   ],
+   [
+    "ŽRK Vardar Skopje",
+    "2016",
+    "2017"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Camilla_Herrem"
+ },
+ {
+  "id": "wiki-camille-ayglon-saurina",
+  "nom": "Camille Ayglon-Saurina",
+  "nom_famille": "Ayglon-Saurina",
+  "femme": true,
+  "alias": [],
+  "selection": "française",
+  "annee": 1985,
+  "taille": 180,
+  "poste": "arrière droite",
+  "lieu": "Avignon",
+  "titres": [
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "HBC Nîmes",
+    "2003",
+    "2008"
+   ],
+   [
+    "Metz Handball",
+    "2008",
+    "2010"
+   ],
+   [
+    "HBC Nîmes",
+    "2010",
+    "2016"
+   ],
+   [
+    "CSM Bucarest",
+    "2016",
+    "2018"
+   ],
+   [
+    "Nantes Atlantique",
+    "2018",
+    "2021"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Camille_Ayglon-Saurina"
+ },
+ {
+  "id": "wiki-chloé-valentini",
+  "nom": "Chloé Valentini",
+  "nom_famille": "Valentini",
+  "femme": true,
+  "alias": [],
+  "selection": "française",
+  "annee": 1995,
+  "taille": 165,
+  "poste": "ailière gauche",
+  "lieu": "Morteau",
+  "titres": [
+   "olympique",
+   "monde"
+  ],
+  "clubs": [
+   [
+    "ES Besançon",
+    "2013",
+    "2021"
+   ],
+   [
+    "Metz Handball",
+    "2021",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Chlo%C3%A9_Valentini"
+ },
+ {
+  "id": "wiki-cléopâtre-darleux",
+  "nom": "Cléopâtre Darleux",
+  "nom_famille": "Darleux",
+  "femme": true,
+  "alias": [],
+  "selection": "française",
+  "annee": 1989,
+  "taille": 176,
+  "poste": "gardienne de but",
+  "lieu": "Mulhouse",
+  "titres": [
+   "olympique",
+   "monde"
+  ],
+  "clubs": [
+   [
+    "Issy-Paris",
+    "2007",
+    "2009"
+   ],
+   [
+    "Metz Handball",
+    "2009",
+    "2011"
+   ],
+   [
+    "Arvor 29",
+    "2011",
+    "2012"
+   ],
+   [
+    "Viborg HK",
+    "2012",
+    "2014"
+   ],
+   [
+    "OGC Nice",
+    "2014",
+    "2016"
+   ],
+   [
+    "Brest Bretagne Handball",
+    "2016",
+    "2024"
+   ],
+   [
+    "Metz Handball",
+    "2024",
+    "2025"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Cl%C3%A9op%C3%A2tre_Darleux"
+ },
+ {
+  "id": "wiki-coralie-lassource",
+  "nom": "Coralie Lassource",
+  "nom_famille": "Lassource",
+  "femme": true,
+  "alias": [],
+  "selection": "française",
+  "annee": 1992,
+  "taille": 170,
+  "poste": "ailière gauche",
+  "lieu": "Maisons-Laffitte",
+  "titres": [
+   "olympique",
+   "monde"
+  ],
+  "clubs": [
+   [
+    "Issy Paris Hand",
+    "2012",
+    "2017"
+   ],
+   [
+    "Érdi VSE",
+    "2017",
+    "2019"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Coralie_Lassource"
+ },
+ {
+  "id": "wiki-cristina-neagu",
+  "nom": "Cristina Neagu",
+  "nom_famille": "Neagu",
+  "femme": true,
+  "alias": [],
+  "selection": "roumaine",
+  "annee": 1988,
+  "taille": 180,
+  "poste": "arrière gauche",
+  "lieu": "Bucarest",
+  "titres": [],
+  "clubs": [
+   [
+    "Rulmentul Brașov",
+    "2006",
+    "2009"
+   ],
+   [
+    "Oltchim Rm. Vâlcea",
+    "2009",
+    "2013"
+   ],
+   [
+    "Budućnost Podgorica",
+    "2013",
+    "2017"
+   ],
+   [
+    "CSM Bucarest",
+    "2017",
+    "2025"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Cristina_Neagu"
+ },
+ {
+  "id": "wiki-cédric-burdet",
+  "nom": "Cédric Burdet",
+  "nom_famille": "Burdet",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1974,
+  "taille": null,
+  "poste": "arrière droit",
+  "lieu": "Belley",
+  "titres": [
+   "olympique"
+  ],
+  "clubs": [
+   [
+    "Montpellier Handball",
+    "1995",
+    "2003"
+   ],
+   [
+    "VfL Gummersbach",
+    "2003",
+    "2006"
+   ],
+   [
+    "Montpellier Handball",
+    "2006",
+    "2009"
+   ],
+   [
+    "USAM Nîmes Gard",
+    "2009",
+    "2010"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/C%C3%A9dric_Burdet"
+ },
+ {
+  "id": "wiki-cédric-sorhaindo",
+  "nom": "Cédric Sorhaindo",
+  "nom_famille": "Sorhaindo",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1984,
+  "taille": 193,
+  "poste": "pivot",
+  "lieu": "La Trinité (Martinique)",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Angers Noyant",
+    "2001",
+    "2004"
+   ],
+   [
+    "Paris Handball",
+    "2004",
+    "2009"
+   ],
+   [
+    "FC Barcelone",
+    "2010",
+    "2021"
+   ],
+   [
+    "Dinamo Bucarest",
+    "2021",
+    "2024"
+   ],
+   [
+    "Beşiktaş JK",
+    "2024",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/C%C3%A9dric_Sorhaindo"
+ },
+ {
+  "id": "wiki-daniel-narcisse",
+  "nom": "Daniel Narcisse",
+  "nom_famille": "Narcisse",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1979,
+  "taille": 189,
+  "poste": "arrière gauche",
+  "lieu": "Saint-Denis (La Réunion)",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Chambéry SH",
+    "1998",
+    "2004"
+   ],
+   [
+    "VfL Gummersbach",
+    "2004",
+    "2007"
+   ],
+   [
+    "Chambéry SH",
+    "2007",
+    "2009"
+   ],
+   [
+    "THW Kiel",
+    "2009",
+    "2013"
+   ],
+   [
+    "Paris Saint-Germain",
+    "2013",
+    "2018"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Daniel_Narcisse"
+ },
+ {
+  "id": "wiki-daniel-sarmiento",
+  "nom": "Daniel Sarmiento",
+  "nom_famille": "Sarmiento",
+  "femme": false,
+  "alias": [],
+  "selection": "espagnol",
+  "annee": 1983,
+  "taille": 186,
+  "poste": "demi-centre",
+  "lieu": "Las Palmas de Gran Canaria",
+  "titres": [
+   "europe"
+  ],
+  "clubs": [
+   [
+    "BM Gáldar",
+    "2000",
+    "2003"
+   ],
+   [
+    "BM Almería",
+    "2003",
+    "2007"
+   ],
+   [
+    "Ademar León",
+    "2007",
+    "2009"
+   ],
+   [
+    "FC Barcelone",
+    "2009",
+    "2016"
+   ],
+   [
+    "St-Raphaël VHB",
+    "2016",
+    "2022"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Daniel_Sarmiento"
+ },
+ {
+  "id": "wiki-daouda-karaboué",
+  "nom": "Daouda Karaboué",
+  "nom_famille": "Karaboué",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1975,
+  "taille": 198,
+  "poste": "gardien de but",
+  "lieu": "Abidjan",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Montpellier Handball",
+    "1993",
+    "2000"
+   ],
+   [
+    "VfL Hameln",
+    "2000",
+    "2002"
+   ],
+   [
+    "Grasshopper Zurich",
+    "2002",
+    "2004"
+   ],
+   [
+    "Montpellier Handball",
+    "2004",
+    "2010"
+   ],
+   [
+    "Fenix Toulouse",
+    "2010",
+    "2013"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Daouda_Karabou%C3%A9"
+ },
+ {
+  "id": "wiki-david-barrufet",
+  "nom": "David Barrufet",
+  "nom_famille": "Barrufet",
+  "femme": false,
+  "alias": [],
+  "selection": "espagnol",
+  "annee": 1970,
+  "taille": null,
+  "poste": "gardien de but",
+  "lieu": "Barcelone",
+  "titres": [],
+  "clubs": [
+   [
+    "FC Barcelone",
+    "1988",
+    "2010"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/David_Barrufet"
+ },
+ {
+  "id": "wiki-didier-dinart",
+  "nom": "Didier Dinart",
+  "nom_famille": "Dinart",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1977,
+  "taille": null,
+  "poste": "pivot",
+  "lieu": "Pointe-à-Pitre",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Dijon Bourgogne HB",
+    "1993",
+    "1996"
+   ],
+   [
+    "Montpellier Handball",
+    "1996",
+    "2003"
+   ],
+   [
+    "BM Ciudad Real",
+    "2003",
+    "2012"
+   ],
+   [
+    "Paris Saint-Germain",
+    "2012",
+    "2013"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Didier_Dinart"
+ },
+ {
+  "id": "wiki-dika-mem",
+  "nom": "Dika Mem",
+  "nom_famille": "Mem",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1997,
+  "taille": 194,
+  "poste": "arrière droit",
+  "lieu": "Paris",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Tremblay-en-France",
+    "2015",
+    "2016"
+   ],
+   [
+    "FC Barcelone",
+    "2016",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Dika_Mem"
+ },
+ {
+  "id": "wiki-domagoj-duvnjak",
+  "nom": "Domagoj Duvnjak",
+  "nom_famille": "Duvnjak",
+  "femme": false,
+  "alias": [],
+  "selection": "croate",
+  "annee": 1988,
+  "taille": 198,
+  "poste": "demi-centre",
+  "lieu": null,
+  "titres": [],
+  "clubs": [
+   [
+    "RK Đakovo",
+    "2004",
+    "2006"
+   ],
+   [
+    "RK Zagreb",
+    "2006",
+    "2009"
+   ],
+   [
+    "HSV Hambourg",
+    "2009",
+    "2014"
+   ],
+   [
+    "THW Kiel",
+    "2014",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Domagoj_Duvnjak"
+ },
+ {
+  "id": "wiki-eduarda-amorim",
+  "nom": "Eduarda Amorim",
+  "nom_famille": "Amorim",
+  "femme": true,
+  "alias": [],
+  "selection": "brésilienne",
+  "annee": 1986,
+  "taille": null,
+  "poste": "arrière gauche",
+  "lieu": "Blumenau",
+  "titres": [],
+  "clubs": [
+   [
+    "Metodista/São Bernardo",
+    "2002",
+    "2004"
+   ],
+   [
+    "USCS/São Caetano",
+    "2004",
+    "2006"
+   ],
+   [
+    "Kometal Skopje",
+    "2006",
+    "2009"
+   ],
+   [
+    "Győri ETO KC",
+    "2009",
+    "2021"
+   ],
+   [
+    "Rostov-Don",
+    "2021",
+    "2022"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Eduarda_Amorim"
+ },
+ {
+  "id": "wiki-estelle-nze-minko",
+  "nom": "Estelle Nze Minko",
+  "nom_famille": "Nze Minko",
+  "femme": true,
+  "alias": [],
+  "selection": "française",
+  "annee": 1991,
+  "taille": 178,
+  "poste": "demi-centre",
+  "lieu": "Saint-Sébastien-sur-Loire",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Toulouse FHB",
+    "2009",
+    "2010"
+   ],
+   [
+    "US Mios-Biganos",
+    "2010",
+    "2012"
+   ],
+   [
+    "HBC Nîmes",
+    "2012",
+    "2013"
+   ],
+   [
+    "Nantes LAH",
+    "2013",
+    "2015"
+   ],
+   [
+    "CJF Fleury Loiret",
+    "2015",
+    "2016"
+   ],
+   [
+    "Siófok KC",
+    "2016",
+    "2019"
+   ],
+   [
+    "Győri ETO KC",
+    "2019",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Estelle_Nze_Minko"
+ },
+ {
+  "id": "wiki-frédéric-volle",
+  "nom": "Frédéric Volle",
+  "nom_famille": "Volle",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1966,
+  "taille": 196,
+  "poste": "arrière gauche",
+  "lieu": "Montpellier",
+  "titres": [
+   "monde"
+  ],
+  "clubs": [
+   [
+    "USAM Nîmes",
+    "1984",
+    "1992"
+   ],
+   [
+    "OM Vitrolles",
+    "1992",
+    "1996"
+   ],
+   [
+    "Wallau-Massenheim",
+    "1996",
+    "1998"
+   ],
+   [
+    "Honda Suzuka",
+    "1998",
+    "2002"
+   ],
+   [
+    "Honda Kumamoto",
+    "2002",
+    "2004"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Fr%C3%A9d%C3%A9ric_Volle"
+ },
+ {
+  "id": "wiki-gonzalo-pérez-de-vargas",
+  "nom": "Gonzalo Pérez de Vargas",
+  "nom_famille": "Pérez de Vargas",
+  "femme": false,
+  "alias": [],
+  "selection": "espagnol",
+  "annee": 1991,
+  "taille": 190,
+  "poste": "gardien de but",
+  "lieu": "Tolède",
+  "titres": [
+   "europe"
+  ],
+  "clubs": [
+   [
+    "BM Granollers",
+    "2011",
+    "2013"
+   ],
+   [
+    "Fenix Toulouse",
+    "2013",
+    "2014"
+   ],
+   [
+    "FC Barcelone",
+    "2014",
+    "2025"
+   ],
+   [
+    "THW Kiel",
+    "2025",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Gonzalo_P%C3%A9rez_de_Vargas"
+ },
+ {
+  "id": "wiki-gro-hammerseng-edin",
+  "nom": "Gro Hammerseng-Edin",
+  "nom_famille": "Hammerseng-Edin",
+  "femme": true,
+  "alias": [
+   "Gro Hammerseng"
+  ],
+  "selection": "norvégienne",
+  "annee": 1980,
+  "taille": 180,
+  "poste": "demi-centre",
+  "lieu": "Gjøvik",
+  "titres": [
+   "olympique",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Gjøvik/Vardal HK",
+    "1997",
+    "2003"
+   ],
+   [
+    "FC Midtjylland",
+    "2003",
+    "2010"
+   ],
+   [
+    "Larvik HK",
+    "2010",
+    "2017"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Gro_Hammerseng-Edin"
+ },
+ {
+  "id": "wiki-grâce-zaadi",
+  "nom": "Grâce Zaadi",
+  "nom_famille": "Zaadi",
+  "femme": true,
+  "alias": [],
+  "selection": "française",
+  "annee": 1993,
+  "taille": 171,
+  "poste": "demi-centre",
+  "lieu": "Courcouronnes",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Metz Handball",
+    "2013",
+    "2020"
+   ],
+   [
+    "Rostov-Don",
+    "2020",
+    "2022"
+   ],
+   [
+    "CSM Bucarest",
+    "2022",
+    "2024"
+   ],
+   [
+    "RK Krim",
+    "2024",
+    "2026"
+   ],
+   [
+    "SCM Râmnicu Vâlcea",
+    "2026",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Gr%C3%A2ce_Zaadi"
+ },
+ {
+  "id": "wiki-grégory-anquetil",
+  "nom": "Grégory Anquetil",
+  "nom_famille": "Anquetil",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1970,
+  "taille": 180,
+  "poste": "ailier droit",
+  "lieu": "Harfleur",
+  "titres": [
+   "monde"
+  ],
+  "clubs": [
+   [
+    "Montpellier Handball",
+    "1989",
+    "2007"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Gr%C3%A9gory_Anquetil"
+ },
+ {
+  "id": "wiki-guillaume-gille",
+  "nom": "Guillaume Gille",
+  "nom_famille": "Gille",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1976,
+  "taille": 191,
+  "poste": "demi-centre",
+  "lieu": "Valence (Drôme)",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "SO Chambéry",
+    "1996",
+    "2002"
+   ],
+   [
+    "HSV Hambourg",
+    "2002",
+    "2012"
+   ],
+   [
+    "Chambéry Savoie HB",
+    "2012",
+    "2014"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Guillaume_Gille"
+ },
+ {
+  "id": "wiki-guillaume-joli",
+  "nom": "Guillaume Joli",
+  "nom_famille": "Joli",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1985,
+  "taille": 178,
+  "poste": "ailier droit",
+  "lieu": "Lyon",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Villeurbanne/Grand Lyon HB",
+    "2002",
+    "2004"
+   ],
+   [
+    "Chambéry Savoie HB",
+    "2004",
+    "2010"
+   ],
+   [
+    "BM Valladolid",
+    "2010",
+    "2012"
+   ],
+   [
+    "Dunkerque HGL",
+    "2012",
+    "2014"
+   ],
+   [
+    "HSG Wetzlar",
+    "2014",
+    "2016"
+   ],
+   [
+    "Dunkerque HGL",
+    "2016",
+    "2019"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Guillaume_Joli"
+ },
+ {
+  "id": "wiki-guéric-kervadec",
+  "nom": "Guéric Kervadec",
+  "nom_famille": "Kervadec",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1972,
+  "taille": null,
+  "poste": "pivot",
+  "lieu": "La Garenne-Colombes",
+  "titres": [
+   "monde"
+  ],
+  "clubs": [
+   [
+    "USAM Nîmes",
+    "1993",
+    "1994"
+   ],
+   [
+    "US Créteil",
+    "1994",
+    "1997"
+   ],
+   [
+    "SC Magdebourg",
+    "1997",
+    "2002"
+   ],
+   [
+    "US Créteil",
+    "2002",
+    "2009"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Gu%C3%A9ric_Kervadec"
+ },
+ {
+  "id": "wiki-hans-lindberg",
+  "nom": "Hans Lindberg",
+  "nom_famille": "Lindberg",
+  "femme": false,
+  "alias": [],
+  "selection": "danois",
+  "annee": 1981,
+  "taille": 188,
+  "poste": "ailier droit",
+  "lieu": "Høje-Taastrup",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Team Helsinge",
+    "1999",
+    "2005"
+   ],
+   [
+    "Viborg HK",
+    "2005",
+    "2007"
+   ],
+   [
+    "HSV Hambourg",
+    "2007",
+    "2016"
+   ],
+   [
+    "Füchse Berlin",
+    "2016",
+    "2024"
+   ],
+   [
+    "HØJ Elite",
+    "2024",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Hans_Lindberg"
+ },
+ {
+  "id": "wiki-harald-reinkind",
+  "nom": "Harald Reinkind",
+  "nom_famille": "Reinkind",
+  "femme": false,
+  "alias": [],
+  "selection": "norvégien",
+  "annee": 1992,
+  "taille": 196,
+  "poste": "arrière droit",
+  "lieu": "Tønsberg",
+  "titres": [],
+  "clubs": [
+   [
+    "Fyllingen Håndball",
+    "2008",
+    "2014"
+   ],
+   [
+    "Rhein-Neckar Löwen",
+    "2014",
+    "2018"
+   ],
+   [
+    "THW Kiel",
+    "2018",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Harald_Reinkind"
+ },
+ {
+  "id": "wiki-heidi-løke",
+  "nom": "Heidi Løke",
+  "nom_famille": "Løke",
+  "femme": true,
+  "alias": [],
+  "selection": "norvégienne",
+  "annee": 1982,
+  "taille": 173,
+  "poste": "pivot",
+  "lieu": "Tønsberg",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Larvik HK",
+    "2000",
+    "2002"
+   ],
+   [
+    "Gjerpen Håndball",
+    "2002",
+    "2007"
+   ],
+   [
+    "Aalborg DH",
+    "2007",
+    "2008"
+   ],
+   [
+    "Larvik HK",
+    "2008",
+    "2011"
+   ],
+   [
+    "Győri ETO KC",
+    "2011",
+    "2017"
+   ],
+   [
+    "Storhamar HE",
+    "2017",
+    "2019"
+   ],
+   [
+    "Vipers Kristiansand",
+    "2019",
+    "2022"
+   ],
+   [
+    "Larvik HK",
+    "2022",
+    "2025"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Heidi_L%C3%B8ke"
+ },
+ {
+  "id": "wiki-henning-fritz",
+  "nom": "Henning Fritz",
+  "nom_famille": "Fritz",
+  "femme": false,
+  "alias": [],
+  "selection": "allemand",
+  "annee": 1974,
+  "taille": 188,
+  "poste": "gardien de but",
+  "lieu": "Magdebourg",
+  "titres": [
+   "europe"
+  ],
+  "clubs": [
+   [
+    "SC Magdebourg",
+    "1992",
+    "2001"
+   ],
+   [
+    "THW Kiel",
+    "2001",
+    "2007"
+   ],
+   [
+    "Rhein-Neckar Löwen",
+    "2007",
+    "2012"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Henning_Fritz"
+ },
+ {
+  "id": "wiki-henny-reistad",
+  "nom": "Henny Reistad",
+  "nom_famille": "Reistad",
+  "femme": true,
+  "alias": [],
+  "selection": "norvégienne",
+  "annee": 1999,
+  "taille": 180,
+  "poste": "arrière gauche",
+  "lieu": "Oslo",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Stabæk IF",
+    "2015",
+    "2018"
+   ],
+   [
+    "Vipers Kristiansand",
+    "2018",
+    "2021"
+   ],
+   [
+    "Team Esbjerg",
+    "2021",
+    "2027"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Henny_Reistad"
+ },
+ {
+  "id": "wiki-hugo-descat",
+  "nom": "Hugo Descat",
+  "nom_famille": "Descat",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1992,
+  "taille": 183,
+  "poste": "ailier gauche",
+  "lieu": "Paris",
+  "titres": [
+   "olympique",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "US Créteil",
+    "2011",
+    "2017"
+   ],
+   [
+    "Dinamo Bucarest",
+    "2017",
+    "2019"
+   ],
+   [
+    "Montpellier HB",
+    "2019",
+    "2023"
+   ],
+   [
+    "Veszprém KSE",
+    "2023",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Hugo_Descat"
+ },
+ {
+  "id": "wiki-igor-anic",
+  "nom": "Igor Anic",
+  "nom_famille": "Anic",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1987,
+  "taille": 196,
+  "poste": "pivot",
+  "lieu": "Mostar",
+  "titres": [
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Montpellier Handball",
+    "2005",
+    "2007"
+   ],
+   [
+    "THW Kiel",
+    "2007",
+    "2010"
+   ],
+   [
+    "VfL Gummersbach",
+    "2010",
+    "2012"
+   ],
+   [
+    "Cesson Rennes MHB",
+    "2012",
+    "2014"
+   ],
+   [
+    "HBC Nantes",
+    "2014",
+    "2015"
+   ],
+   [
+    "THW Kiel",
+    "2015",
+    "2016"
+   ],
+   [
+    "Saran LH",
+    "2016",
+    "2017"
+   ],
+   [
+    "RK Celje",
+    "2017",
+    "2019"
+   ],
+   [
+    "Cesson Rennes MHB",
+    "2019",
+    "2021"
+   ],
+   [
+    "Daido Steel Phenix",
+    "2021",
+    "2023"
+   ],
+   [
+    "Red Boys Differdange",
+    "2023",
+    "2024"
+   ],
+   [
+    "Draguignan VHB",
+    "2024",
+    "2025"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Igor_Anic"
+ },
+ {
+  "id": "wiki-igor-vori",
+  "nom": "Igor Vori",
+  "nom_famille": "Vori",
+  "femme": false,
+  "alias": [],
+  "selection": "croate",
+  "annee": 1980,
+  "taille": 203,
+  "poste": "pivot",
+  "lieu": "Zagreb",
+  "titres": [
+   "olympique"
+  ],
+  "clubs": [
+   [
+    "RK Zagreb",
+    "1997",
+    "2001"
+   ],
+   [
+    "AlPi Prato",
+    "2001",
+    "2002"
+   ],
+   [
+    "PM Conversano",
+    "2002",
+    "2003"
+   ],
+   [
+    "RK Zagreb",
+    "2003",
+    "2005"
+   ],
+   [
+    "FC Barcelone",
+    "2005",
+    "2007"
+   ],
+   [
+    "RK Zagreb",
+    "2007",
+    "2009"
+   ],
+   [
+    "HSV Hambourg",
+    "2009",
+    "2013"
+   ],
+   [
+    "Paris SG",
+    "2013",
+    "2016"
+   ],
+   [
+    "RK Zagreb",
+    "2016",
+    "2018"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Igor_Vori"
+ },
+ {
+  "id": "wiki-iker-romero",
+  "nom": "Iker Romero",
+  "nom_famille": "Romero",
+  "femme": false,
+  "alias": [],
+  "selection": "espagnol",
+  "annee": 1980,
+  "taille": 197,
+  "poste": "arrière gauche",
+  "lieu": "Vitoria-Gasteiz",
+  "titres": [],
+  "clubs": [
+   [
+    "BM Valladolid",
+    "1997",
+    "2000"
+   ],
+   [
+    "CB Ademar León",
+    "2000",
+    "2001"
+   ],
+   [
+    "BM Ciudad Real",
+    "2001",
+    "2003"
+   ],
+   [
+    "FC Barcelone",
+    "2003",
+    "2011"
+   ],
+   [
+    "Füchse Berlin",
+    "2011",
+    "2015"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Iker_Romero"
+ },
+ {
+  "id": "wiki-isabelle-wendling",
+  "nom": "Isabelle Wendling",
+  "nom_famille": "Wendling",
+  "femme": true,
+  "alias": [],
+  "selection": "française",
+  "annee": 1971,
+  "taille": 175,
+  "poste": "pivot",
+  "lieu": "Boulay-Moselle",
+  "titres": [
+   "monde"
+  ],
+  "clubs": [
+   [
+    "Metz Handball",
+    "1989",
+    "2010"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Isabelle_Wendling"
+ },
+ {
+  "id": "wiki-ivan-čupić",
+  "nom": "Ivan Čupić",
+  "nom_famille": "Čupić",
+  "femme": false,
+  "alias": [],
+  "selection": "croate",
+  "annee": 1986,
+  "taille": 178,
+  "poste": "ailier droit",
+  "lieu": null,
+  "titres": [],
+  "clubs": [
+   [
+    "RK Metković",
+    "2002",
+    "2005"
+   ],
+   [
+    "Medveščak Zagreb",
+    "2005",
+    "2007"
+   ],
+   [
+    "SD Octavio",
+    "2007",
+    "2008"
+   ],
+   [
+    "Gorenje Velenje",
+    "2008",
+    "2010"
+   ],
+   [
+    "Rhein-Neckar Löwen",
+    "2010",
+    "2012"
+   ],
+   [
+    "KS Kielce",
+    "2012",
+    "2016"
+   ],
+   [
+    "Vardar Skopje",
+    "2016",
+    "2021"
+   ],
+   [
+    "RK Zagreb",
+    "2021",
+    "2024"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Ivan_%C4%8Cupi%C4%87"
+ },
+ {
+  "id": "wiki-ivano-balić",
+  "nom": "Ivano Balić",
+  "nom_famille": "Balić",
+  "femme": false,
+  "alias": [],
+  "selection": "croate",
+  "annee": 1979,
+  "taille": null,
+  "poste": "demi-centre",
+  "lieu": "Split",
+  "titres": [
+   "olympique"
+  ],
+  "clubs": [
+   [
+    "RK Split",
+    "1997",
+    "2001"
+   ],
+   [
+    "RK Metković",
+    "2001",
+    "2004"
+   ],
+   [
+    "Portland San Antonio",
+    "2004",
+    "2008"
+   ],
+   [
+    "RK Zagreb",
+    "2008",
+    "2012"
+   ],
+   [
+    "BM Atlético de Madrid",
+    "2012",
+    "2013"
+   ],
+   [
+    "HSG Wetzlar",
+    "2013",
+    "2015"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Ivano_Bali%C4%87"
+ },
+ {
+  "id": "wiki-jackson-richardson",
+  "nom": "Jackson Richardson",
+  "nom_famille": "Richardson",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1969,
+  "taille": 186,
+  "poste": "demi-centre",
+  "lieu": "Saint-Pierre (La Réunion)",
+  "titres": [
+   "monde"
+  ],
+  "clubs": [
+   [
+    "Paris-Asnières",
+    "1989",
+    "1991"
+   ],
+   [
+    "OM Vitrolles",
+    "1991",
+    "1996"
+   ],
+   [
+    "TV Großwallstadt",
+    "1996",
+    "2000"
+   ],
+   [
+    "PSA Pampelune",
+    "2000",
+    "2005"
+   ],
+   [
+    "Chambéry SH",
+    "2005",
+    "2008"
+   ],
+   [
+    "Rhein-Neckar Löwen",
+    "2009",
+    "2009"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Jackson_Richardson"
+ },
+ {
+  "id": "wiki-joan-cañellas",
+  "nom": "Joan Cañellas",
+  "nom_famille": "Cañellas",
+  "femme": false,
+  "alias": [],
+  "selection": "espagnol",
+  "annee": 1986,
+  "taille": 198,
+  "poste": "demi-centre",
+  "lieu": null,
+  "titres": [
+   "europe"
+  ],
+  "clubs": [
+   [
+    "BM Granollers",
+    "2004",
+    "2005"
+   ],
+   [
+    "FC Barcelone",
+    "2005",
+    "2008"
+   ],
+   [
+    "BM Granollers",
+    "2008",
+    "2009"
+   ],
+   [
+    "Ciudad Real/Atl. Madrid",
+    "2009",
+    "2013"
+   ],
+   [
+    "HSV Hambourg",
+    "2013",
+    "2014"
+   ],
+   [
+    "THW Kiel",
+    "2014",
+    "2016"
+   ],
+   [
+    "Vardar Skopje",
+    "2016",
+    "2018"
+   ],
+   [
+    "SC Pick Szeged",
+    "2018",
+    "2021"
+   ],
+   [
+    "Kadetten Schaffhouse",
+    "2021",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Joan_Ca%C3%B1ellas"
+ },
+ {
+  "id": "wiki-johannes-bitter",
+  "nom": "Johannes Bitter",
+  "nom_famille": "Bitter",
+  "femme": false,
+  "alias": [],
+  "selection": "allemand",
+  "annee": 1982,
+  "taille": 205,
+  "poste": "gardien de but",
+  "lieu": "Oldenbourg",
+  "titres": [],
+  "clubs": [
+   [
+    "SG VTB Altjührden",
+    "1999",
+    "2002"
+   ],
+   [
+    "Wilhelmshavener HV",
+    "2002",
+    "2003"
+   ],
+   [
+    "SC Magdebourg",
+    "2003",
+    "2007"
+   ],
+   [
+    "HSV Hambourg",
+    "2007",
+    "2016"
+   ],
+   [
+    "TVB 1898 Stuttgart",
+    "2016",
+    "2021"
+   ],
+   [
+    "HSV Hambourg",
+    "2021",
+    "2024"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Johannes_Bitter"
+ },
+ {
+  "id": "wiki-joël-abati",
+  "nom": "Joël Abati",
+  "nom_famille": "Abati",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1970,
+  "taille": 190,
+  "poste": "arrière",
+  "lieu": "Fort-de-France",
+  "titres": [
+   "olympique",
+   "monde"
+  ],
+  "clubs": [
+   [
+    "Saint-Michel Sports",
+    "1990",
+    "1991"
+   ],
+   [
+    "Levallois SC",
+    "1991",
+    "1992"
+   ],
+   [
+    "USM Gagny",
+    "1992",
+    "1995"
+   ],
+   [
+    "US Créteil",
+    "1995",
+    "1997"
+   ],
+   [
+    "SC Magdebourg",
+    "1997",
+    "2007"
+   ],
+   [
+    "Montpellier AHB",
+    "2007",
+    "2009"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Jo%C3%ABl_Abati"
+ },
+ {
+  "id": "wiki-julen-aguinagalde",
+  "nom": "Julen Aguinagalde",
+  "nom_famille": "Aguinagalde",
+  "femme": false,
+  "alias": [],
+  "selection": "espagnol",
+  "annee": 1982,
+  "taille": 195,
+  "poste": "pivot",
+  "lieu": "Irun",
+  "titres": [
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Bidasoa Irun",
+    "1999",
+    "2006"
+   ],
+   [
+    "Ademar León",
+    "2006",
+    "2009"
+   ],
+   [
+    "Ciudad Real/Atl. Madrid",
+    "2009",
+    "2013"
+   ],
+   [
+    "KS Kielce",
+    "2013",
+    "2020"
+   ],
+   [
+    "Bidasoa Irun",
+    "2020",
+    "2023"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Julen_Aguinagalde"
+ },
+ {
+  "id": "wiki-jérôme-fernandez",
+  "nom": "Jérôme Fernandez",
+  "nom_famille": "Fernandez",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1977,
+  "taille": 199,
+  "poste": "arrière gauche",
+  "lieu": "Cenon",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Girondins de Bordeaux HBC",
+    "1993",
+    "1997"
+   ],
+   [
+    "Spacer's Toulouse",
+    "1997",
+    "1999"
+   ],
+   [
+    "Montpellier Handball",
+    "1999",
+    "2002"
+   ],
+   [
+    "FC Barcelone",
+    "2002",
+    "2008"
+   ],
+   [
+    "BM Ciudad Real",
+    "2008",
+    "2010"
+   ],
+   [
+    "THW Kiel",
+    "2010",
+    "2011"
+   ],
+   [
+    "Fenix Toulouse",
+    "2011",
+    "2015"
+   ],
+   [
+    "Pays d'Aix UC",
+    "2015",
+    "2017"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/J%C3%A9r%C3%B4me_Fernandez"
+ },
+ {
+  "id": "wiki-karol-bielecki",
+  "nom": "Karol Bielecki",
+  "nom_famille": "Bielecki",
+  "femme": false,
+  "alias": [],
+  "selection": "polonais",
+  "annee": 1982,
+  "taille": 203,
+  "poste": "arrière gauche",
+  "lieu": "Sandomierz",
+  "titres": [],
+  "clubs": [
+   [
+    "KS Kielce",
+    "1999",
+    "2004"
+   ],
+   [
+    "SC Magdebourg",
+    "2004",
+    "2007"
+   ],
+   [
+    "Rhein-Neckar Löwen",
+    "2007",
+    "2012"
+   ],
+   [
+    "KS Kielce",
+    "2012",
+    "2018"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Karol_Bielecki"
+ },
+ {
+  "id": "wiki-katrine-lunde",
+  "nom": "Katrine Lunde",
+  "nom_famille": "Lunde",
+  "femme": true,
+  "alias": [],
+  "selection": "norvégienne",
+  "annee": 1980,
+  "taille": 181,
+  "poste": "gardienne de but",
+  "lieu": "Kristiansand",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Våg Vipers",
+    "1997",
+    "2004"
+   ],
+   [
+    "Aalborg DH",
+    "2004",
+    "2007"
+   ],
+   [
+    "Viborg HK",
+    "2007",
+    "2010"
+   ],
+   [
+    "Győri ETO KC",
+    "2010",
+    "2014"
+   ],
+   [
+    "Rostov-Don",
+    "2015",
+    "2017"
+   ],
+   [
+    "Vipers Kristiansand",
+    "2017",
+    "2025"
+   ],
+   [
+    "Étoile rouge de Belgrade",
+    "2025",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Katrine_Lunde"
+ },
+ {
+  "id": "wiki-kentin-mahé",
+  "nom": "Kentin Mahé",
+  "nom_famille": "Mahé",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1991,
+  "taille": 185,
+  "poste": "demi-centre",
+  "lieu": "Paris",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "DHC Rheinland",
+    "2008",
+    "2011"
+   ],
+   [
+    "VfL Gummersbach",
+    "2011",
+    "2013"
+   ],
+   [
+    "HSV Hambourg",
+    "2013",
+    "2015"
+   ],
+   [
+    "Flensburg-Handewitt",
+    "2015",
+    "2018"
+   ],
+   [
+    "Veszprém KSE",
+    "2018",
+    "2024"
+   ],
+   [
+    "VfL Gummersbach",
+    "2024",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Kentin_Mah%C3%A9"
+ },
+ {
+  "id": "wiki-kim-andersson",
+  "nom": "Kim Andersson",
+  "nom_famille": "Andersson",
+  "femme": false,
+  "alias": [],
+  "selection": "suédois",
+  "annee": 1982,
+  "taille": null,
+  "poste": "arrière droit",
+  "lieu": null,
+  "titres": [],
+  "clubs": [
+   [
+    "Ystads IF",
+    "1998",
+    "2001"
+   ],
+   [
+    "IK Sävehof",
+    "2001",
+    "2005"
+   ],
+   [
+    "THW Kiel",
+    "2005",
+    "2012"
+   ],
+   [
+    "KIF Copenhague",
+    "2012",
+    "2015"
+   ],
+   [
+    "Ystads IF",
+    "2015",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Kim_Andersson"
+ },
+ {
+  "id": "wiki-lasse-svan-hansen",
+  "nom": "Lasse Svan Hansen",
+  "nom_famille": "Svan Hansen",
+  "femme": false,
+  "alias": [],
+  "selection": "danois",
+  "annee": 1983,
+  "taille": null,
+  "poste": "ailier droit",
+  "lieu": null,
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "GOG Svendborg TGI",
+    "2002",
+    "2008"
+   ],
+   [
+    "Flensburg-Handewitt",
+    "2008",
+    "2022"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Lasse_Svan_Hansen"
+ },
+ {
+  "id": "wiki-laura-glauser",
+  "nom": "Laura Glauser",
+  "nom_famille": "Glauser",
+  "femme": true,
+  "alias": [],
+  "selection": "française",
+  "annee": 1993,
+  "taille": 180,
+  "poste": "gardienne de but",
+  "lieu": "Besançon",
+  "titres": [
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Metz Handball",
+    "2010",
+    "2020"
+   ],
+   [
+    "Győri ETO KC",
+    "2020",
+    "2022"
+   ],
+   [
+    "CSM Bucarest",
+    "2022",
+    "2024"
+   ],
+   [
+    "Ferencváros TC",
+    "2024",
+    "2026"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Laura_Glauser"
+ },
+ {
+  "id": "wiki-laura-schneider",
+  "nom": "Laura Schneider",
+  "nom_famille": "Schneider",
+  "femme": true,
+  "alias": [
+   "Laura Flippes"
+  ],
+  "selection": "française",
+  "annee": 1994,
+  "taille": 171,
+  "poste": "arrière",
+  "lieu": "Strasbourg",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Metz Handball",
+    "2013",
+    "2020"
+   ],
+   [
+    "Paris 92",
+    "2020",
+    "2023"
+   ],
+   [
+    "CSM Bucarest",
+    "2023",
+    "2024"
+   ],
+   [
+    "Metz Handball",
+    "2024",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Laura_Schneider"
+ },
+ {
+  "id": "wiki-linn-kristin-riegelhuth-koren",
+  "nom": "Linn-Kristin Riegelhuth Koren",
+  "nom_famille": "Riegelhuth Koren",
+  "femme": true,
+  "alias": [
+   "Linn-Kristin Riegelhuth"
+  ],
+  "selection": "norvégienne",
+  "annee": 1984,
+  "taille": null,
+  "poste": "arrière",
+  "lieu": "Ski",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Larvik HK",
+    "2002",
+    "2009"
+   ],
+   [
+    "FC Copenhague",
+    "2009",
+    "2010"
+   ],
+   [
+    "Larvik HK",
+    "2010",
+    "2017"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Linn-Kristin_Riegelhuth_Koren"
+ },
+ {
+  "id": "wiki-luc-abalo",
+  "nom": "Luc Abalo",
+  "nom_famille": "Abalo",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1984,
+  "taille": 182,
+  "poste": "ailier",
+  "lieu": "Ivry-sur-Seine",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "US Ivry",
+    "2002",
+    "2008"
+   ],
+   [
+    "BM Ciudad Real",
+    "2008",
+    "2012"
+   ],
+   [
+    "Paris Saint-Germain",
+    "2012",
+    "2020"
+   ],
+   [
+    "Elverum HB",
+    "2020",
+    "2021"
+   ],
+   [
+    "Zeekstar Tokyo",
+    "2021",
+    "2023"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Luc_Abalo"
+ },
+ {
+  "id": "wiki-ludovic-fabregas",
+  "nom": "Ludovic Fabregas",
+  "nom_famille": "Fabregas",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1996,
+  "taille": 198,
+  "poste": "pivot",
+  "lieu": "Perpignan",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Montpellier HB",
+    "2015",
+    "2018"
+   ],
+   [
+    "FC Barcelone",
+    "2018",
+    "2023"
+   ],
+   [
+    "Veszprém KSE",
+    "2023",
+    "2025"
+   ],
+   [
+    "FC Barcelone",
+    "2025",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Ludovic_Fabregas"
+ },
+ {
+  "id": "wiki-luka-cindrić",
+  "nom": "Luka Cindrić",
+  "nom_famille": "Cindrić",
+  "femme": false,
+  "alias": [],
+  "selection": "croate",
+  "annee": 1993,
+  "taille": 182,
+  "poste": "demi-centre",
+  "lieu": null,
+  "titres": [],
+  "clubs": [
+   [
+    "Vardar Skopje",
+    "2015",
+    "2018"
+   ],
+   [
+    "KS Kielce",
+    "2018",
+    "2019"
+   ],
+   [
+    "FC Barcelone",
+    "2019",
+    "2023"
+   ],
+   [
+    "Dinamo Bucarest",
+    "2023",
+    "2024"
+   ],
+   [
+    "Veszprém KSE",
+    "2024",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Luka_Cindri%C4%87"
+ },
+ {
+  "id": "wiki-magnus-wislander",
+  "nom": "Magnus Wislander",
+  "nom_famille": "Wislander",
+  "femme": false,
+  "alias": [],
+  "selection": "suédois",
+  "annee": 1964,
+  "taille": 194,
+  "poste": "demi-centre",
+  "lieu": "Göteborg",
+  "titres": [
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Redbergslids IK",
+    "1983",
+    "1990"
+   ],
+   [
+    "THW Kiel",
+    "1990",
+    "2002"
+   ],
+   [
+    "Redbergslids IK",
+    "2002",
+    "2005"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Magnus_Wislander"
+ },
+ {
+  "id": "wiki-mathias-gidsel",
+  "nom": "Mathias Gidsel",
+  "nom_famille": "Gidsel",
+  "femme": false,
+  "alias": [],
+  "selection": "danois",
+  "annee": 1999,
+  "taille": 190,
+  "poste": "arrière droit",
+  "lieu": null,
+  "titres": [
+   "olympique",
+   "monde"
+  ],
+  "clubs": [
+   [
+    "GOG Håndbold",
+    "2017",
+    "2022"
+   ],
+   [
+    "Füchse Berlin",
+    "2022",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Mathias_Gidsel"
+ },
+ {
+  "id": "wiki-mathieu-grébille",
+  "nom": "Mathieu Grébille",
+  "nom_famille": "Grébille",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1991,
+  "taille": 198,
+  "poste": "arrière",
+  "lieu": "Paris",
+  "titres": [
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Montpellier HB",
+    "2012",
+    "2020"
+   ],
+   [
+    "Paris SG",
+    "2020",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Mathieu_Gr%C3%A9bille"
+ },
+ {
+  "id": "wiki-melvyn-richardson",
+  "nom": "Melvyn Richardson",
+  "nom_famille": "Richardson",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1997,
+  "taille": 190,
+  "poste": "arrière droit",
+  "lieu": "Marseille",
+  "titres": [
+   "olympique",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Chambéry SMBH",
+    "2014",
+    "2017"
+   ],
+   [
+    "Montpellier HB",
+    "2017",
+    "2021"
+   ],
+   [
+    "FC Barcelone",
+    "2021",
+    "2025"
+   ],
+   [
+    "Wisła Płock",
+    "2025",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Melvyn_Richardson"
+ },
+ {
+  "id": "wiki-michaël-guigou",
+  "nom": "Michaël Guigou",
+  "nom_famille": "Guigou",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1982,
+  "taille": 179,
+  "poste": "ailier gauche",
+  "lieu": "Apt",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Montpellier HB",
+    "2000",
+    "2019"
+   ],
+   [
+    "USAM Nîmes Gard",
+    "2019",
+    "2022"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Micha%C3%ABl_Guigou"
+ },
+ {
+  "id": "wiki-mikkel-hansen",
+  "nom": "Mikkel Hansen",
+  "nom_famille": "Hansen",
+  "femme": false,
+  "alias": [],
+  "selection": "danois",
+  "annee": 1987,
+  "taille": 196,
+  "poste": "arrière gauche",
+  "lieu": "Elseneur",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "GOG Svendborg",
+    "2005",
+    "2008"
+   ],
+   [
+    "FC Barcelone",
+    "2008",
+    "2010"
+   ],
+   [
+    "AG Copenhague",
+    "2010",
+    "2012"
+   ],
+   [
+    "Paris St-Germain",
+    "2012",
+    "2022"
+   ],
+   [
+    "Aalborg Håndbold",
+    "2022",
+    "2024"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Mikkel_Hansen"
+ },
+ {
+  "id": "wiki-mirza-džomba",
+  "nom": "Mirza Džomba",
+  "nom_famille": "Džomba",
+  "femme": false,
+  "alias": [],
+  "selection": "croate",
+  "annee": 1977,
+  "taille": null,
+  "poste": "ailier droit",
+  "lieu": "Rijeka",
+  "titres": [
+   "olympique"
+  ],
+  "clubs": [
+   [
+    "RK Zamet Rijeka",
+    "1994",
+    "1997"
+   ],
+   [
+    "RK Zagreb",
+    "1997",
+    "2001"
+   ],
+   [
+    "Veszprém KSE",
+    "2001",
+    "2004"
+   ],
+   [
+    "BM Ciudad Real",
+    "2004",
+    "2007"
+   ],
+   [
+    "RK Zagreb",
+    "2007",
+    "2010"
+   ],
+   [
+    "KS Kielce",
+    "2010",
+    "2011"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Mirza_D%C5%BEomba"
+ },
+ {
+  "id": "wiki-méline-nocandy",
+  "nom": "Méline Nocandy",
+  "nom_famille": "Nocandy",
+  "femme": true,
+  "alias": [],
+  "selection": "française",
+  "annee": 1998,
+  "taille": null,
+  "poste": "demi-centre",
+  "lieu": "Saint-Claude (Guadeloupe)",
+  "titres": [
+   "olympique",
+   "monde"
+  ],
+  "clubs": [
+   [
+    "Metz Handball",
+    "2016",
+    "2022"
+   ],
+   [
+    "Paris 92",
+    "2022",
+    "2024"
+   ],
+   [
+    "Brest Bretagne HB",
+    "2024",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/M%C3%A9line_Nocandy"
+ },
+ {
+  "id": "wiki-nedim-remili",
+  "nom": "Nedim Remili",
+  "nom_famille": "Remili",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1995,
+  "taille": 195,
+  "poste": "arrière droit",
+  "lieu": "Créteil",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "US Créteil",
+    "2013",
+    "2016"
+   ],
+   [
+    "Paris SG",
+    "2016",
+    "2022"
+   ],
+   [
+    "KS Kielce",
+    "2022",
+    "2023"
+   ],
+   [
+    "Veszprém KSE",
+    "2023",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Nedim_Remili"
+ },
+ {
+  "id": "wiki-niklas-landin-jacobsen",
+  "nom": "Niklas Landin Jacobsen",
+  "nom_famille": "Landin Jacobsen",
+  "femme": false,
+  "alias": [
+   "Niklas Landin"
+  ],
+  "selection": "danois",
+  "annee": 1988,
+  "taille": 200,
+  "poste": "gardien de but",
+  "lieu": null,
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "GOG Håndbold",
+    "2006",
+    "2010"
+   ],
+   [
+    "Bjerringbro-Silkeborg",
+    "2010",
+    "2012"
+   ],
+   [
+    "Rhein-Neckar Löwen",
+    "2012",
+    "2015"
+   ],
+   [
+    "THW Kiel",
+    "2015",
+    "2023"
+   ],
+   [
+    "Aalborg Håndbold",
+    "2023",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Niklas_Landin_Jacobsen"
+ },
+ {
+  "id": "wiki-nikola-karabatic",
+  "nom": "Nikola Karabatic",
+  "nom_famille": "Karabatic",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1984,
+  "taille": 196,
+  "poste": "arrière gauche",
+  "lieu": "Niš",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Montpellier HB",
+    "2002",
+    "2005"
+   ],
+   [
+    "THW Kiel",
+    "2005",
+    "2009"
+   ],
+   [
+    "Montpellier HB",
+    "2009",
+    "2013"
+   ],
+   [
+    "Pays d'Aix UC",
+    "2013",
+    "2013"
+   ],
+   [
+    "FC Barcelone",
+    "2013",
+    "2015"
+   ],
+   [
+    "Paris Saint-Germain",
+    "2015",
+    "2024"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Nikola_Karabatic"
+ },
+ {
+  "id": "wiki-nora-mørk",
+  "nom": "Nora Mørk",
+  "nom_famille": "Mørk",
+  "femme": true,
+  "alias": [],
+  "selection": "norvégienne",
+  "annee": 1991,
+  "taille": 167,
+  "poste": "arrière droite",
+  "lieu": "Oslo",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Aalborg DH",
+    "2007",
+    "2008"
+   ],
+   [
+    "SK Njård",
+    "2008",
+    "2009"
+   ],
+   [
+    "Larvik HK",
+    "2009",
+    "2016"
+   ],
+   [
+    "Győri ETO KC",
+    "2016",
+    "2019"
+   ],
+   [
+    "CSM Bucarest",
+    "2019",
+    "2020"
+   ],
+   [
+    "Vipers Kristiansand",
+    "2020",
+    "2022"
+   ],
+   [
+    "Team Esbjerg",
+    "2022",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Nora_M%C3%B8rk"
+ },
+ {
+  "id": "wiki-olivier-girault",
+  "nom": "Olivier Girault",
+  "nom_famille": "Girault",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1973,
+  "taille": 183,
+  "poste": "ailier gauche",
+  "lieu": "Pointe-à-Pitre",
+  "titres": [
+   "olympique",
+   "monde"
+  ],
+  "clubs": [
+   [
+    "Livry-Gargan handball",
+    "1993",
+    "1995"
+   ],
+   [
+    "Massy Essonne HB",
+    "1995",
+    "1998"
+   ],
+   [
+    "Bidasoa Irún",
+    "1998",
+    "1999"
+   ],
+   [
+    "Paris Handball",
+    "1999",
+    "2008"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Olivier_Girault"
+ },
+ {
+  "id": "wiki-orlane-kanor",
+  "nom": "Orlane Kanor",
+  "nom_famille": "Kanor",
+  "femme": true,
+  "alias": [],
+  "selection": "française",
+  "annee": 1997,
+  "taille": null,
+  "poste": "arrière gauche",
+  "lieu": null,
+  "titres": [
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Metz Handball",
+    "2016",
+    "2022"
+   ],
+   [
+    "Rapid Bucarest",
+    "2022",
+    "2024"
+   ],
+   [
+    "Ferencváros TC",
+    "2024",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Orlane_Kanor"
+ },
+ {
+  "id": "wiki-pascal-hens",
+  "nom": "Pascal Hens",
+  "nom_famille": "Hens",
+  "femme": false,
+  "alias": [],
+  "selection": "allemand",
+  "annee": 1980,
+  "taille": 203,
+  "poste": "arrière gauche",
+  "lieu": null,
+  "titres": [],
+  "clubs": [
+   [
+    "TuS Eintracht Wiesbaden",
+    "1998",
+    "1999"
+   ],
+   [
+    "SG Wallau-Massenheim",
+    "1999",
+    "2003"
+   ],
+   [
+    "HSV Hambourg",
+    "2003",
+    "2016"
+   ],
+   [
+    "HBW Balingen-Weilstetten",
+    "2016",
+    "2017"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Pascal_Hens"
+ },
+ {
+  "id": "wiki-patrick-cazal",
+  "nom": "Patrick Cazal",
+  "nom_famille": "Cazal",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1971,
+  "taille": 186,
+  "poste": "arrière droit",
+  "lieu": "Saint-Joseph (La Réunion)",
+  "titres": [
+   "monde"
+  ],
+  "clubs": [
+   [
+    "Paris-Asnières",
+    "1990",
+    "1994"
+   ],
+   [
+    "Montpellier Handball",
+    "1994",
+    "1999"
+   ],
+   [
+    "Bidasoa Irún",
+    "1999",
+    "2002"
+   ],
+   [
+    "TUSEM Essen",
+    "2002",
+    "2005"
+   ],
+   [
+    "Dunkerque HGL",
+    "2005",
+    "2008"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Patrick_Cazal"
+ },
+ {
+  "id": "wiki-pauletta-foppa",
+  "nom": "Pauletta Foppa",
+  "nom_famille": "Foppa",
+  "femme": true,
+  "alias": [],
+  "selection": "française",
+  "annee": 2000,
+  "taille": 177,
+  "poste": "pivot",
+  "lieu": null,
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Brest Bretagne HB",
+    "2018",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Pauletta_Foppa"
+ },
+ {
+  "id": "wiki-petar-metličić",
+  "nom": "Petar Metličić",
+  "nom_famille": "Metličić",
+  "femme": false,
+  "alias": [],
+  "selection": "croate",
+  "annee": 1976,
+  "taille": 194,
+  "poste": "arrière droit",
+  "lieu": "Split",
+  "titres": [
+   "olympique"
+  ],
+  "clubs": [
+   [
+    "RK Metković",
+    "1998",
+    "2002"
+   ],
+   [
+    "CB Ademar León",
+    "2002",
+    "2005"
+   ],
+   [
+    "BM Ciudad Real",
+    "2005",
+    "2010"
+   ],
+   [
+    "RK Celje",
+    "2010",
+    "2012"
+   ],
+   [
+    "Montpellier Handball",
+    "2012",
+    "2013"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Petar_Metli%C4%8Di%C4%87"
+ },
+ {
+  "id": "wiki-philippe-gardent",
+  "nom": "Philippe Gardent",
+  "nom_famille": "Gardent",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1964,
+  "taille": 182,
+  "poste": "pivot",
+  "lieu": "Belleville (Rhône)",
+  "titres": [
+   "monde"
+  ],
+  "clubs": [
+   [
+    "Paris Université Club",
+    "1982",
+    "1985"
+   ],
+   [
+    "USM Gagny",
+    "1985",
+    "1990"
+   ],
+   [
+    "USAM Nîmes",
+    "1990",
+    "1992"
+   ],
+   [
+    "OM Vitrolles",
+    "1992",
+    "1996"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Philippe_Gardent"
+ },
+ {
+  "id": "wiki-raphaëlle-tervel",
+  "nom": "Raphaëlle Tervel",
+  "nom_famille": "Tervel",
+  "femme": true,
+  "alias": [],
+  "selection": "française",
+  "annee": 1979,
+  "taille": 178,
+  "poste": "ailière gauche",
+  "lieu": "Besançon",
+  "titres": [
+   "monde"
+  ],
+  "clubs": [
+   [
+    "ES Besançon",
+    "1996",
+    "2006"
+   ],
+   [
+    "Akaba Bera Bera",
+    "2006",
+    "2009"
+   ],
+   [
+    "SD Itxako",
+    "2010",
+    "2012"
+   ],
+   [
+    "Győri ETO KC",
+    "2012",
+    "2014"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Rapha%C3%ABlle_Tervel"
+ },
+ {
+  "id": "wiki-raúl-entrerríos",
+  "nom": "Raúl Entrerríos",
+  "nom_famille": "Entrerríos",
+  "femme": false,
+  "alias": [],
+  "selection": "espagnol",
+  "annee": 1981,
+  "taille": 195,
+  "poste": "demi-centre",
+  "lieu": "Gijón",
+  "titres": [
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Ademar León",
+    "2001",
+    "2007"
+   ],
+   [
+    "BM Valladolid",
+    "2007",
+    "2010"
+   ],
+   [
+    "FC Barcelone",
+    "2010",
+    "2021"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Ra%C3%BAl_Entrerr%C3%ADos"
+ },
+ {
+  "id": "wiki-rémi-desbonnet",
+  "nom": "Rémi Desbonnet",
+  "nom_famille": "Desbonnet",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1992,
+  "taille": 182,
+  "poste": "gardien de but",
+  "lieu": "Montpellier",
+  "titres": [
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Montpellier Handball",
+    "2012",
+    "2013"
+   ],
+   [
+    "USAM Nîmes Gard",
+    "2013",
+    "2022"
+   ],
+   [
+    "Montpellier Handball",
+    "2022",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/R%C3%A9mi_Desbonnet"
+ },
+ {
+  "id": "wiki-samuel-honrubia",
+  "nom": "Samuel Honrubia",
+  "nom_famille": "Honrubia",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1986,
+  "taille": 180,
+  "poste": "ailier gauche",
+  "lieu": "Béziers",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Montpellier Handball",
+    "2004",
+    "2012"
+   ],
+   [
+    "Paris Saint-Germain",
+    "2012",
+    "2016"
+   ],
+   [
+    "Tremblay-en-France",
+    "2016",
+    "2019"
+   ],
+   [
+    "US Ivry",
+    "2019",
+    "2019"
+   ],
+   [
+    "Pays d'Aix UC",
+    "2020",
+    "2021"
+   ],
+   [
+    "Istres Provence HB",
+    "2021",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Samuel_Honrubia"
+ },
+ {
+  "id": "wiki-sander-sagosen",
+  "nom": "Sander Sagosen",
+  "nom_famille": "Sagosen",
+  "femme": false,
+  "alias": [],
+  "selection": "norvégien",
+  "annee": 1995,
+  "taille": 192,
+  "poste": "demi-centre",
+  "lieu": "Trondheim",
+  "titres": [],
+  "clubs": [
+   [
+    "Kolstad Håndball",
+    "2012",
+    "2013"
+   ],
+   [
+    "Haslum HK",
+    "2013",
+    "2014"
+   ],
+   [
+    "Aalborg Håndbold",
+    "2014",
+    "2017"
+   ],
+   [
+    "Paris SG",
+    "2017",
+    "2020"
+   ],
+   [
+    "THW Kiel",
+    "2020",
+    "2023"
+   ],
+   [
+    "Kolstad Håndball",
+    "2023",
+    "2025"
+   ],
+   [
+    "Aalborg Håndbold",
+    "2025",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Sander_Sagosen"
+ },
+ {
+  "id": "wiki-siraba-dembélé-pavlović",
+  "nom": "Siraba Dembélé-Pavlović",
+  "nom_famille": "Dembélé-Pavlović",
+  "femme": true,
+  "alias": [
+   "Siraba Dembélé"
+  ],
+  "selection": "française",
+  "annee": 1986,
+  "taille": 172,
+  "poste": "ailière gauche",
+  "lieu": "Dreux",
+  "titres": [
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Mérignac Handball",
+    "2004",
+    "2008"
+   ],
+   [
+    "Issy-les-Moulineaux HBF",
+    "2008",
+    "2009"
+   ],
+   [
+    "Toulon Saint-Cyr VHB",
+    "2009",
+    "2012"
+   ],
+   [
+    "Randers HK",
+    "2012",
+    "2013"
+   ],
+   [
+    "ŽRK Vardar Skopje",
+    "2013",
+    "2016"
+   ],
+   [
+    "Rostov-Don",
+    "2016",
+    "2018"
+   ],
+   [
+    "Toulon Saint-Cyr VHB",
+    "2018",
+    "2020"
+   ],
+   [
+    "CSM Bucarest",
+    "2020",
+    "2023"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Siraba_Demb%C3%A9l%C3%A9-Pavlovi%C4%87"
+ },
+ {
+  "id": "wiki-stefan-kretzschmar",
+  "nom": "Stefan Kretzschmar",
+  "nom_famille": "Kretzschmar",
+  "femme": false,
+  "alias": [],
+  "selection": "allemand",
+  "annee": 1973,
+  "taille": 190,
+  "poste": "ailier gauche",
+  "lieu": "Leipzig",
+  "titres": [],
+  "clubs": [
+   [
+    "VfL Gummersbach",
+    "1993",
+    "1996"
+   ],
+   [
+    "SC Magdebourg",
+    "1996",
+    "2007"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Stefan_Kretzschmar"
+ },
+ {
+  "id": "wiki-stefan-lövgren",
+  "nom": "Stefan Lövgren",
+  "nom_famille": "Lövgren",
+  "femme": false,
+  "alias": [],
+  "selection": "suédois",
+  "annee": 1970,
+  "taille": 192,
+  "poste": "arrière gauche",
+  "lieu": null,
+  "titres": [
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Redbergslids IK",
+    "1990",
+    "1998"
+   ],
+   [
+    "TV Niederwürzbach",
+    "1998",
+    "1999"
+   ],
+   [
+    "THW Kiel",
+    "1999",
+    "2009"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Stefan_L%C3%B6vgren"
+ },
+ {
+  "id": "wiki-stine-bredal-oftedal",
+  "nom": "Stine Bredal Oftedal",
+  "nom_famille": "Bredal Oftedal",
+  "femme": true,
+  "alias": [],
+  "selection": "norvégienne",
+  "annee": 1991,
+  "taille": 168,
+  "poste": "demi-centre",
+  "lieu": "Oslo",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Stabæk Håndball",
+    "2008",
+    "2013"
+   ],
+   [
+    "Issy Paris Hand",
+    "2013",
+    "2017"
+   ],
+   [
+    "Győri ETO KC",
+    "2017",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Stine_Bredal_Oftedal"
+ },
+ {
+  "id": "wiki-stéphane-stoecklin",
+  "nom": "Stéphane Stoecklin",
+  "nom_famille": "Stoecklin",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1969,
+  "taille": 185,
+  "poste": "arrière droit",
+  "lieu": "Bourgoin-Jallieu",
+  "titres": [
+   "monde"
+  ],
+  "clubs": [
+   [
+    "USAM Nîmes",
+    "1990",
+    "1994"
+   ],
+   [
+    "PSG-Asnières",
+    "1994",
+    "1996"
+   ],
+   [
+    "GWD Minden",
+    "1996",
+    "1998"
+   ],
+   [
+    "Honda Suzuka",
+    "1998",
+    "2003"
+   ],
+   [
+    "Chambéry Savoie HB",
+    "2003",
+    "2005"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/St%C3%A9phane_Stoecklin"
+ },
+ {
+  "id": "wiki-stéphanie-cano",
+  "nom": "Stéphanie Cano",
+  "nom_famille": "Cano",
+  "femme": true,
+  "alias": [],
+  "selection": "française",
+  "annee": 1974,
+  "taille": null,
+  "poste": "ailière droite",
+  "lieu": "Bordeaux",
+  "titres": [
+   "monde"
+  ],
+  "clubs": [
+   [
+    "Mérignac Handball",
+    "1991",
+    "2002"
+   ],
+   [
+    "El Osito L'Eliana Valence",
+    "2002",
+    "2003"
+   ],
+   [
+    "Slagelse FH",
+    "2003",
+    "2004"
+   ],
+   [
+    "Elda Prestigio Valence",
+    "2004",
+    "2005"
+   ],
+   [
+    "CA Béglais",
+    "2005",
+    "2010"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/St%C3%A9phanie_Cano"
+ },
+ {
+  "id": "wiki-sławomir-szmal",
+  "nom": "Sławomir Szmal",
+  "nom_famille": "Szmal",
+  "femme": false,
+  "alias": [],
+  "selection": "polonais",
+  "annee": 1978,
+  "taille": 190,
+  "poste": "gardien de but",
+  "lieu": "Strzelce Opolskie",
+  "titres": [],
+  "clubs": [
+   [
+    "WKW Opole",
+    "1996",
+    "1997"
+   ],
+   [
+    "Hutnik Cracovie",
+    "1997",
+    "1999"
+   ],
+   [
+    "Warszawianka",
+    "1999",
+    "2002"
+   ],
+   [
+    "Wisła Płock",
+    "2002",
+    "2003"
+   ],
+   [
+    "TuS N-Lübbecke",
+    "2003",
+    "2005"
+   ],
+   [
+    "Rhein-Neckar Löwen",
+    "2005",
+    "2011"
+   ],
+   [
+    "KS Kielce",
+    "2011",
+    "2018"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/S%C5%82awomir_Szmal"
+ },
+ {
+  "id": "wiki-tamara-horacek",
+  "nom": "Tamara Horacek",
+  "nom_famille": "Horacek",
+  "femme": true,
+  "alias": [],
+  "selection": "française",
+  "annee": 1995,
+  "taille": 178,
+  "poste": "arrière gauche",
+  "lieu": "Požega (Croatie)",
+  "titres": [
+   "monde"
+  ],
+  "clubs": [
+   [
+    "Metz Handball",
+    "2013",
+    "2017"
+   ],
+   [
+    "Paris 92",
+    "2017",
+    "2020"
+   ],
+   [
+    "Siófok KC",
+    "2020",
+    "2021"
+   ],
+   [
+    "Metz Handball",
+    "2021",
+    "2023"
+   ],
+   [
+    "Neptunes de Nantes",
+    "2023",
+    "2024"
+   ],
+   [
+    "RK Krim",
+    "2024",
+    "2026"
+   ],
+   [
+    "Brest Bretagne HB",
+    "2026",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Tamara_Horacek"
+ },
+ {
+  "id": "wiki-thierry-omeyer",
+  "nom": "Thierry Omeyer",
+  "nom_famille": "Omeyer",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1976,
+  "taille": 192,
+  "poste": "gardien de but",
+  "lieu": "Mulhouse",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "SC Sélestat",
+    "1994",
+    "2000"
+   ],
+   [
+    "Montpellier HB",
+    "2000",
+    "2006"
+   ],
+   [
+    "THW Kiel",
+    "2006",
+    "2013"
+   ],
+   [
+    "Montpellier HB",
+    "2013",
+    "2014"
+   ],
+   [
+    "Paris SG",
+    "2014",
+    "2019"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Thierry_Omeyer"
+ },
+ {
+  "id": "wiki-timothey-n-guessan",
+  "nom": "Timothey N'Guessan",
+  "nom_famille": "N'Guessan",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1992,
+  "taille": 196,
+  "poste": "arrière gauche",
+  "lieu": null,
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Chambéry SH",
+    "2011",
+    "2016"
+   ],
+   [
+    "FC Barcelone",
+    "2016",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Timothey_N%27Guessan"
+ },
+ {
+  "id": "wiki-uwe-gensheimer",
+  "nom": "Uwe Gensheimer",
+  "nom_famille": "Gensheimer",
+  "femme": false,
+  "alias": [],
+  "selection": "allemand",
+  "annee": 1986,
+  "taille": 188,
+  "poste": "ailier gauche",
+  "lieu": "Mannheim",
+  "titres": [],
+  "clubs": [
+   [
+    "Rhein-Neckar Löwen",
+    "2003",
+    "2016"
+   ],
+   [
+    "Paris Saint-Germain",
+    "2016",
+    "2019"
+   ],
+   [
+    "Rhein-Neckar Löwen",
+    "2019",
+    "2024"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Uwe_Gensheimer"
+ },
+ {
+  "id": "wiki-valérie-nicolas",
+  "nom": "Valérie Nicolas",
+  "nom_famille": "Nicolas",
+  "femme": true,
+  "alias": [],
+  "selection": "française",
+  "annee": 1975,
+  "taille": 178,
+  "poste": "gardienne de but",
+  "lieu": "Lampaul-Guimiliau",
+  "titres": [
+   "monde"
+  ],
+  "clubs": [
+   [
+    "USM Gagny",
+    "1993",
+    "1995"
+   ],
+   [
+    "ES Besançon",
+    "1995",
+    "2003"
+   ],
+   [
+    "Viborg HK",
+    "2003",
+    "2007"
+   ],
+   [
+    "Ikast-Bording EH",
+    "2007",
+    "2008"
+   ],
+   [
+    "ASPTT/OGC Nice",
+    "2008",
+    "2012"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Val%C3%A9rie_Nicolas"
+ },
+ {
+  "id": "wiki-vincent-gérard",
+  "nom": "Vincent Gérard",
+  "nom_famille": "Gérard",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1986,
+  "taille": 188,
+  "poste": "gardien de but",
+  "lieu": "Woippy",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Montpellier HB",
+    "2006",
+    "2008"
+   ],
+   [
+    "Istres OPH",
+    "2008",
+    "2010"
+   ],
+   [
+    "Dunkerque HGL",
+    "2010",
+    "2015"
+   ],
+   [
+    "Montpellier HB",
+    "2015",
+    "2019"
+   ],
+   [
+    "Paris Saint-Germain",
+    "2019",
+    "2022"
+   ],
+   [
+    "Saint-Raphaël VHB",
+    "2022",
+    "2023"
+   ],
+   [
+    "THW Kiel",
+    "2023",
+    "2024"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Vincent_G%C3%A9rard"
+ },
+ {
+  "id": "wiki-véronique-pecqueux-rolland",
+  "nom": "Véronique Pecqueux-Rolland",
+  "nom_famille": "Pecqueux-Rolland",
+  "femme": true,
+  "alias": [],
+  "selection": "française",
+  "annee": 1972,
+  "taille": 172,
+  "poste": "pivot",
+  "lieu": "Voiron",
+  "titres": [
+   "monde"
+  ],
+  "clubs": [
+   [
+    "CSL Dijon",
+    "1992",
+    "1996"
+   ],
+   [
+    "ES Besançon",
+    "1996",
+    "1999"
+   ],
+   [
+    "Cercle Dijon Bourgogne",
+    "1999",
+    "2002"
+   ],
+   [
+    "ES Besançon",
+    "2002",
+    "2006"
+   ],
+   [
+    "Cercle Dijon Bourgogne",
+    "2006",
+    "2009"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/V%C3%A9ronique_Pecqueux-Rolland"
+ },
+ {
+  "id": "wiki-víctor-tomás",
+  "nom": "Víctor Tomás",
+  "nom_famille": "Tomás",
+  "femme": false,
+  "alias": [],
+  "selection": "espagnol",
+  "annee": 1985,
+  "taille": 178,
+  "poste": "ailier droit",
+  "lieu": "Barcelone",
+  "titres": [],
+  "clubs": [
+   [
+    "FC Barcelone",
+    "2002",
+    "2020"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/V%C3%ADctor_Tom%C3%A1s"
+ },
+ {
+  "id": "wiki-william-accambray",
+  "nom": "William Accambray",
+  "nom_famille": "Accambray",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1988,
+  "taille": 194,
+  "poste": "arrière gauche",
+  "lieu": "Cannes",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Montpellier AHB",
+    "2008",
+    "2014"
+   ],
+   [
+    "Paris Saint-Germain",
+    "2014",
+    "2017"
+   ],
+   [
+    "Veszprém KSE",
+    "2017",
+    "2019"
+   ],
+   [
+    "RK Celje",
+    "2018",
+    "2019"
+   ],
+   [
+    "HC Meshkov Brest",
+    "2019",
+    "2020"
+   ],
+   [
+    "Pays d'Aix UC",
+    "2020",
+    "2023"
+   ],
+   [
+    "Saran LH",
+    "2023",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/William_Accambray"
+ },
+ {
+  "id": "wiki-xavier-barachet",
+  "nom": "Xavier Barachet",
+  "nom_famille": "Barachet",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1988,
+  "taille": 196,
+  "poste": "arrière droit",
+  "lieu": "Nice",
+  "titres": [
+   "olympique",
+   "monde",
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Chambéry SH",
+    "2006",
+    "2011"
+   ],
+   [
+    "Atlético de Madrid",
+    "2011",
+    "2013"
+   ],
+   [
+    "Chambéry SH",
+    "2011",
+    "2012"
+   ],
+   [
+    "Paris Saint-Germain",
+    "2013",
+    "2017"
+   ],
+   [
+    "St-Raphaël VHB",
+    "2013",
+    "2014"
+   ],
+   [
+    "St-Raphaël VHB",
+    "2017",
+    "2022"
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Xavier_Barachet"
+ },
+ {
+  "id": "wiki-yanis-lenne",
+  "nom": "Yanis Lenne",
+  "nom_famille": "Lenne",
+  "femme": false,
+  "alias": [],
+  "selection": "français",
+  "annee": 1996,
+  "taille": 187,
+  "poste": "ailier droit",
+  "lieu": "Colmar",
+  "titres": [
+   "europe"
+  ],
+  "clubs": [
+   [
+    "Sélestat Alsace HB",
+    "2015",
+    "2017"
+   ],
+   [
+    "FC Barcelone",
+    "2017",
+    "2019"
+   ],
+   [
+    "Pays d'Aix UC",
+    "2018",
+    "2019"
+   ],
+   [
+    "Montpellier Handball",
+    "2019",
+    "2025"
+   ],
+   [
+    "Veszprém KSE",
+    "2025",
+    ""
+   ]
+  ],
+  "source": "https://fr.wikipedia.org/wiki/Yanis_Lenne"
+ }
+]
