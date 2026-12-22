@@ -33,6 +33,11 @@ DEBUT_SAISON_PRONOS = os.environ.get('DEBUT_SAISON_PRONOS', '2026-09-01')
 # DEBUT_SAISON_DUELS à la prochaine bascule.
 DEBUT_SAISON_DUELS = os.environ.get('DEBUT_SAISON_DUELS', '2026-09-04 00:00:00')
 
+# Les SÉRIES de bons pronos ne comptent que les matchs joués à partir de cette date.
+# Sans elle, le premier résultat réglé après la mise en ligne paierait d'un coup les
+# séries réalisées depuis septembre. Surchargeable par la variable du même nom.
+DEBUT_SERIES_PRONOS = os.environ.get('DEBUT_SERIES_PRONOS', '2027-01-01')
+
 
 @contextlib.contextmanager
 def _connect():
@@ -270,6 +275,41 @@ def initialize_database():
         cur.execute("CREATE INDEX IF NOT EXISTS idx_pending_user ON pending_message_points(user_id, muri)")
         cur.execute("CREATE INDEX IF NOT EXISTS idx_pending_due ON pending_message_points(muri, created_at)")
 
+        # === PRONOS ENRICHIS ===
+        # `points_gagnes` reste le TOTAL versé pour un prono ; ces deux colonnes en
+        # isolent la part au-delà du barème de base, pour que le classement (bons
+        # pronos x barème + bonus) dise la même chose que les soldes.
+        for table, colonne in (("pronostics", "bonus"), ("pronostics", "bonus_serie"),
+                               ("matchs", "vedette")):
+            try:
+                cur.execute(f"ALTER TABLE {table} ADD COLUMN {colonne} INTEGER NOT NULL DEFAULT 0")
+            except sqlite3.OperationalError: pass
+        # Table à part : l'écart peut être choisi avant OU après le vainqueur.
+        cur.execute('''
+            CREATE TABLE IF NOT EXISTS prono_ecarts (
+                user_id  INTEGER NOT NULL,
+                match_id INTEGER NOT NULL,
+                tranche  TEXT NOT NULL,
+                PRIMARY KEY (user_id, match_id)
+            )
+        ''')
+
+        # === QUIZ « QUI SUIS-JE ? » ===
+        # `jour` est unique : jamais plus d'un quiz (donc d'un gain) par jour.
+        cur.execute('''
+            CREATE TABLE IF NOT EXISTS quiz_parties (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                jour TEXT NOT NULL UNIQUE,
+                joueur_id TEXT NOT NULL,
+                channel_id INTEGER NOT NULL,
+                indices INTEGER NOT NULL DEFAULT 1,
+                prochain_indice TEXT NOT NULL,
+                gagnant INTEGER,
+                fini INTEGER NOT NULL DEFAULT 0,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        ''')
+
         cur.execute("CREATE INDEX IF NOT EXISTS idx_duels_joueurs ON duels(joueur1, joueur2)")
         cur.execute("CREATE INDEX IF NOT EXISTS idx_duels_date ON duels(created_at)")
 
@@ -340,7 +380,9 @@ def wipe_all_user_data():
                 "user_cards",
                 "points",
                 "pronostics",
-                "prono_messages"
+                "prono_messages",
+                "prono_ecarts",
+                "quiz_parties"
             ]
 
             for table in tables_to_wipe:
@@ -925,61 +967,218 @@ def resultat_from_score(score):
     return "1" if s1 > s2 else "2" if s2 > s1 else "N"
 
 
-def settle_match_result(match_id, resultat, score, points_par_bon_prono=50):
+# Tranches d'écart au score proposées sous chaque match : clé -> (min, max).
+TRANCHES_ECART = {"1-3": (1, 3), "4-7": (4, 7), "8+": (8, 999)}
+
+
+def tranche_from_score(score):
+    """« 31-28 » -> « 1-3 ». None sur un nul ou un score illisible."""
+    if resultat_from_score(score) in (None, "N"):
+        return None
+    s1, s2 = (int(x) for x in str(score).strip().split("-"))
+    ecart = abs(s1 - s2)
+    return next(t for t, (mini, maxi) in TRANCHES_ECART.items() if mini <= ecart <= maxi)
+
+
+def save_ecart(user_id, match_id, tranche):
+    check_user(user_id)
+    with _connect() as con:
+        con.execute("INSERT OR REPLACE INTO prono_ecarts (user_id, match_id, tranche) VALUES (?, ?, ?)",
+                    (user_id, match_id, tranche))
+
+
+def get_serie(user_id):
+    """Série de bons pronos EN COURS du joueur (0 s'il vient de se tromper)."""
+    with _connect() as con:
+        serie = 0
+        for _, bon, _ in _pronos_de_serie(con, user_id):
+            serie = serie + 1 if bon else 0
+        return serie
+
+
+def _pronos_de_serie(con, user_id):
+    """[(id, bon, bonus_serie)] des matchs réglés qui comptent, dans l'ordre.
+
+    Un match PROPOSÉ mais non pronostiqué y figure comme raté (id None) : sinon il
+    suffirait de ne jouer que les matchs sûrs pour faire tenir sa série."""
+    return con.execute("""
+        SELECT p.id, COALESCE(p.pronostic = m.resultat, 0), COALESCE(p.bonus_serie, 0)
+        FROM matchs m
+        LEFT JOIN pronostics p ON p.match_id = m.id AND p.user_id = ?
+        WHERE m.resultat IS NOT NULL AND m.date_match >= ? AND m.date_match >= ?
+          AND (p.id IS NOT NULL OR EXISTS (SELECT 1 FROM prono_messages pm WHERE pm.match_id = m.id))
+        ORDER BY datetime(m.date_match), m.id
+    """, (user_id, DEBUT_SERIES_PRONOS, DEBUT_SAISON_PRONOS)).fetchall()
+
+
+def settle_match_result(match_id, resultat, score, points_par_bon_prono=50,
+                        bonus_ecart=0, series=None):
     """Enregistre le résultat d'un match ET règle les pronostics, en UNE transaction.
 
-    Rejouable, et c'est ce qui rend une CORRECTION possible (`!setresult` sur un
-    match déjà réglé) :
-      - les pronos payés qui ne correspondent plus au résultat sont DÉBITÉS
-        (le solde peut passer sous zéro, comme pour un message supprimé) ;
-      - les bons pronos pas encore payés sont crédités.
-    Rejouer le même résultat ne fait rien. Avant, une correction laissait les
-    anciens gagnants payés ET payait les nouveaux : les soldes ne collaient plus au
-    classement, qui lui se recalcule sur le résultat corrigé.
+    Un bon prono vaut `points_par_bon_prono`, plus `bonus_ecart` si la tranche
+    d'écart est la bonne, le tout DOUBLÉ sur le match de la semaine. S'y ajoute,
+    non doublé, le palier de `series` ({longueur: points}) que ce prono atteint.
 
-    `points_gagnes` reste le verrou : > 0 = payé. Retourne None si le match
-    n'existe pas, sinon {"credites": n, "debites": n}.
+    Rejouable, et c'est ce qui rend une CORRECTION possible (`!setresult` sur un
+    match déjà réglé) : on calcule ce que chaque prono DOIT valoir et on n'applique
+    que la différence avec ce qui a été versé. Rejouer le même résultat ne fait donc
+    rien, et une correction reprend ce qui a été payé à tort (le solde peut passer
+    sous zéro, comme pour un message supprimé).
+
+    Les séries sont relues en entier à chaque règlement : un résultat rentré
+    en retard ou corrigé peut déplacer le palier sur un AUTRE prono.
+
+    Retourne None si le match n'existe pas, sinon {"credites": n, "debites": n},
+    comptés sur CE match.
     """
+    series = series or {}
     with _connect() as con:
         cur = con.cursor()
         cur.execute("UPDATE matchs SET resultat = ?, score = ? WHERE id = ?",
                     (resultat, score, match_id))
         if cur.rowcount == 0:
             return None
+        vedette = cur.execute("SELECT vedette FROM matchs WHERE id = ?", (match_id,)).fetchone()[0]
+        tranche = tranche_from_score(score)
 
-        # 1. Reprendre ce qui a été payé sur un résultat qui n'est plus le bon.
-        #    Le débit AVANT la remise à zéro, sinon la sous-requête ne voit plus rien.
-        cur.execute("""
-            UPDATE users
-            SET points = points - (
-                SELECT COALESCE(SUM(p.points_gagnes), 0) FROM pronostics p
-                WHERE p.user_id = users.user_id AND p.match_id = ?
-                  AND p.points_gagnes > 0 AND p.pronostic != ?)
-            WHERE user_id IN (
-                SELECT user_id FROM pronostics
-                WHERE match_id = ? AND points_gagnes > 0 AND pronostic != ?)
-        """, (match_id, resultat, match_id, resultat))
-        debites = cur.rowcount
-        cur.execute("""
-            UPDATE pronostics SET points_gagnes = 0
-            WHERE match_id = ? AND points_gagnes > 0 AND pronostic != ?
-        """, (match_id, resultat))
+        def verse(prono_id, user_id, delta, champs, valeurs):
+            if delta:
+                cur.execute("UPDATE users SET points = points + ? WHERE user_id = ?", (delta, user_id))
+            cur.execute(f"UPDATE pronostics SET {champs} WHERE id = ?", (*valeurs, prono_id))
 
-        # 2. Payer les bons pronos pas encore payés. Le crédit AVANT le marquage,
-        #    pour la même raison.
-        cur.execute("""
-            UPDATE users
-            SET points = points + ?
-            WHERE user_id IN (
-                SELECT user_id FROM pronostics
-                WHERE match_id = ? AND pronostic = ? AND points_gagnes = 0)
-        """, (points_par_bon_prono, match_id, resultat))
-        credites = cur.rowcount
-        cur.execute("""
-            UPDATE pronostics SET points_gagnes = ?
-            WHERE match_id = ? AND pronostic = ? AND points_gagnes = 0
-        """, (points_par_bon_prono, match_id, resultat))
-        return {"credites": credites, "debites": debites}
+        pronos = cur.execute("""
+            SELECT p.id, p.user_id, p.pronostic, p.points_gagnes, p.bonus_serie, e.tranche
+            FROM pronostics p
+            LEFT JOIN prono_ecarts e ON e.user_id = p.user_id AND e.match_id = p.match_id
+            WHERE p.match_id = ?
+        """, (match_id,)).fetchall()
+
+        avant = {}
+        for pid, uid, prono, verses, serie, choix in pronos:
+            avant[pid] = verses
+            du = 0
+            if prono == resultat:
+                du = points_par_bon_prono + (bonus_ecart if tranche and choix == tranche else 0)
+                if vedette:
+                    du *= 2
+            total = du + serie
+            verse(pid, uid, total - verses, "points_gagnes = ?, bonus = ?",
+                  (total, max(0, du - points_par_bon_prono)))
+
+        # Tous les joueurs de la période, pas seulement ceux du match : un résultat
+        # rentré en retard casse aussi la série de ceux qui l'avaient sauté.
+        joueurs = {p[1] for p in pronos} | {r[0] for r in cur.execute("""
+            SELECT DISTINCT p.user_id FROM pronostics p JOIN matchs m ON m.id = p.match_id
+            WHERE m.date_match >= ?
+        """, (max(DEBUT_SERIES_PRONOS, DEBUT_SAISON_PRONOS),))}
+        for uid in joueurs:
+            longueur = 0
+            for pid, bon, paye in _pronos_de_serie(cur, uid):
+                longueur = longueur + 1 if bon else 0
+                du = series.get(longueur, 0)
+                if pid is not None and du != paye:
+                    verse(pid, uid, du - paye,
+                          "points_gagnes = points_gagnes + ?, bonus_serie = ?", (du - paye, du))
+
+        apres = dict(cur.execute("SELECT id, points_gagnes FROM pronostics WHERE match_id = ?",
+                                 (match_id,)).fetchall())
+        return {"credites": sum(apres[p] > avant[p] for p in avant),
+                "debites": sum(apres[p] < avant[p] for p in avant)}
+
+
+# === MATCH DE LA SEMAINE ===
+
+def get_open_matches_between(debut, fin, competitions):
+    """Matchs encore ouverts aux pronos entre deux dates (fin exclue)."""
+    trous = ",".join("?" for _ in competitions)
+    with _connect() as con:
+        con.row_factory = sqlite3.Row
+        return con.execute(f"""
+            SELECT * FROM matchs
+            WHERE resultat IS NULL AND pronos_fermes = 0 AND competition IN ({trous})
+              AND date_match >= ? AND date_match < ?
+            ORDER BY datetime(date_match), id
+        """, (*competitions, debut.isoformat(), fin.isoformat())).fetchall()
+
+
+def get_vedette_between(debut, fin):
+    with _connect() as con:
+        con.row_factory = sqlite3.Row
+        return con.execute("""
+            SELECT * FROM matchs WHERE vedette = 1 AND date_match >= ? AND date_match < ?
+        """, (debut.isoformat(), fin.isoformat())).fetchone()
+
+
+def set_vedette(match_id, debut, fin):
+    """Désigne LE match de la semaine (l'ancien, dans la même semaine, est retiré)."""
+    with _connect() as con:
+        con.execute("UPDATE matchs SET vedette = 0 WHERE date_match >= ? AND date_match < ?",
+                    (debut.isoformat(), fin.isoformat()))
+        con.execute("UPDATE matchs SET vedette = 1 WHERE id = ?", (match_id,))
+
+
+# === QUIZ ===
+
+def quiz_en_cours():
+    with _connect() as con:
+        con.row_factory = sqlite3.Row
+        return con.execute("SELECT * FROM quiz_parties WHERE fini = 0 ORDER BY id DESC LIMIT 1").fetchone()
+
+
+def quiz_du_jour_joue(jour):
+    with _connect() as con:
+        return con.execute("SELECT 1 FROM quiz_parties WHERE jour = ?", (jour,)).fetchone() is not None
+
+
+def quiz_historique():
+    """Joueurs déjà posés, du plus ancien au plus récent."""
+    with _connect() as con:
+        return [r[0] for r in con.execute("SELECT joueur_id FROM quiz_parties ORDER BY id")]
+
+
+def quiz_creer(joueur_id, channel_id, prochain_indice, jour):
+    with _connect() as con:
+        return con.execute("""
+            INSERT INTO quiz_parties (jour, joueur_id, channel_id, prochain_indice)
+            VALUES (?, ?, ?, ?)
+        """, (jour, joueur_id, channel_id, prochain_indice)).lastrowid
+
+
+def quiz_avancer(partie_id, indices, prochain_indice):
+    with _connect() as con:
+        con.execute("UPDATE quiz_parties SET indices = ?, prochain_indice = ? WHERE id = ? AND fini = 0",
+                    (indices, prochain_indice, partie_id))
+
+
+def quiz_gagner(partie_id, user_id, packs):
+    """Clôt la partie au profit du joueur et le paie, en UNE transaction. False si
+    quelqu'un a été plus rapide : le UPDATE conditionnel est le verrou."""
+    check_user(user_id)
+    with _connect() as con:
+        cur = con.execute("UPDATE quiz_parties SET fini = 1, gagnant = ? WHERE id = ? AND fini = 0",
+                          (user_id, partie_id))
+        if cur.rowcount == 0:
+            return False
+        con.execute("UPDATE users SET packs = packs + ? WHERE user_id = ?", (packs, user_id))
+        return True
+
+
+def quiz_clore(partie_id):
+    """Fin sans gagnant. False si la partie était déjà finie."""
+    with _connect() as con:
+        return con.execute("UPDATE quiz_parties SET fini = 1 WHERE id = ? AND fini = 0",
+                           (partie_id,)).rowcount > 0
+
+
+# === RECHERCHE DE CARTE ===
+
+def get_card_owners(card_id, minimum=2):
+    """[(user_id, exemplaires)] des joueurs qui ont au moins `minimum` exemplaires."""
+    with _connect() as con:
+        return con.execute("""
+            SELECT user_id, COUNT(*) AS n FROM user_cards WHERE card_id = ?
+            GROUP BY user_id HAVING n >= ? ORDER BY n DESC, user_id
+        """, (card_id, minimum)).fetchall()
 
 
 def delete_pronostic(user_id, match_id, pronostic):
@@ -1124,7 +1323,8 @@ def get_user_correct_pronostics(user_id, depuis=DEBUT_SAISON_PRONOS):
                 m.equipe1,
                 m.equipe2,
                 m.date_match,
-                m.resultat
+                m.resultat,
+                p.bonus + p.bonus_serie AS bonus
             FROM pronostics p
             JOIN matchs m ON p.match_id = m.id
             WHERE p.user_id = ? AND p.pronostic = m.resultat AND m.resultat IS NOT NULL
@@ -1171,7 +1371,7 @@ def get_general_leaderboard(points_per_win, limit=10, competition=None,
             SELECT
                 p.user_id,
                 COUNT(p.user_id) AS bons_pronos,
-                COUNT(p.user_id) * ? AS total_points
+                COUNT(p.user_id) * ? + SUM(p.bonus + p.bonus_serie) AS total_points
             FROM pronostics p
             JOIN matchs m ON p.match_id = m.id
             WHERE p.pronostic = m.resultat AND m.resultat IS NOT NULL
@@ -1188,7 +1388,7 @@ def get_general_leaderboard(points_per_win, limit=10, competition=None,
         if competition:
             # Filtrer par compétition
             # Note: Si des anciens matchs ont NULL, ils ne seront pas comptés ici si on filtre.
-            query += " AND m.competition = ?"
+            query += " AND m.competition = ? COLLATE NOCASE"
             params.append(competition)
 
         # `p.user_id` départage les ex æquo : sans lui leur ordre est laissé à SQLite,

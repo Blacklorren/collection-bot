@@ -45,6 +45,7 @@ Ce qui a changé sous le capot :
   ne voit rien bouger et les acceptations tiennent : on peut se tromper de menu
   sans casser la négociation en cours.
 """
+import time
 import unicodedata
 from collections import Counter
 
@@ -759,6 +760,43 @@ class TradeView(discord.ui.View):
                 pass
 
 
+RECHERCHE_MAX = 10              # détenteurs listés
+AVIS_DELAI = 600                # secondes entre deux avis publics d'un même joueur
+DERNIER_AVIS = {}
+
+
+def _sans_accents(texte):
+    n = unicodedata.normalize("NFKD", texte or "").encode("ascii", "ignore").decode()
+    return n.lower().replace("-", " ")
+
+
+class AvisRechercheView(discord.ui.View):
+    """Sous le résultat (privé) de /recherche : publier l'avis pour tout le salon."""
+
+    def __init__(self, card, user_id):
+        super().__init__(timeout=PICKER_TIMEOUT)
+        self.card = card
+        self.user_id = user_id
+
+    @discord.ui.button(label="Publier un avis de recherche", emoji="📣",
+                       style=discord.ButtonStyle.primary)
+    async def publier(self, interaction, button):
+        maintenant = time.monotonic()
+        dernier = DERNIER_AVIS.get(self.user_id)
+        if dernier is not None and maintenant - dernier < AVIS_DELAI:
+            return await interaction.response.send_message(
+                f"⏳ Un seul avis toutes les {AVIS_DELAI // 60} minutes.", ephemeral=True)
+        DERNIER_AVIS[self.user_id] = maintenant
+        button.disabled = True
+        await interaction.response.edit_message(view=self)
+        await interaction.followup.send(embed=discord.Embed(
+            title="📣 Avis de recherche",
+            description=f"{interaction.user.mention} cherche "
+                        f"{RARITY_EMOJI.get(self.card['rarete'], '')} **{self.card['nom']}** "
+                        f"({self.card['club']}).\nTu l'as en double ? Propose-lui un `/echange` !",
+            color=discord.Color.blurple()))
+
+
 class TradeCog(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
@@ -906,6 +944,68 @@ class TradeCog(commands.Cog):
             await interaction.followup.send(msg, ephemeral=True)
         else:
             await interaction.response.send_message(msg, ephemeral=True)
+
+    # --- Recherche d'une carte ---
+
+    def chercher_cartes(self, texte):
+        """Cartes de la saison dont le nom contient tous les mots tapés (sans accents)."""
+        mots = _sans_accents(texte).split()
+        cartes = [c for c in self.all_cards if self.echangeable(c)]
+        exact = [c for c in cartes if str(c["id"]) == texte]
+        return exact or sorted(
+            (c for c in cartes if all(m in _sans_accents(c["nom"]) for m in mots)),
+            key=lambda c: c["nom"])
+
+    def detenteurs(self, card, chercheur_id):
+        """[(user_id, exemplaires, [mes doubles qui lui manquent])], le plus facile à
+        convaincre d'abord : celui à qui le chercheur a le plus à proposer."""
+        doubles = [cid for cid, n in Counter(
+            str(cid) for _, cid in self.tradables(chercheur_id)).items() if n > 1]
+        out = []
+        for uid, n in database.get_card_owners(card["id"]):
+            if uid == chercheur_id:
+                continue
+            possede = {str(cid) for cid in database.get_user_collection(uid)}
+            out.append((uid, n, [cid for cid in doubles if cid not in possede]))
+        return sorted(out, key=lambda t: (-len(t[2]), -t[1], t[0]))
+
+    @app_commands.command(name="recherche", description="Qui possède en double la carte que tu cherches ?")
+    @app_commands.describe(carte="Nom du joueur sur la carte")
+    @beta_guard()
+    async def recherche(self, interaction: discord.Interaction, carte: str):
+        trouvees = self.chercher_cartes(carte)
+        if len(trouvees) != 1:
+            msg = ("Aucune carte de la saison à ce nom." if not trouvees else
+                   "Plusieurs cartes correspondent : " + ", ".join(c["nom"] for c in trouvees[:10])
+                   + ("…" if len(trouvees) > 10 else ""))
+            return await interaction.response.send_message(msg, ephemeral=True)
+        card = trouvees[0]
+        membres = [(interaction.guild.get_member(uid), n, manque)
+                   for uid, n, manque in self.detenteurs(card, interaction.user.id)]
+        membres = [m for m in membres if m[0]]        # partis du serveur : inutiles
+        lignes = []
+        for membre, n, manque in membres[:RECHERCHE_MAX]:
+            ligne = f"**{discord.utils.escape_markdown(membre.display_name)}** : {n} exemplaires"
+            if manque:
+                noms = ", ".join(self.get_card(c)["nom"] for c in manque[:3])
+                reste = f" et {len(manque) - 3} autres" if len(manque) > 3 else ""
+                ligne += f"\n↳ tu as en double ce qui lui manque : {noms}{reste}"
+            lignes.append(ligne)
+        if len(membres) > RECHERCHE_MAX:
+            lignes.append(f"… et {len(membres) - RECHERCHE_MAX} autres joueurs.")
+        e = discord.Embed(
+            title=f"🔎 {RARITY_EMOJI.get(card['rarete'], '')} {card['nom']} · {card['club']}",
+            description="\n".join(lignes) or "Personne ne l'a en double pour l'instant.",
+            color=discord.Color.blurple())
+        e.set_footer(text="/echange pour proposer un échange, ou publie un avis dans ce salon.")
+        await interaction.response.send_message(
+            embed=e, view=AvisRechercheView(card, interaction.user.id), ephemeral=True)
+
+    @recherche.autocomplete("carte")
+    async def recherche_autocomplete(self, interaction: discord.Interaction, current: str):
+        return [app_commands.Choice(name=f"{c['nom']} · {c['club']} ({c['rarete']})"[:100],
+                                    value=str(c["id"]))
+                for c in self.chercher_cartes(current)[:25]]
 
     @app_commands.command(name="echange", description="Proposer un échange de cartes à un autre joueur.")
     @app_commands.describe(membre="Le joueur avec qui tu veux échanger")

@@ -143,7 +143,10 @@ class EventsCog(commands.Cog):
         ]
         
         # 2. FILTRE DISCORD
-        self.DISCORD_COMPETITIONS_NAMES = ["Starligue"]
+        # Compétitions qui ont un événement Discord ET des pronos. Le Mondial est
+        # limité aux matchs de la France par son `teams_filter` ci-dessus : il prend
+        # le relais pendant la trêve de Starligue.
+        self.DISCORD_COMPETITIONS_NAMES = ["Starligue", "Mondial Masculin"]
         
         if not BROWSERLESS_API_TOKEN: print("❌ Token Browserless manquant")
         if not SLACK_WEBHOOK_URL: print("⚠️ Webhook Slack manquant")

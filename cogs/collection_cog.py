@@ -540,13 +540,27 @@ class CollectionCog(commands.Cog):
 
             embed.add_field(
                 name="🔄 Échanges",
-                value="`/echange` — proposer un échange de cartes à un autre joueur.",
+                value=_bloc(
+                    "`/recherche` — qui possède en double la carte que tu cherches.",
+                    "`/echange` — proposer un échange de cartes à un autre joueur."),
                 inline=False)
 
         embed.add_field(name="🎯 Pronostics", value=_bloc(
             "Pas de commande : réagis avec 1️⃣ ❌ 2️⃣ sous les matchs annoncés dans le salon des pronos.",
             f"Chaque bon pronostic rapporte **{pts_prono} pts**.",
+            f"📏 Bon vainqueur **et** bon écart : **+{_const('cogs.pronostics_cog', 'BONUS_ECART', 25)} pts**.",
+            "⭐ Match de la semaine : points **doublés**.",
+            "🔥 Séries de bons pronos : " + " · ".join(
+                f"{n} d'affilée **+{pts}**" for n, pts in
+                sorted(_const('cogs.pronostics_cog', 'SERIES', {}).items()))
+            + ". Un match proposé mais sauté casse la série.",
+            "`/classement_pronos` — le classement, ta place et ta série.",
             "Le classement des pronostiqueurs repart de zéro à chaque saison.",
+        ), inline=False)
+
+        embed.add_field(name="🕵️ Quiz « Qui suis-je ? »", value=_bloc(
+            f"Chaque jour à {_const('cogs.quiz_cog', 'QUIZ_HEURE', 20)} h, un joueur à deviner, indice après indice.",
+            "Le premier qui écrit son nom dans le salon du quiz gagne un pack.",
         ), inline=False)
 
         embed.add_field(name="💰 Gagner des points", value=_bloc(

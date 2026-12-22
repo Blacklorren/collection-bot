@@ -104,7 +104,7 @@ def main():
             print("(personne)")
             continue
         for rang, (user_id, bons) in enumerate(rangs, 1):
-            print(f"{rang:>3}. {user_id:<20} {bons:>4} bons  {bons * POINTS_BON_PRONO:>6} pts")
+            print(f"{rang:>3}. {user_id:<20} {bons:>4} bons  {bons * POINTS_BON_PRONO:>6} pts (hors bonus)")
 
     con.close()
     print("")
