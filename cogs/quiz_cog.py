@@ -123,8 +123,6 @@ class QuizCog(commands.Cog):
 
     async def _reveler(self, salon, joueur, titre, texte):
         e = discord.Embed(title=titre, description=texte, color=discord.Color.gold())
-        if joueur.get("source"):
-            e.add_field(name="Source", value=f"[Sa fiche Wikipédia]({joueur['source']})")
         fichier = None
         collection = self.bot.get_cog("CollectionCog")
         carte = collection.card_map.get(joueur["carte"]) if collection and joueur["carte"] else None

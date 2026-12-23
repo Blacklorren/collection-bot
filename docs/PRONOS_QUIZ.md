@@ -38,6 +38,13 @@ Les indices sont composés à partir de faits, jamais rédigés de tête :
   `tools/build_quiz_wikipedia.py` (liste de noms à compléter dans le script) ;
 - `player_clues.json` : anciens joueurs, indices écrits à la main.
 
+Les indices ne donnent ni âge, ni taille, ni année, ni initiales : c'était trop facile. Ils vont
+du poste (avec « retraité » ou « en activité » quand c'est sûr) à la ville de naissance ou au
+numéro, la nationalité n'arrivant en général qu'au troisième.
+
+Un pays étranger ne revient pas avant 10 autres quiz, et jamais plus de deux Français de suite
+(`ECART_PAYS` et `FRANCAIS_DE_SUITE` dans `utils/quiz.py`).
+
 ## `/recherche`
 
 Liste les joueurs qui ont la carte en double, en commençant par ceux à qui on peut proposer

@@ -7,6 +7,8 @@ discord.py n'est pas requis : un faux module minimal permet d'importer les vrais
 """
 import asyncio
 import os
+import random
+import re
 import sys
 import tempfile
 import types
@@ -300,8 +302,35 @@ for texte, attendu in (("Porte", True), ("c'est Porte ?", True), ("VALENTIN PORT
                        ("ferme la porte", False), ("la porte est ouverte", False), ("Valentin", False),
                        ("", False), ("je vais valentin porte " * 4, False)):
     verifie(f"« {texte[:30]} » -> {attendu}", quiz.bonne_reponse(texte, porte) == attendu)
+DEUX = {"a": {"pays": "France"}, "b": {"pays": "France"}}
 verifie("pas de répétition tant qu'il reste des joueurs",
-        quiz.choisir({"a": 1, "b": 2}, ["a"]) == 2 and quiz.choisir({"a": 1, "b": 2}, ["a", "b"]) == 1)
+        quiz.choisir(DEUX, ["a"]) is DEUX["b"] and quiz.choisir(DEUX, ["a", "b"]) is DEUX["a"])
+revelateurs = [(j["nom"], t) for j in joueurs.values() if "clues" not in j for t in quiz.indices(j)
+               if re.search(r"\b(19|20)\d\d\b|\d,\d\d m|\d ans", t)]
+verifie("ni année, ni taille, ni âge", not revelateurs, revelateurs[:3])
+textes = [t for j in joueurs.values() for t in quiz.indices(j)]
+verifie("ni initiales, ni Wikipédia dans les indices",
+        not [t for t in textes if "initiales" in t.lower() or "wikip" in t.lower() or "fiche" in t.lower()])
+verifie("ville de naissance jamais dans les 3 premiers indices",
+        not any(t.startswith("Je suis né") for j in joueurs.values() for t in quiz.indices(j)[:3]))
+verifie("chaque joueur a un pays", all(j["pays"] for j in joueurs.values()))
+croates = [i for i, j in joueurs.items() if j["pays"] == "Croatie"][:2]
+verifie("après deux Croates, pas de troisième",
+        all(quiz.choisir(joueurs, croates)["pays"] != "Croatie" for _ in range(300)))
+pire_ecart, pire_suite = 99, 0
+for graine in range(30):
+    rng, hist = random.Random(graine), []
+    for _ in range(90):                                     # trois mois de quiz
+        hist.append(quiz.choisir(joueurs, hist, rng)["id"])
+    pays = [joueurs[i]["pays"] for i in hist]
+    suite = 0
+    for i, p in enumerate(pays):
+        suite = suite + 1 if p == "France" else 0
+        pire_suite = max(pire_suite, suite)
+        if p != "France" and p in pays[:i]:
+            pire_ecart = min(pire_ecart, i - max(k for k in range(i) if pays[k] == p))
+print(f"       sur 3 mois : même pays étranger à {pire_ecart} quiz d'écart au moins, {pire_suite} Français de suite au plus")
+verifie("nationalités variées sur trois mois", pire_ecart > quiz.ECART_PAYS and pire_suite <= quiz.FRANCAIS_DE_SUITE)
 
 mork = next(j for j in joueurs.values() if j["nom"] == "Nora Mørk")
 verifie("lettres étrangères tapées au clavier français", quiz.bonne_reponse("mork", mork))

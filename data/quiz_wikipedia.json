@@ -30,6 +30,7 @@
     "2024"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Adrien_Dipanda"
  },
  {
@@ -66,6 +67,7 @@
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Alex_Dujshebaev"
  },
  {
@@ -134,8 +136,14 @@
     "Chambray Touraine",
     "2021",
     "2022"
+   ],
+   [
+    "Rapid Bucarest",
+    "2022",
+    "2022"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Alexandra_Lacrab%C3%A8re"
  },
  {
@@ -151,6 +159,11 @@
   "lieu": "Limeira",
   "titres": [],
   "clubs": [
+   [
+    "Guarulhos",
+    "",
+    "2003"
+   ],
    [
     "Hypo Niederösterreich",
     "2003",
@@ -187,6 +200,7 @@
     ""
    ]
   ],
+  "statut": null,
   "source": "https://fr.wikipedia.org/wiki/Alexandra_do_Nascimento"
  },
  {
@@ -207,7 +221,7 @@
   ],
   "clubs": [
    [
-    "Issy-les-Moulineaux",
+    "Paris 92",
     "2006",
     "2009"
    ],
@@ -229,6 +243,11 @@
    [
     "RK Krim Ljubljana",
     "2014",
+    "2015"
+   ],
+   [
+    "HBC Nîmes",
+    "2015",
     "2015"
    ],
    [
@@ -262,6 +281,7 @@
     "2025"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Allison_Pineau"
  },
  {
@@ -307,6 +327,7 @@
     ""
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Amandine_Leynaud"
  },
  {
@@ -353,6 +374,7 @@
     "2021"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Anders_Eggert"
  },
  {
@@ -406,11 +428,17 @@
     "2026"
    ],
    [
+    "HSG Wetzlar",
+    "2026",
+    "2026"
+   ],
+   [
     "Füchse Berlin",
     "2026",
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Andreas_Palicka"
  },
  {
@@ -454,6 +482,7 @@
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Andreas_Wolff"
  },
  {
@@ -475,6 +504,7 @@
     "2021"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Anita_G%C3%B6rbicz"
  },
  {
@@ -505,6 +535,11 @@
     "1988"
    ],
    [
+    "Viborg HK",
+    "1989",
+    "1989"
+   ],
+   [
     "Bækkelagets SK",
     "1990",
     "1993"
@@ -520,6 +555,7 @@
     "1999"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Anja_Andersen"
  },
  {
@@ -537,6 +573,11 @@
    "europe"
   ],
   "clubs": [
+   [
+    "RK Jugović",
+    "",
+    "2001"
+   ],
    [
     "Veszprém KSE",
     "2001",
@@ -563,6 +604,7 @@
     "2020"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Arpad_%C5%A0terbik"
  },
  {
@@ -594,6 +636,7 @@
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Aymeric_Minne"
  },
  {
@@ -640,6 +683,7 @@
     "2022"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Bjarte_Myrhol"
  },
  {
@@ -681,6 +725,7 @@
     "2012"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Bojana_Popovi%C4%87"
  },
  {
@@ -728,6 +773,11 @@
    [
     "Ferencváros TC",
     "2022",
+    "2022"
+   ],
+   [
+    "Ferencváros TC",
+    "2022",
     "2025"
    ],
    [
@@ -736,6 +786,7 @@
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/B%C3%A9atrice_Edwige"
  },
  {
@@ -756,6 +807,11 @@
   ],
   "clubs": [
    [
+    "Sola HK",
+    "",
+    "2006"
+   ],
+   [
     "Byåsen Trondheim",
     "2006",
     "2014"
@@ -774,8 +830,14 @@
     "ŽRK Vardar Skopje",
     "2016",
     "2017"
+   ],
+   [
+    "Sola HK",
+    "2017",
+    ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Camilla_Herrem"
  },
  {
@@ -820,6 +882,7 @@
     "2021"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Camille_Ayglon-Saurina"
  },
  {
@@ -846,9 +909,10 @@
    [
     "Metz Handball",
     "2021",
-    ""
+    "2027"
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Chlo%C3%A9_Valentini"
  },
  {
@@ -878,7 +942,7 @@
     "2011"
    ],
    [
-    "Arvor 29",
+    "Brest Bretagne Handball",
     "2011",
     "2012"
    ],
@@ -903,6 +967,7 @@
     "2025"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Cl%C3%A9op%C3%A2tre_Darleux"
  },
  {
@@ -930,8 +995,14 @@
     "Érdi VSE",
     "2017",
     "2019"
+   ],
+   [
+    "Brest Bretagne",
+    "2019",
+    ""
    ]
   ],
+  "statut": null,
   "source": "https://fr.wikipedia.org/wiki/Coralie_Lassource"
  },
  {
@@ -947,6 +1018,11 @@
   "lieu": "Bucarest",
   "titres": [],
   "clubs": [
+   [
+    "HC Activ Ploiești",
+    "",
+    "2006"
+   ],
    [
     "Rulmentul Brașov",
     "2006",
@@ -968,6 +1044,7 @@
     "2025"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Cristina_Neagu"
  },
  {
@@ -985,6 +1062,11 @@
    "olympique"
   ],
   "clubs": [
+   [
+    "SO Chambéry",
+    "",
+    "1995"
+   ],
    [
     "Montpellier Handball",
     "1995",
@@ -1006,6 +1088,7 @@
     "2010"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/C%C3%A9dric_Burdet"
  },
  {
@@ -1036,6 +1119,11 @@
     "2009"
    ],
    [
+    "Toulouse Handball",
+    "2010",
+    "2010"
+   ],
+   [
     "FC Barcelone",
     "2010",
     "2021"
@@ -1051,6 +1139,7 @@
     ""
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/C%C3%A9dric_Sorhaindo"
  },
  {
@@ -1096,6 +1185,7 @@
     "2018"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Daniel_Narcisse"
  },
  {
@@ -1137,8 +1227,14 @@
     "St-Raphaël VHB",
     "2016",
     "2022"
+   ],
+   [
+    "Wisła Płock",
+    "2022",
+    "2022"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Daniel_Sarmiento"
  },
  {
@@ -1184,6 +1280,7 @@
     "2013"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Daouda_Karabou%C3%A9"
  },
  {
@@ -1205,6 +1302,7 @@
     "2010"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/David_Barrufet"
  },
  {
@@ -1245,6 +1343,7 @@
     "2013"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Didier_Dinart"
  },
  {
@@ -1275,6 +1374,7 @@
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Dika_Mem"
  },
  {
@@ -1311,6 +1411,7 @@
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Domagoj_Duvnjak"
  },
  {
@@ -1350,8 +1451,14 @@
     "Rostov-Don",
     "2021",
     "2022"
+   ],
+   [
+    "CSM Bucarest",
+    "2022",
+    "2022"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Eduarda_Amorim"
  },
  {
@@ -1407,6 +1514,7 @@
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Estelle_Nze_Minko"
  },
  {
@@ -1450,6 +1558,7 @@
     "2004"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Fr%C3%A9d%C3%A9ric_Volle"
  },
  {
@@ -1488,6 +1597,7 @@
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Gonzalo_P%C3%A9rez_de_Vargas"
  },
  {
@@ -1524,6 +1634,7 @@
     "2017"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Gro_Hammerseng-Edin"
  },
  {
@@ -1554,6 +1665,11 @@
     "2022"
    ],
    [
+    "Metz Handball",
+    "2022",
+    "2022"
+   ],
+   [
     "CSM Bucarest",
     "2022",
     "2024"
@@ -1564,11 +1680,17 @@
     "2026"
    ],
    [
+    "Metz Handball",
+    "2026",
+    "2026"
+   ],
+   [
     "SCM Râmnicu Vâlcea",
     "2026",
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Gr%C3%A2ce_Zaadi"
  },
  {
@@ -1587,11 +1709,17 @@
   ],
   "clubs": [
    [
+    "ESM Gonfreville-l'Orcher",
+    "",
+    "1989"
+   ],
+   [
     "Montpellier Handball",
     "1989",
     "2007"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Gr%C3%A9gory_Anquetil"
  },
  {
@@ -1612,7 +1740,7 @@
   ],
   "clubs": [
    [
-    "SO Chambéry",
+    "Chambéry Savoie HB",
     "1996",
     "2002"
    ],
@@ -1627,6 +1755,7 @@
     "2014"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Guillaume_Gille"
  },
  {
@@ -1677,6 +1806,7 @@
     "2019"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Guillaume_Joli"
  },
  {
@@ -1694,6 +1824,11 @@
    "monde"
   ],
   "clubs": [
+   [
+    "Vénissieux handball",
+    "",
+    "1993"
+   ],
    [
     "USAM Nîmes",
     "1993",
@@ -1715,6 +1850,7 @@
     "2009"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Gu%C3%A9ric_Kervadec"
  },
  {
@@ -1760,6 +1896,7 @@
     ""
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Hans_Lindberg"
  },
  {
@@ -1791,6 +1928,7 @@
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Harald_Reinkind"
  },
  {
@@ -1810,6 +1948,11 @@
    "europe"
   ],
   "clubs": [
+   [
+    "IL Runar",
+    "",
+    "2000"
+   ],
    [
     "Larvik HK",
     "2000",
@@ -1851,6 +1994,7 @@
     "2025"
    ]
   ],
+  "statut": null,
   "source": "https://fr.wikipedia.org/wiki/Heidi_L%C3%B8ke"
  },
  {
@@ -1884,6 +2028,7 @@
     "2012"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Henning_Fritz"
  },
  {
@@ -1919,6 +2064,7 @@
     "2027"
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Henny_Reistad"
  },
  {
@@ -1958,6 +2104,7 @@
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Hugo_Descat"
  },
  {
@@ -2037,6 +2184,7 @@
     "2025"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Igor_Anic"
  },
  {
@@ -2100,6 +2248,7 @@
     "2018"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Igor_Vori"
  },
  {
@@ -2141,6 +2290,7 @@
     "2015"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Iker_Romero"
  },
  {
@@ -2164,6 +2314,7 @@
     "2010"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Isabelle_Wendling"
  },
  {
@@ -2220,6 +2371,7 @@
     "2024"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Ivan_%C4%8Cupi%C4%87"
  },
  {
@@ -2268,6 +2420,7 @@
     "2015"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Ivano_Bali%C4%87"
  },
  {
@@ -2316,6 +2469,7 @@
     "2009"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Jackson_Richardson"
  },
  {
@@ -2379,6 +2533,7 @@
     ""
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Joan_Ca%C3%B1ellas"
  },
  {
@@ -2425,6 +2580,7 @@
     "2024"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Johannes_Bitter"
  },
  {
@@ -2472,8 +2628,14 @@
     "Montpellier AHB",
     "2007",
     "2009"
+   ],
+   [
+    "SC DHfK Leipzig",
+    "2011",
+    "2011"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Jo%C3%ABl_Abati"
  },
  {
@@ -2517,6 +2679,7 @@
     "2023"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Julen_Aguinagalde"
  },
  {
@@ -2542,7 +2705,7 @@
     "1997"
    ],
    [
-    "Spacer's Toulouse",
+    "Fenix Toulouse",
     "1997",
     "1999"
    ],
@@ -2577,6 +2740,7 @@
     "2017"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/J%C3%A9r%C3%B4me_Fernandez"
  },
  {
@@ -2613,6 +2777,7 @@
     "2018"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Karol_Bielecki"
  },
  {
@@ -2633,7 +2798,7 @@
   ],
   "clubs": [
    [
-    "Våg Vipers",
+    "Vipers Kristiansand",
     "1997",
     "2004"
    ],
@@ -2663,11 +2828,17 @@
     "2025"
    ],
    [
+    "Odense Håndbold",
+    "2025",
+    "2025"
+   ],
+   [
     "Étoile rouge de Belgrade",
     "2025",
     ""
    ]
   ],
+  "statut": null,
   "source": "https://fr.wikipedia.org/wiki/Katrine_Lunde"
  },
  {
@@ -2718,6 +2889,7 @@
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Kentin_Mah%C3%A9"
  },
  {
@@ -2759,6 +2931,7 @@
     ""
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Kim_Andersson"
  },
  {
@@ -2789,6 +2962,7 @@
     "2022"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Lasse_Svan_Hansen"
  },
  {
@@ -2826,8 +3000,14 @@
     "Ferencváros TC",
     "2024",
     "2026"
+   ],
+   [
+    "Rapid Bucarest",
+    "2026",
+    ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Laura_Glauser"
  },
  {
@@ -2870,6 +3050,7 @@
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Laura_Schneider"
  },
  {
@@ -2907,6 +3088,7 @@
     "2017"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Linn-Kristin_Riegelhuth_Koren"
  },
  {
@@ -2952,6 +3134,7 @@
     "2023"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Luc_Abalo"
  },
  {
@@ -2992,6 +3175,7 @@
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Ludovic_Fabregas"
  },
  {
@@ -3007,6 +3191,16 @@
   "lieu": null,
   "titres": [],
   "clubs": [
+   [
+    "HRK Karlovac",
+    "2012",
+    "2014"
+   ],
+   [
+    "Metalurg Skopje",
+    "2014",
+    "2015"
+   ],
    [
     "Vardar Skopje",
     "2015",
@@ -3033,6 +3227,7 @@
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Luka_Cindri%C4%87"
  },
  {
@@ -3066,6 +3261,7 @@
     "2005"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Magnus_Wislander"
  },
  {
@@ -3095,6 +3291,7 @@
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Mathias_Gidsel"
  },
  {
@@ -3124,6 +3321,7 @@
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Mathieu_Gr%C3%A9bille"
  },
  {
@@ -3163,6 +3361,7 @@
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Melvyn_Richardson"
  },
  {
@@ -3193,6 +3392,7 @@
     "2022"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Micha%C3%ABl_Guigou"
  },
  {
@@ -3238,6 +3438,7 @@
     "2024"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Mikkel_Hansen"
  },
  {
@@ -3286,6 +3487,7 @@
     "2011"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Mirza_D%C5%BEomba"
  },
  {
@@ -3320,6 +3522,7 @@
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/M%C3%A9line_Nocandy"
  },
  {
@@ -3360,6 +3563,7 @@
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Nedim_Remili"
  },
  {
@@ -3381,6 +3585,11 @@
    "europe"
   ],
   "clubs": [
+   [
+    "KFUM Copenhague",
+    "",
+    "2006"
+   ],
    [
     "GOG Håndbold",
     "2006",
@@ -3407,6 +3616,7 @@
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Niklas_Landin_Jacobsen"
  },
  {
@@ -3457,6 +3667,7 @@
     "2024"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Nikola_Karabatic"
  },
  {
@@ -3477,8 +3688,18 @@
   ],
   "clubs": [
    [
+    "Bækkelagets SK",
+    "",
+    "2007"
+   ],
+   [
     "Aalborg DH",
     "2007",
+    "2008"
+   ],
+   [
+    "Bækkelagets SK",
+    "2008",
     "2008"
    ],
    [
@@ -3512,6 +3733,7 @@
     ""
    ]
   ],
+  "statut": null,
   "source": "https://fr.wikipedia.org/wiki/Nora_M%C3%B8rk"
  },
  {
@@ -3551,6 +3773,7 @@
     "2008"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Olivier_Girault"
  },
  {
@@ -3585,6 +3808,7 @@
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Orlane_Kanor"
  },
  {
@@ -3616,11 +3840,17 @@
     "2016"
    ],
    [
+    "HC Midtjylland",
+    "2016",
+    "2016"
+   ],
+   [
     "HBW Balingen-Weilstetten",
     "2016",
     "2017"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Pascal_Hens"
  },
  {
@@ -3664,6 +3894,7 @@
     "2008"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Patrick_Cazal"
  },
  {
@@ -3689,6 +3920,7 @@
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Pauletta_Foppa"
  },
  {
@@ -3706,6 +3938,11 @@
    "olympique"
   ],
   "clubs": [
+   [
+    "RK Split",
+    "",
+    "1998"
+   ],
    [
     "RK Metković",
     "1998",
@@ -3732,6 +3969,7 @@
     "2013"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Petar_Metli%C4%8Di%C4%87"
  },
  {
@@ -3770,6 +4008,7 @@
     "1996"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Philippe_Gardent"
  },
  {
@@ -3798,6 +4037,11 @@
     "2009"
    ],
    [
+    "Larvik HK",
+    "2010",
+    "2010"
+   ],
+   [
     "SD Itxako",
     "2010",
     "2012"
@@ -3808,6 +4052,7 @@
     "2014"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Rapha%C3%ABlle_Tervel"
  },
  {
@@ -3826,6 +4071,11 @@
   ],
   "clubs": [
    [
+    "CB Naranco",
+    "",
+    "2001"
+   ],
+   [
     "Ademar León",
     "2001",
     "2007"
@@ -3841,6 +4091,7 @@
     "2021"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Ra%C3%BAl_Entrerr%C3%ADos"
  },
  {
@@ -3874,6 +4125,7 @@
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/R%C3%A9mi_Desbonnet"
  },
  {
@@ -3924,6 +4176,7 @@
     ""
    ]
   ],
+  "statut": null,
   "source": "https://fr.wikipedia.org/wiki/Samuel_Honrubia"
  },
  {
@@ -3975,6 +4228,7 @@
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Sander_Sagosen"
  },
  {
@@ -4036,6 +4290,7 @@
     "2023"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Siraba_Demb%C3%A9l%C3%A9-Pavlovi%C4%87"
  },
  {
@@ -4052,6 +4307,11 @@
   "titres": [],
   "clubs": [
    [
+    "SV Blau-Weiß Spandau",
+    "1991",
+    "1993"
+   ],
+   [
     "VfL Gummersbach",
     "1993",
     "1996"
@@ -4062,6 +4322,7 @@
     "2007"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Stefan_Kretzschmar"
  },
  {
@@ -4095,6 +4356,7 @@
     "2009"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Stefan_L%C3%B6vgren"
  },
  {
@@ -4130,6 +4392,7 @@
     ""
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Stine_Bredal_Oftedal"
  },
  {
@@ -4173,6 +4436,7 @@
     "2005"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/St%C3%A9phane_Stoecklin"
  },
  {
@@ -4216,6 +4480,7 @@
     "2010"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/St%C3%A9phanie_Cano"
  },
  {
@@ -4267,6 +4532,7 @@
     "2018"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/S%C5%82awomir_Szmal"
  },
  {
@@ -4320,6 +4586,7 @@
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Tamara_Horacek"
  },
  {
@@ -4365,6 +4632,7 @@
     "2019"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Thierry_Omeyer"
  },
  {
@@ -4395,6 +4663,7 @@
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Timothey_N%27Guessan"
  },
  {
@@ -4426,6 +4695,7 @@
     "2024"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Uwe_Gensheimer"
  },
  {
@@ -4469,6 +4739,7 @@
     "2012"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Val%C3%A9rie_Nicolas"
  },
  {
@@ -4494,7 +4765,7 @@
     "2008"
    ],
    [
-    "Istres OPH",
+    "Istres PH",
     "2008",
     "2010"
    ],
@@ -4522,8 +4793,19 @@
     "THW Kiel",
     "2023",
     "2024"
+   ],
+   [
+    "Istres PH",
+    "2024",
+    "2024"
+   ],
+   [
+    "FC Barcelone",
+    "2025",
+    "2025"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Vincent_G%C3%A9rard"
  },
  {
@@ -4542,7 +4824,7 @@
   ],
   "clubs": [
    [
-    "CSL Dijon",
+    "Cercle Dijon Bourgogne",
     "1992",
     "1996"
    ],
@@ -4567,6 +4849,7 @@
     "2009"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/V%C3%A9ronique_Pecqueux-Rolland"
  },
  {
@@ -4588,6 +4871,7 @@
     "2020"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/V%C3%ADctor_Tom%C3%A1s"
  },
  {
@@ -4643,6 +4927,7 @@
     ""
    ]
   ],
+  "statut": null,
   "source": "https://fr.wikipedia.org/wiki/William_Accambray"
  },
  {
@@ -4693,6 +4978,7 @@
     "2022"
    ]
   ],
+  "statut": "retraite",
   "source": "https://fr.wikipedia.org/wiki/Xavier_Barachet"
  },
  {
@@ -4736,6 +5022,7 @@
     ""
    ]
   ],
+  "statut": "actif",
   "source": "https://fr.wikipedia.org/wiki/Yanis_Lenne"
  }
 ]

@@ -11,7 +11,6 @@ import os
 import random
 import re
 import unicodedata
-from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -24,6 +23,17 @@ POSTES = {
     "Arrière Gauche": "arrière gauche", "Arrière Droit": "arrière droit",
     "Ailier Gauche": "ailier gauche", "Ailier Droit": "ailier droit",
 }
+# Sélection telle que l'écrit Wikipédia -> pays, au même format que les fiches LNH.
+PAYS = {
+    "français": "France", "française": "France", "espagnol": "Espagne", "norvégien": "Norvège",
+    "norvégienne": "Norvège", "croate": "Croatie", "danois": "Danemark", "danoise": "Danemark",
+    "allemand": "Allemagne", "suédois": "Suède", "polonais": "Pologne", "brésilienne": "Brésil",
+    "hongroise": "Hongrie", "monténégrine": "Monténégro", "roumaine": "Roumanie",
+}
+# Un pays étranger ne revient pas avant ce nombre de quiz. La France, qui fait plus de
+# la moitié des joueurs, est seulement limitée à deux quiz d'affilée.
+ECART_PAYS = 10
+FRANCAIS_DE_SUITE = 2
 # Ce qu'on tolère autour d'un nom : « c'est Porte ? », « je dis Valentin Porte ».
 REMPLISSAGE = {"c", "est", "ce", "que", "je", "dis", "pense", "a", "crois", "la", "le",
                "reponse", "peut", "etre", "serait", "si", "alors", "euh", "hmm"}
@@ -44,69 +54,62 @@ def _nom_propre(nom):
     return " ".join("-".join(p.capitalize() for p in mot.split("-")) for mot in nom.split())
 
 
-def _initiales(*mots):
-    return " ".join(f"{p[0].upper()}." for mot in mots for p in re.split(r"[\s-]+", mot) if p)
+def indices_joueur(j):
+    """Indices du plus vague au plus évident. Un fait manquant est simplement sauté.
 
-
-def indices_joueur(j, aujourdhui=None):
-    """Indices du plus vague au plus évident. Un fait manquant est simplement sauté."""
-    aujourdhui = aujourdhui or date.today()
-    out = []
-    physique = []
-    if j.get("naissance"):
-        n = date.fromisoformat(j["naissance"])
-        age = aujourdhui.year - n.year - ((aujourdhui.month, aujourdhui.day) < (n.month, n.day))
-        physique.append(f"j'ai {age} ans")
-    if j.get("taille"):
-        physique.append(f"je mesure {j['taille'] // 100},{j['taille'] % 100:02d} m")
-    if physique:
-        phrase = " et ".join(physique)
-        out.append(phrase[0].upper() + phrase[1:] + ".")
-    if j.get("nationalite"):
-        out.append(f"Nationalité (fiche LNH) : {j['nationalite']}.")
-    out.append(f"Je joue au poste de {POSTES.get(j['poste'], j['poste'].lower())}."
-               if not j["poste"].startswith(("Arrière", "Ailier"))
-               else f"Je joue au poste d'{POSTES[j['poste']]}.")
-    if j.get("club_s1") == j["club"]:
-        out.append("J'étais déjà dans le même club sur ma carte de la Saison 1.")
-    elif j.get("club_s1"):
-        out.append(f"Sur ma carte de la Saison 1, je portais le maillot de {j['club_s1']}.")
-    else:
+    Ni âge ni taille : à eux deux, un moteur de recherche donne le nom."""
+    poste = POSTES.get(j["poste"], j["poste"].lower())
+    de = "d'" if poste[0] in "aeiou" else "de "
+    out = [f"Je joue en Starligue, au poste {de}{poste}."]
+    club_s1 = j.get("club_s1")
+    if not club_s1:
         out.append("Je n'avais pas de carte à mon nom en Saison 1.")
-    numero = f", avec le numéro {j['numero']}" if j.get("numero") is not None else ""
-    out.append(f"Cette saison, je joue à {j['club']}{numero}.")
-    out.append(f"Mes initiales : {_initiales(j['prenom'], j['nom_famille'])}")
+    elif club_s1 == j["club"]:
+        out.append("J'étais déjà dans le même club sur ma carte de la Saison 1.")
+    else:
+        out.append("J'ai changé de club depuis ma carte de la Saison 1.")
+    if j.get("nationalite"):
+        out.append(f"Nationalité : {j['nationalite']}.")
+    if club_s1 and club_s1 != j["club"]:
+        out.append(f"Sur ma carte de la Saison 1, je portais le maillot de {club_s1}.")
+    out.append(f"Cette saison, je joue à {j['club']}.")
+    if j.get("numero") is not None:
+        out.append(f"Mon numéro : {j['numero']}.")
     return out
 
 
-def _periode(debut, fin):
-    return f"à partir de {debut}" if not fin else debut if debut == fin else f"{debut}-{fin}"
+def _enumere(mots):
+    return " et ".join([", ".join(mots[:-1]), mots[-1]] if len(mots) > 1 else mots)
 
 
 def indices_wikipedia(j):
-    """Mêmes principes, pour un joueur ou une joueuse de data/quiz_wikipedia.json."""
+    """Mêmes principes, pour un joueur ou une joueuse de data/quiz_wikipedia.json.
+
+    Aucune année (naissance, passages en club), et le lieu de naissance à la fin."""
     e = "e" if j["femme"] else ""
-    ne = f"Je suis né{e} en {j['annee']}"
-    if j.get("taille"):
-        ne += f" et je mesure {j['taille'] // 100},{j['taille'] % 100:02d} m"
-    out = [ne + ".",
-           f"{'Handballeuse internationale' if j['femme'] else 'Handballeur international'} "
-           f"{j['selection']}, poste : {j['poste']}."]
+    ne = "ne" if j["femme"] else ""
+    clubs = list(dict.fromkeys(nom for nom, _, _ in j["clubs"]))
+    out = [{"actif": f"Je suis {j['poste']}, toujours en activité.",
+            "retraite": f"J'étais {j['poste']}, je suis maintenant retraité{e}.",
+            None: f"Mon poste : {j['poste']}."}[j["statut"]]]
+    carriere = f"J'ai joué dans {len(clubs)} clubs" if len(clubs) > 1 else "Je n'ai connu qu'un seul club"
     noms = {"olympique": "olympique", "monde": "du monde", "europe": "d'Europe"}
     if j["titres"]:
-        out.append(f"À mon palmarès : champion{'ne' if j['femme'] else ''} "
-                   + ", ".join(noms[t] for t in j["titres"]) + ".")
-    clubs = j["clubs"]
+        carriere += f" et j'ai été champion{ne} {_enumere([noms[t] for t in j['titres']])}"
+    out.append(carriere + ".")
+    out.append(f"Je suis international{e} {j['selection']}.")
     if len(clubs) > 1:
-        out.append(f"L'un de mes premiers clubs : {clubs[0][0]} ({_periode(*clubs[0][1:])}).")
-    out.append("Mes clubs : " + ", ".join(f"{n} ({_periode(d, f)})" for n, d, f in clubs) + ".")
-    lieu = f"Je suis né{e} à {j['lieu']}. " if j.get("lieu") else ""
-    out.append(f"{lieu}Mes initiales : {_initiales(j['nom'])}")
+        out.append(f"L'un de mes premiers clubs : {clubs[0]}.")
+        out.append(f"Tous mes clubs : {', '.join(clubs)}.")
+    else:
+        out.append(f"Mon club : {clubs[0]}.")
+    if j.get("lieu"):
+        out.append(f"Je suis né{e} à {j['lieu']}.")
     return out
 
 
 def charger():
-    """{id: {id, nom, reponses, noms_seuls, carte, indices()}}"""
+    """{id: {id, nom, complets, familles, carte, pays, et ses faits}}"""
     out = {}
     with open(os.path.join(ROOT, "data", "quiz_joueurs.json"), encoding="utf-8") as f:
         for j in json.load(f):
@@ -116,7 +119,7 @@ def charger():
                 "id": j["id"], "nom": _nom_propre(f"{j['prenom']} {j['nom_famille']}"),
                 "complets": [normalise(f"{j['prenom']} {j['nom_famille']}")],
                 "familles": [normalise(j["nom_famille"])],
-                "carte": j["id"], "faits": j,
+                "carte": j["id"], "pays": j.get("nationalite"), "faits": j,
             }
     with open(os.path.join(ROOT, "player_clues.json"), encoding="utf-8") as f:
         for j in json.load(f):
@@ -125,7 +128,7 @@ def charger():
                 "id": cle, "nom": j["name"],
                 "complets": sorted({normalise(n) for n in [j["name"], *j.get("aliases", [])]}),
                 "familles": [normalise(j["name"]).split(" ", 1)[-1]],
-                "carte": None, "clues": j["clues"],
+                "carte": None, "pays": j["pays"], "clues": j["clues"],
             }
     # Wikipédia : retraités, joueuses, championnats étrangers. Un joueur aussi présent
     # en LNH garde sa carte (montrée à la révélation) mais prend ces indices, plus riches.
@@ -142,26 +145,38 @@ def charger():
                 "id": j["id"], "nom": j["nom"], "complets": [complet] + [normalise(a) for a in j["alias"]],
                 "familles": [normalise(n.split(" ", 1)[-1]) for n in [j["nom"], *j["alias"]]],
                 "carte": doublon["carte"] if doublon else None,
-                "wiki": j, "source": j["source"],
+                "pays": PAYS[j["selection"]],
+                "wiki": j,
             }
     return out
 
 
-def indices(joueur, aujourdhui=None):
+def indices(joueur):
     if "clues" in joueur:
         return joueur["clues"]
     if "wiki" in joueur:
         return indices_wikipedia(joueur["wiki"])
-    return indices_joueur(joueur["faits"], aujourdhui)
+    return indices_joueur(joueur["faits"])
+
+
+def _pays_a_eviter(joueurs, historique):
+    recents = [joueurs[j]["pays"] for j in historique[-ECART_PAYS:] if j in joueurs]
+    eviter = set(recents) - {"France", None}
+    if recents[-FRANCAIS_DE_SUITE:] == ["France"] * FRANCAIS_DE_SUITE:
+        eviter.add("France")
+    return eviter
 
 
 def choisir(joueurs, historique, rng=random):
-    """Un joueur jamais posé ; quand tous y sont passés, parmi la moitié la plus ancienne."""
+    """Un joueur jamais posé ; quand tous y sont passés, parmi la moitié la plus ancienne.
+    On évite les pays vus récemment, sauf s'il ne reste personne d'autre."""
     dernier = {jid: i for i, jid in enumerate(historique)}
     neufs = [j for j in joueurs if j not in dernier]
     if not neufs:
         neufs = sorted(joueurs, key=lambda j: dernier[j])[:max(1, len(joueurs) // 2)]
-    return joueurs[rng.choice(sorted(neufs))]
+    eviter = _pays_a_eviter(joueurs, historique)
+    varies = [j for j in neufs if joueurs[j]["pays"] not in eviter]
+    return joueurs[rng.choice(sorted(varies or neufs))]
 
 
 def _proche(a, b):

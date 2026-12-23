@@ -147,22 +147,55 @@ def champs(texte):
 
 
 def clubs(brut):
-    """[[club, « 1994-2000 »]…] dans l'ordre. Les lignes illisibles sont ignorées."""
-    out = []
+    """[[club, début, fin]…] dans l'ordre. Début ou fin inconnus : chaîne vide.
+
+    Un club est reconnu par l'article vers lequel il pointe : « Istres OPH » et
+    « Istres PH » sont le même, et prennent le nom le plus récent."""
+    out, cibles, noms = [], [], {}
     brut = re.sub(r"<ref[^>]*/>|<ref.*?</ref>|<!--.*?-->", "", brut or "", flags=re.S)
+    brut = re.sub(r"\{\{prêt\}\}|\{\{Lien\|([^{}|]*)[^{}]*\}\}", r"\1", brut)
     for ligne in brut.split("\n"):
         cols = [c.strip() for c in propre(ligne).split("|") if c.strip()]
         if len(cols) < 2:
             continue
-        m = re.fullmatch(r"(?:\d\d/)?(\d{4})(?:\s*[-–]\s*(?:\d\d/)?(\d{4})?)?", cols[0])
+        # « 1994-2000 », « 11/2014-03/2015 », « 02-06/2016 », « 01 à 06/2010 »,
+        # « Mai 2011 », « depuis 2019 », « -1998 », « ??-1995 »
+        annees = re.findall(r"\d{4}", cols[0])
         nom = cols[1]
-        if not m or not re.search(r"[A-Za-zÀ-ÿ]{2}", nom) or len(nom) > 40 or "=" in nom \
+        if not annees or len(annees) > 2 or re.search(r"\bp\. de\b|à partir", cols[0]) \
+                or not re.search(r"[A-Za-zÀ-ÿ]{2}", nom) or len(nom) > 40 or "=" in nom \
                 or nom.lower() in ("arrêt", "maternité", "sans club") \
-                or int(m.group(1)) > date.today().year:
+                or int(annees[0]) > date.today().year:
             continue
-        fin = m.group(2) or ("" if re.search(r"[-–]\s*$", cols[0]) else m.group(1))
-        out.append([nom, m.group(1), fin])
-    return out
+        debut, fin = annees[0], annees[-1]
+        if len(annees) == 1:
+            if re.search(r"[-–]\s*$|^depuis", cols[0]):
+                fin = ""
+            elif re.match(r"\D*[-–]\s*\d{4}$", cols[0]) and not re.search(r"\d\s*[-–]", cols[0]):
+                debut = ""
+        liens = re.findall(r"\[\[([^\]|]+)", ligne)
+        cible = next((l for l in liens if not re.search(r"\d{4}", l)), nom).strip()
+        noms[cible] = nom
+        cibles.append(cible)
+        out.append([nom, debut, fin])
+    return [[noms[c], d, f] for c, (_, d, f) in zip(cibles, out)]
+
+
+# Fiches en retard sur la réalité, vérifiées dans la presse en décembre 2026.
+# None : rien de sûr, le quiz ne dit alors ni « retraité » ni « en activité ».
+STATUTS = {
+    **dict.fromkeys(("Hans Lindberg", "Kim Andersson", "Joan Cañellas", "Cédric Sorhaindo",
+                     "Amandine Leynaud", "Stine Bredal Oftedal"), "retraite"),
+    **dict.fromkeys(("William Accambray", "Katrine Lunde", "Alexandra do Nascimento", "Heidi Løke",
+                     "Coralie Lassource", "Samuel Honrubia", "Nora Mørk"), None),
+}
+
+
+def statut(nom, parcours):
+    if nom in STATUTS:
+        return STATUTS[nom]
+    fin = parcours[-1][2]
+    return "actif" if not fin or int(fin) > date.today().year else "retraite"
 
 
 def extraire(titre, page, alias):
@@ -192,6 +225,7 @@ def extraire(titre, page, alias):
             "selection": inter.split(" ", 2)[2], "annee": int(ne.group(2)),
             "taille": int(taille.group(1) + taille.group(2)) if taille else None,
             "poste": poste, "lieu": lieu, "titres": titres, "clubs": c,
+            "statut": statut(entier, c),
             "source": "https://fr.wikipedia.org/wiki/" + urllib.parse.quote(titre.replace(" ", "_"))}
 
 
